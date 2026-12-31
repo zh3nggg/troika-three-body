@@ -8,6 +8,7 @@ peer reviewed. Every statement carries a grade, and [STATUS.md](STATUS.md) lists
 | Grade | Meaning |
 |---|---|
 | **L** | verified by the Lean 4 kernel with mathlib: no `sorry`, only the three standard axioms |
+| **P** | complete written proof, read by an AI referee, not peer reviewed, not machine checked |
 | **C** | complete written proof, conditional on explicitly listed results from the literature; not refereed |
 
 ## Results
@@ -31,6 +32,10 @@ positive masses, three equal masses included, all sixteen combinations of past a
 motions (oscillatory, bounded, parabolic, hyperbolic escape of one body) occur. Conditional on
 estimates of Guardia, Martín, Paradela and Seara, listed there one by one. This part is not
 formalised.
+
+**[Rigidity](projects/rigidity/README.md) (P).** If every orbit that comes parabolically from infinity
+leaves parabolically again, must the distance of the primaries be constant? Yes near constants. In
+natural one-parameter families, yes except for a discrete set of parameters. Open in general.
 
 ## Check it yourself
 

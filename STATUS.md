@@ -14,5 +14,6 @@ Lean names are in the namespace `ThreeBody`.
 | The same near parabolic infinity, with codimension at most one | L | `ParabolicInfinity.exists_oscillating`, `ParabolicInfinity.le_dimH` |
 | Abstract constraint theorem for measure-preserving scattering maps | L | `ScatteringMap.oscillatory_boundary_of_phase` |
 | Planar three-body problem, all positive masses: all sixteen combinations of final motions | C | [note](projects/equal-masses/README.md) |
+| Transparent scattering forces constant primaries, near constants; discreteness in families | P | [note](projects/rigidity/README.md) |
 
 Not claimed: anything about the Lebesgue measure of oscillatory motions, which remains open.

@@ -1,0 +1,16 @@
+s=open('rigidity.md',encoding='utf8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:50]); s=s.replace(a,b)
+r('So "integrable or chaotic" holds for prevalent, and for open dense, c; and along each of the natural one-parameter families except for a discrete set.',
+'''The same holds inside the space of EVEN c (the constants are even).
+This corollary by itself is only about transparency; it says nothing about chaos. **For even c only**, combine it with the separate soft theorem (Lean: ThreeBody.Sitnikov.System.Gates.exists_oscillatory, .prescribed_crossings): if the critical launch speed V+ is not an even function of time, there are oscillatory motions and motions with prescribed crossings. For even c, W- crosses z=0 with speed V+(-t), so V+ even would mean c transparent. Hence every non-transparent even c has these motions: that covers an open dense, prevalent set of even c, and each family of Theorem 7 with even c, off a discrete set. For non-even c no such conclusion is claimed here.''')
+r("there is a smooth, transparent, 2pi-periodic potential that equals","there is a transparent, 2pi-periodic potential V, analytic or smooth in z, continuous in t (smooth in (t,z) if c is smooth), that equals")
+r("V, analytic or smooth in z","V, smooth in z")
+r("Choose any S(t,z), 2pi-periodic in t up to a constant, S_z>0, S_z ~ sqrt2|z|^{-1/2}; V:=S_t+S_z^2/2 is transparent: orbits z'=S_z sweep from -inf to +inf.",
+'''Choose any smooth S(t,z), 2pi-periodic in t, with S_z>0 and S=+-S_K+const_+- +sigma as z->+-inf, sigma=O(|z|^{-1/2}), d_z^j sigma=O(|z|^{-1/2-j}) (j<=3), d_z^j sigma_t=O(|z|^{-2-j}) (j<=2). Put V:=S_t+S_z^2/2. Then V=1/|z|+O(|z|^{-2}), with the matching bounds for V_z, V_zz, so V is Kepler-like. The bounds matter: they make the parabolic orbit through a given (t,z), |z| large, with outgoing velocity unique (a parabolic orbit has z'=sqrt2|z|^{-1/2}(1+O(1/|z|)), so it stays at bounded distance from the Kepler one, and the contraction of Theorem 6(a) applies with forcing O(s^{-2})). So the orbits of z'=S_z, which sweep from -inf to +inf, are ALL the parabolic ones, and V is transparent.''')
+r("**Exact obstruction.**","**Where the proof stops (the first two sentences on the moving singular time are a heuristic, not a theorem).**")
+r("A perturbation of size eta moves the singular time by O(eta), so the k-th coefficient is comparable to e^{-w_k(T_0+O(eta))}: the comparison with the linear term is legitimate only for","Heuristically, a perturbation of size eta moves the singular time by O(eta), so one expects the k-th coefficient to behave like e^{-w_k(T_0+O(eta))}. What is rigorous: Lemma 2 allows the comparison with the linear term only for")
+r("by uniqueness in the contraction its two halves are the W+ and W- solutions of Lemma 2.","for real s_0 the contraction of Lemma 2 has a unique fixed point in the whole ball ||zeta||<=kappa delta^{4/5} (delta comparable to T_0 there), not only in the smaller ball of radius C' eta; since C eta<=kappa delta^{4/5} for eta small, its two halves are the W+ and W- solutions of Lemma 2 (C and C' need not agree).")
+r("## 7. Restricted","## 7. (NOT REFEREED; not in the public version) Restricted")
+open('rigidity.md','w',encoding='utf8').write(s)
