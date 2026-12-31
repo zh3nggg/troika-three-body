@@ -256,5 +256,44 @@ export function research({source, files}) {
   use('layers','profiles','An even return count preserves the sign in the local forward argument.','D.NeighbourLocal:18-71')
   use('transport','profiles','Transport to the observation date preserves the dimension bound and a finite time shift preserves the limiting fractions.','D.NeighbourPlane:63-85')
   compare('statistics','profiles','The residual construction has irregular time averages. Each of these large level sets has a specified limit instead.',profiles)
+  // Cumulative time, critical covers and local families
+  const track=geom+'/tracking.md', twin=geom+'/local-families.md'
+  topic('feedback', 'Flight selection', 'L',
+    'The sign of the running error decides which interval of digits to allow next. The rule uses only the finite word chosen so far. Each neighbouring pair contains a large digit.',
+    track+':127-150', ['D.TrackingControl','D.TrackingTarget','D.TrackingAlphabet','D.TrackingWords'])
+  topic('tracking', 'Cumulative time', 'L',
+    'For every nondecreasing 1-Lipschitz target F with F(0) = 0, the positive and negative occupations track F(T) and T − F(T) to order √T. The dimension bounds on launch lines, in open sets meeting the closure of forward oscillation and globally for independent past and future targets are 3/5, 8/5 and 6/5.',
+    track+':24-70', ['D.TrackingTheorem','D.TrackingInverse','D.TrackingObservation','D.TrackingFlights','D.TrackingDimension','D.TrackingJoint'])
+  topic('sharp', 'Half-time obstruction', 'L',
+    'For the balanced target and each fixed pair of positive cutoffs, every initial state has a maximum error of at least c√T at arbitrarily late square times. The constant is uniform in the initial state.',
+    track+':235-259', ['D.TrackingLower','D.TrackingGaps'])
+  topic('covers', 'Infinite measure', 'L',
+    'In every countable cover of each tracking set at least one member has infinite Hausdorff outer measure at the stated lower-bound exponent. The exact dimensions remain undetermined.',
+    track+':281-299', ['D.FineTrackTheorem','D.FineTrackDecode','D.FineTrackInverse','D.FineTrackCover','D.FineTrackRectangle','D.FineTrackChart','D.FineTrackLocal'])
+  topic('carrier', 'Localizing words', 'L',
+    'A compact family realizes all paired words. In each nonempty relative open part, a finite prefix on each side still leaves every continuation available. Several points may realize the same word.',
+    twin+':77-109', ['D.TwinLocal','D.TwinCarrier','D.TwinLimit'])
+  topic('twin', 'Local families', 'L',
+    'In each nonempty relative patch of one compact family, two oscillatory time directions with independent limiting fractions have dimension at least 2s, where s > 3/5. With one parabolic end the bound is s. Two parabolic ends can have either sign independently.',
+    twin+':35-52', ['D.TwinTheorem','D.TwinMixed','D.TwinPlane','D.TwinProfile'])
+  topic('windows', 'Whole windows', 'L',
+    'Prescribe countably many sequences of observation windows escaping to infinity. On a common dense Gδ of the launch family, every pair of fractions is approached throughout whole windows along a subsequence. The subsequence may depend on the motion, schedule and target pair.',
+    twin+':54-75', ['D.TwinCalendar','D.TwinOpen','D.TwinWindows','D.TwinBaire','D.TwinHistory'])
+  compare('pairs','feedback','A fixed time split suggests how to track a varying target. The feedback construction selects a range of choices for the next flight.',track+':111-150')
+  use('feedback','tracking','The cumulative nominal error grows at most linearly in the number of flights, while nominal elapsed time grows at least quadratically.',track+':183-217')
+  use('clock-time','tracking','A uniform bound on time missed during a flight transfers nominal lengths to real observations.',track+':105-109')
+  use('decode','tracking','The inverse estimate uses a different alphabet at each scale and the exponent 3/5.',track+':152-181')
+  use('entry','tracking','The entry flight gives the speed-line and local estimates inside the chosen neighbourhood.',track+':219-231')
+  use('glue','tracking','Two independent parameters select words for the future and the reversed past. The past target is complemented on reversal.',track+':231-233')
+  compare('profiles','tracking','For constant fractions, adding a prescribed rate changes the available dimension estimates.',track+':265-279')
+  use('flow','sharp','A uniform acceleration bound forces a positive separation in time between visits to opposite sectors.',track+':251-259')
+  compare('sharp','tracking','For equal sharing, the discrepancy lower bound gives the same order as the construction. The two arguments are independent.',track+':64-78')
+  use('tracking','covers','The realizing sets and exponent bounds supply the families to be covered. Finer control of one inverse coordinate forces the measure conclusion.',track+':281-364')
+  use('glue','carrier','Each pair of words has a realization. Compactness and a finite covering argument give the prefixes in every relative patch.',twin+':77-107')
+  use('carrier','twin','Keeping the finite prefixes fixes the patch while either continuation may run to infinity or terminate at a prescribed count.',twin+':111-119')
+  use('profiles','twin','A prescribed limiting fraction keeps one freely coded parameter in each oscillatory direction.',twin+':119-142')
+  use('transport','twin','Evaluation at a fixed date transfers the dimension bounds to the state plane.',twin+':129-142')
+  use('twin','windows','Every relative patch contains each limiting pair. Open conditions on compact windows and a countable intersection yield the simultaneous statement.',twin+':144-163')
+  compare('statistics','windows','Both constructions use category arguments. The compact family and the common escape boundary carry different relative topologies.',twin+':165-175')
   return {concepts, charts: [{id:'main', focus:'dimension', edges}]}
 }

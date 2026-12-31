@@ -78,6 +78,38 @@ GitHub push `57831029334` on 2026-12-31 22:48:19 UTC.
 
 [Viewer source](https://github.com/zh3nggg/troika-three-body/blob/ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0/docs/index.html) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0/STATUS.md) · [Commit `ce9c2df`](https://github.com/zh3nggg/troika-three-body/commit/ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/696a83ffbd57d2dd72117ff1f31cb40dc09e820b...ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0)
 
+## Project guides
+
+Three project guides collect the corresponding statements and supporting work. The research and formal sources remain the same as in the two previous entries.
+
+GitHub push `57831490188` on 2026-12-31 22:52:34 UTC. Release [v0.6.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.6.0) followed on 2026-12-31 22:53:44 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/e78a80438332dd8458ec39a354d319619f8d9e73/projects/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/e78a80438332dd8458ec39a354d319619f8d9e73/STATUS.md) · [Commit `e78a804`](https://github.com/zh3nggg/troika-three-body/commit/e78a80438332dd8458ec39a354d319619f8d9e73) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0...e78a80438332dd8458ec39a354d319619f8d9e73)
+
+## Draft fingerprints I
+
+Two additional fingerprints were recorded. No statement or proof was released in this change.
+
+GitHub push `57836578723` on 2026-12-31 23:39:59 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/5f1e9f73eef0460ae6f101d97e73c3308c316e9f/commitments.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/5f1e9f73eef0460ae6f101d97e73c3308c316e9f/STATUS.md) · [Commit `5f1e9f7`](https://github.com/zh3nggg/troika-three-body/commit/5f1e9f73eef0460ae6f101d97e73c3308c316e9f) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/e78a80438332dd8458ec39a354d319619f8d9e73...5f1e9f73eef0460ae6f101d97e73c3308c316e9f)
+
+## Draft fingerprints II
+
+One further fingerprint was recorded. The commitments give no information about the contents of the drafts.
+
+GitHub push `57837205494` on 2026-12-31 23:45:54 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/0817edc8d6b774dd4d36517ef4ba8a0362df483b/commitments.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/0817edc8d6b774dd4d36517ef4ba8a0362df483b/STATUS.md) · [Commit `0817edc`](https://github.com/zh3nggg/troika-three-body/commit/0817edc8d6b774dd4d36517ef4ba8a0362df483b) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/5f1e9f73eef0460ae6f101d97e73c3308c316e9f...0817edc8d6b774dd4d36517ef4ba8a0362df483b)
+
+## Cumulative time and local families
+
+The [tracking paper](https://github.com/zh3nggg/troika-three-body/blob/41664ace835854d16e5e45647fa20fa890534522/projects/sitnikov-geometry/tracking.md) proves dimension lower bounds, the half-time obstruction and the covering theorem. The [local families paper](https://github.com/zh3nggg/troika-three-body/blob/41664ace835854d16e5e45647fa20fa890534522/projects/sitnikov-geometry/local-families.md) treats independent past and future behaviour within one compact family and a residual statement for prescribed observation windows.
+
+GitHub push `57837540944` on 2026-12-31 23:49:09 UTC.
+
+[Project guide](https://github.com/zh3nggg/troika-three-body/blob/41664ace835854d16e5e45647fa20fa890534522/projects/sitnikov-geometry/guide.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/41664ace835854d16e5e45647fa20fa890534522/STATUS.md) · [Commit `41664ace`](https://github.com/zh3nggg/troika-three-body/commit/41664ace835854d16e5e45647fa20fa890534522) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/0817edc8d6b774dd4d36517ef4ba8a0362df483b...41664ace835854d16e5e45647fa20fa890534522)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.

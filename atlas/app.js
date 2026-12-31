@@ -124,8 +124,39 @@ function changeGrouping(chosen){
  detail=!detail
  navigate('lean/'+(n.masked?(detail?n.members[0]:n.group):chosen))
 }
+// Direct links saved before these releases still resolve. Only published targets occur here.
+const releasedTopics={"R29":"tracking","R25":"twin"}
+const releasedFiles={
+  "M154": "TrackingJoint",
+  "M158": "TwinPlane",
+  "M159": "TwinLimit",
+  "M160": "TrackingControl",
+  "M161": "TrackingInverse",
+  "M162": "TwinMixed",
+  "M163": "TrackingLower",
+  "M164": "TrackingObservation",
+  "M165": "TrackingTheorem",
+  "M167": "TrackingTarget",
+  "M168": "TrackingFlights",
+  "M169": "TwinProfile",
+  "M170": "TrackingGaps",
+  "M171": "TwinCarrier",
+  "M172": "TrackingWords",
+  "M173": "TrackingDimension",
+  "M174": "TrackingAlphabet",
+  "M175": "TwinLocal",
+  "G12": "TwinTheorem",
+  "G13": "TrackingTheorem"
+}
 function render(){
-  const [route,key]=location.hash.slice(1).split('/')
+  let [route,key]=location.hash.slice(1).split('/')
+  let resolved
+  if(route==='research'&&Object.hasOwn(releasedTopics,key))resolved=releasedTopics[key]
+  if(route==='lean'&&Object.hasOwn(releasedFiles,key))resolved='ThreeBody.SitnikovSize.'+releasedFiles[key]
+  if(resolved&&Object.hasOwn(route==='lean'?folded:d.graph.concepts,resolved)){
+    key=resolved
+    try{history.replaceState(null,'','#'+route+'/'+resolved)}catch{}
+  }
   if(['about','index'].includes(route)&&mode)return
   disposeSpace()
   mode=route==='lean'?'lean':'map'
