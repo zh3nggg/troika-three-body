@@ -1,0 +1,48 @@
+# TROIKA
+
+**T**hree-body **R**esearch on **O**scillation, **I**ntegrability, **K**AM and **A**llied problems
+
+AI-assisted work on the classical three-body problem and its relatives. Nothing here has been
+peer reviewed. Every statement carries a grade, and [STATUS.md](STATUS.md) lists them all.
+
+| Grade | Meaning |
+|---|---|
+| **L** | verified by the Lean 4 kernel with mathlib: no `sorry`, only the three standard axioms |
+
+## Results
+
+**[Sitnikov problem, every eccentricity](projects/sitnikov/README.md) (L).** Two primaries of
+mass 1/2 move on Kepler ellipses of eccentricity *e*; a massless body moves on the axis. For
+*every* 0 < *e* < 1 there are motions that oscillate in the past and in the future, and the years
+of all crossings of the plane of the primaries can be prescribed. No small parameter, no
+exceptional values, no transversality.
+
+**[Constraint theorem](projects/constraint/README.md) (L for the Sitnikov problem).** The
+oscillatory initial states are nowhere dense and lie in the closure of the escaping ones.
+
+## Check it yourself
+
+You need [elan](https://github.com/leanprover/elan). The first command downloads mathlib (about 7 GB).
+
+```bash
+cd lean
+lake exe cache get
+lake build
+lake env lean Check.lean   # prints the axioms used by each main theorem
+```
+
+The statement to read first is `sitnikov_oscillatory` in
+[NewtonThreeBody.lean](lean/ThreeBody/NewtonThreeBody.lean): it is about Newton's equations for
+three point masses in space.
+
+## How this was made
+
+Author: [zh3nggg](https://github.com/zh3nggg), assisted by the AI systems Claude (Anthropic) and GPT (OpenAI).
+The mathematics, the Lean code and the text were largely produced by AI under the author's direction.
+What backs the results is the Lean verification, which anyone can repeat; there has been no human
+expert review. Errors, once found, are recorded in [CORRECTIONS.md](CORRECTIONS.md). Corrections and
+references we have missed are welcome as issues.
+
+## Licence
+
+Open source: code under Apache-2.0, text and figures under CC BY 4.0. See [LICENSE](LICENSE).
