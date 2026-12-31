@@ -26,3 +26,7 @@ import ThreeBody
 #print axioms ThreeBody.ExampleAnnulus.model_applies
 #print axioms ThreeBody.Sitnikov.constraint_theorem
 #print axioms ThreeBody.Sitnikov.Kepler.constraint_hyperbolic
+#print axioms ThreeBody.Sitnikov.System.Symmetric.main
+#print axioms ThreeBody.Sitnikov.homographic
+#print axioms ThreeBody.Sitnikov.polygon
+#print axioms ThreeBody.Sitnikov.sitnikov_rich

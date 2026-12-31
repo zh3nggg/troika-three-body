@@ -28,3 +28,9 @@ import ThreeBody.SoftShadowing
 import ThreeBody.ParabolicInfinity
 import ThreeBody.ExampleAnnulus
 import ThreeBody.SitnikovConstraintPlane
+import ThreeBody.ShiftCalibration
+import ThreeBody.ShiftKernel
+import ThreeBody.ShiftStep
+import ThreeBody.ShiftGates
+import ThreeBody.ShiftMotions
+import ThreeBody.ShiftTheorem

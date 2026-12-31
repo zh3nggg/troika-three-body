@@ -18,6 +18,11 @@ mass 1/2 move on Kepler ellipses of eccentricity *e*; a massless body moves on t
 of all crossings of the plane of the primaries can be prescribed. No small parameter, no
 exceptional values, no transversality.
 
+**[General primaries](projects/general-primaries/README.md) (L).** The same for every even periodic
+distance of the primaries that grows over half a period, up to an explicit size. This covers regular
+polygons of 2 to 2900 primaries at every eccentricity, and gives all sixteen combinations of past and
+future final motions, for the Sitnikov problem too.
+
 **[Constraint theorem](projects/constraint/README.md) (L for the Sitnikov problem).** The
 oscillatory initial states are nowhere dense and lie in the closure of the escaping ones.
 
