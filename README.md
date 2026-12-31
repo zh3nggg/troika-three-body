@@ -33,6 +33,11 @@ motions (oscillatory, bounded, parabolic, hyperbolic escape of one body) occur. 
 estimates of Guardia, Martín, Paradela and Seara, listed there one by one. This part is not
 formalised.
 
+**[Is the oscillatory set null?](projects/null-set/README.md) (L and P).** Open for the real problem.
+For the *return map* followed by a remote delay, almost every choice of the delay makes the
+oscillatory set Lebesgue null (L). Another remote area-preserving change, continuously small, gives it
+positive area (P). So a proof of the conjecture must use the dynamics near infinity in detail.
+
 **[Rigidity](projects/rigidity/README.md) (P).** If every orbit that comes parabolically from infinity
 leaves parabolically again, must the distance of the primaries be constant? Yes near constants. In
 natural one-parameter families, yes except for a discrete set of parameters. Open in general.

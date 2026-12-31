@@ -30,3 +30,5 @@ import ThreeBody
 #print axioms ThreeBody.Sitnikov.homographic
 #print axioms ThreeBody.Sitnikov.polygon
 #print axioms ThreeBody.Sitnikov.sitnikov_rich
+#print axioms ThreeBody.Sitnikov.exists_null_delay
+#print axioms ThreeBody.Sitnikov.System.Gates.ae_null_delay
