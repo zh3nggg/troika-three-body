@@ -36,12 +36,19 @@ No transversality, no area preservation and no small parameter are used.
 
 ## What was known
 
-Alekseev (1969, *Quasirandom dynamical systems III*, Theorem 9) proved existence for small $e$.
-Moser (1973) is reported to have extended transversality by analyticity to all but exceptional
-values. Dankowicz and Holmes (1995) used Melnikov's method; **we have seen only the abstract of
-that paper**. Hu and Wu ([arXiv:2612.23487](https://arxiv.org/abs/2612.23487), December 2026)
-treat every eccentricity in a different problem, the *planar* elliptic restricted one. If you know
-of an earlier proof for all eccentricities, please open an issue.
+- Alekseev (1969, *Quasirandom dynamical systems III*, Theorem 9): existence for small $e$.
+- Dankowicz and Holmes (1995, J. Differential Equations 116, Theorem 2): for all but possibly
+  finitely many values of the eccentricity parameter in any bounded region, the invariant manifolds
+  of infinity intersect transversely, which gives a horseshoe. The proof uses Melnikov's method for
+  small $e$ and then analyticity. Moser (1973) is reported to have used a similar argument.
+
+What the theorem above adds is that **no value of $e$ has to be excluded**, that transversality is
+not needed, and that the proof is formally verified. At eccentricities where the intersection is
+transverse, the horseshoe gives more than we prove, namely hyperbolicity.
+
+Hu and Wu ([arXiv:2612.23487](https://arxiv.org/abs/2612.23487), December 2026) treat every
+eccentricity in a different problem, the *planar* elliptic restricted one. If you know of an earlier
+proof without exceptional eccentricities, please open an issue.
 
 ## Files
 
