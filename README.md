@@ -8,6 +8,7 @@ peer reviewed. Every statement carries a grade, and [STATUS.md](STATUS.md) lists
 | Grade | Meaning |
 |---|---|
 | **L** | verified by the Lean 4 kernel with mathlib: no `sorry`, only the three standard axioms |
+| **C** | complete written proof, conditional on explicitly listed results from the literature; not refereed |
 
 ## Results
 
@@ -19,6 +20,12 @@ exceptional values, no transversality.
 
 **[Constraint theorem](projects/constraint/README.md) (L for the Sitnikov problem).** The
 oscillatory initial states are nowhere dense and lie in the closure of the escaping ones.
+
+**[Planar three-body problem, all masses](projects/equal-masses/README.md) (C).** For arbitrary
+positive masses, three equal masses included, all sixteen combinations of past and future final
+motions (oscillatory, bounded, parabolic, hyperbolic escape of one body) occur. Conditional on
+estimates of Guardia, Martín, Paradela and Seara, listed there one by one. This part is not
+formalised.
 
 ## Check it yourself
 
@@ -39,7 +46,7 @@ three point masses in space.
 
 Author: [zh3nggg](https://github.com/zh3nggg), assisted by the AI systems Claude (Anthropic) and GPT (OpenAI).
 The mathematics, the Lean code and the text were largely produced by AI under the author's direction.
-What backs the results is the Lean verification, which anyone can repeat; there has been no human
+What backs the results of grade L is the Lean verification, which anyone can repeat; there has been no human
 expert review. Errors, once found, are recorded in [CORRECTIONS.md](CORRECTIONS.md). Corrections and
 references we have missed are welcome as issues.
 
