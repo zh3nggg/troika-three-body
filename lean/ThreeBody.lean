@@ -41,3 +41,4 @@ import ThreeBody.SitnikovBoundary.ParabolicEnvelope
 import ThreeBody.SitnikovBoundary.FinalClasses
 import ThreeBody.SitnikovSize.Physical
 import ThreeBody.SitnikovSize.CrossPhysical
+import ThreeBody.SitnikovSize.NeighbourTheorem

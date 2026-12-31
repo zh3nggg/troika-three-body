@@ -56,3 +56,12 @@ import ThreeBody
 #print axioms ThreeBody.SitnikovSize.Physical.dimension_for_eccentricity
 #print axioms ThreeBody.SitnikovSize.Physical.critical_slice
 #print axioms ThreeBody.SitnikovSize.Cross.kepler_bounded_slice
+#print axioms ThreeBody.SitnikovSize.Neighbour.profile_dimension
+#print axioms ThreeBody.SitnikovSize.Neighbour.kepler_profile
+#print axioms ThreeBody.SitnikovSize.Neighbour.two_profiles_dimension
+#print axioms ThreeBody.SitnikovSize.Neighbour.kepler_two_profiles
+#print axioms ThreeBody.SitnikovSize.Neighbour.local_profile_dimension
+#print axioms ThreeBody.SitnikovSize.Neighbour.kepler_local_profile
+#print axioms ThreeBody.SitnikovSize.Neighbour.profile_bounds
+#print axioms ThreeBody.SitnikovSize.Neighbour.tilted_profiles
+#print axioms ThreeBody.SitnikovSize.Neighbour.kepler_profiles

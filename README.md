@@ -32,6 +32,8 @@ oscillatory initial states are nowhere dense and lie in the closure of the escap
 greater than 3/5 in every left neighbourhood of the critical speed. In every fixed-date state
 plane the forward local bound is greater than 8/5 at the oscillatory closure. All six types
 of forward motion have the same frontier.
+The dimension bounds also hold for each [prescribed time fraction](projects/sitnikov-geometry/profiles.md).
+The two-sided result allows independent past and future fractions in the full state plane.
 
 **[Planar three-body problem, all masses](projects/equal-masses/README.md) (C).** For arbitrary
 positive masses, three equal masses included, all sixteen combinations of past and future final

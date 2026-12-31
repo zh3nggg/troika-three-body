@@ -15,6 +15,7 @@ Lean names are in the namespace `ThreeBody`.
 | Six forward classes, common frontier for any nonempty proper grouping, in every fixed-date plane | L | `Sitnikov.EscapeStrata.kepler_final_classes` |
 | Prescribed late flights and residual physical-time windows on the boundary | L | `Sitnikov.EscapeStrata.kepler_late_codes`, `Sitnikov.EscapeStrata.kepler_statistics` |
 | Residual cluster interval [−9/2, 9/2] for cubed height over squared time and two families of irregular time averages | L | `Sitnikov.EscapeStrata.kepler_envelope` |
+| Prescribed physical-time fractions in the two distant slow regions, with uniform dimension bounds for each launch date, local forward states and independent past and future profiles in the state plane | L | [Time profiles](projects/sitnikov-geometry/profiles.md) · `SitnikovSize.Neighbour.kepler_profiles`, `SitnikovSize.Neighbour.tilted_profiles` |
 | Even periodic primaries, c ≤ 7, tilted over half a period: prescribed crossings, all sixteen combinations of final motions | L | `Sitnikov.System.Symmetric.main` |
 | The same for the Sitnikov problem and for regular N-gons, 2 ≤ N ≤ 2900, all 0<e<1 | L | `Sitnikov.sitnikov_rich`, `Sitnikov.polygon` |
 | Soft shadowing in any dimension, tangential crossings allowed | L | `SoftScattering.exists_oscillating` |

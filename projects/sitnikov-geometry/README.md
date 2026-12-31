@@ -47,6 +47,10 @@ More precisely, there are six disjoint classes of forward motion. A trajectory h
 
 These statements concern the axial differential equation itself. They give no sign or value for the Lebesgue area of the oscillatory set. No restriction to a small eccentricity or to a transversal intersection of invariant manifolds is imposed. The circular and collision limits are excluded.
 
+## Prescribed time fractions
+
+For every $0\leq \alpha\leq 1$, one may also prescribe that a fraction $\alpha$ of physical time be spent far above the plane at arbitrarily small speed, and the remaining fraction far below. The speed-line and local plane bounds above still hold for each fraction. The global two-sided bound permits independent prescriptions in the two time directions. See the [proof and precise quantifiers](profiles.md).
+
 ## Relation to previous results
 
 Gorodetski and Kaloshin obtain **full** dimension for two-sided oscillations for a residual subset of an open set of eccentricities accumulating at zero. Their proof includes the two-dimensional section at date zero. Finite-time flow carries that conclusion to other dates. Our estimates hold for **every** $0<e<1$, and the first one fixes the exact crossing date inside a speed interval of arbitrarily small width. See [their Theorem 2 and §8](https://arxiv.org/pdf/2610.25750v1#page=7) and the [detailed comparison](dimension.md#comparison-with-earlier-work).
