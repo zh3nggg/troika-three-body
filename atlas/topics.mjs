@@ -1,0 +1,260 @@
+// A deliberately curated mathematical graph. Each arrow cites the relevant
+// proof or discussion. The separate file graph is extracted by build.mjs.
+export function research({source, files}) {
+  const concepts = {}, edges = []
+  function moduleName(name) {
+    return 'ThreeBody.' + name.replace(/^D\./, 'SitnikovSize.').replace(/^B\./, 'SitnikovBoundary.')
+  }
+  function ref(pointer) {
+    const [where, range] = pointer.split(':')
+    const path = where[0] === '@'
+      ? 'projects/' + where.slice(1) + (where.endsWith('.md') ? '' : '/README.md')
+      : 'lean/' + moduleName(where).replaceAll('.', '/') + '.lean'
+    return source(path, range)
+  }
+  const grades = {
+    L: 'L · Lean verified', P: 'P · Written proof', C: 'C · Conditional argument',
+    Q: 'Open in the cited note'
+  }
+  function topic(id, label, grade, note, document, modules = []) {
+    if (concepts[id]) throw Error('Repeated topic ' + id)
+    const [file, ...extras] = modules.map(moduleName)
+    const owner = grade === 'Q' ? 'open' : file ? files[file].owner : 'claude'
+    const links = [[document.startsWith('@') ? 'Read note' : 'Read argument', ref(document)]]
+    if (file && document.startsWith('@')) links.push(['Lean source', files[file].path])
+    concepts[id] = {label, note, owner, tag: grades[grade], state: grade === 'Q' ? 'candidate' : 'published', file, extras, links}
+  }
+  function join(kind, a, b, text, evidence) {
+    if (!concepts[a] || !concepts[b]) throw Error('Unresolved link ' + a + ' → ' + b)
+    edges.push([a, b, kind, text, ref(evidence)])
+  }
+  const use = (...p) => join('proof', ...p)
+  const compare = (...p) => join('method', ...p)
+  const ask = (...p) => join('idea', ...p)
+  const geom = '@sitnikov-geometry', dim = geom + '/dimension.md', bd = geom + '/boundary.md'
+
+  // Crossing geometry
+  topic('flow', 'Axial flow', 'L',
+    'The third body moves on a line perpendicular to the orbit of the primaries. Its height and velocity at a fixed date form the two-dimensional state plane.',
+    '@sitnikov', ['SitnikovFlow', 'SitnikovReturn'])
+  topic('speed', 'Critical speed', 'L',
+    'A launch is specified by a crossing date and an upward velocity. The critical speed separates returns from hyperbolic escape. Comparison of two parabolic motions detects an asymmetry between opposite phases.',
+    'Sitnikov:160-167', ['Sitnikov', 'SitnikovCompare'])
+  topic('gates', 'Kepler gates', 'L',
+    'At each eccentricity strictly between zero and one, two phase windows force different outcomes for the next flight. This supplies the gates used in the crossing constructions.',
+    'SitnikovOscillation:204-212', ['SitnikovOscillation'])
+  topic('crossing', 'Crossing lemma', 'L',
+    'An elementary intermediate-value argument selects a subarc crossing a prescribed interval. Nested choices then give a point meeting all finite requirements.',
+    'SitnikovGates:200', ['SitnikovGates', 'Nested'])
+  topic('years', 'Prescribed years', 'L',
+    'Given gates, a bi-infinite sequence of sufficiently separated years can be realised by one orbit. The minimum gap depends on the system.',
+    'SitnikovTwoSided:144-149', ['SitnikovTwoSided'])
+  topic('newton', 'Newtonian oscillation', 'L',
+    'For every 0 < e < 1 an actual spatial solution oscillates in both time directions. Both primaries have mass 1/2. The third body is massless.',
+    '@sitnikov', ['NewtonThreeBody'])
+  topic('section', 'Launch section', 'L',
+    'Oscillatory speeds approximate critical speed at every date. Projecting the set of launches onto the date axis gives dimension at least one for the entire section. A fixed date needs a separate argument.',
+    'SitnikovDimension:186-207', ['SitnikovDimension'])
+  topic('shift', 'General primaries', 'L',
+    'For even periodic squared distance c with a positive lower bound, a Lipschitz bound, half-period tilt and c ≤ 7, an action comparison supplies the gates. All sixteen past and future motion pairs occur.',
+    '@general-primaries', ['ShiftTheorem', 'ShiftGates', 'ShiftStep'])
+  topic('polygon', 'Polygonal primaries', 'L',
+    'The axial result covers regular polygons with 2 to 2,900 primaries. The reduction from the spatial Newton equations has been formalised here for two primaries.',
+    '@general-primaries:17-22', ['ShiftTheorem'])
+  topic('large', 'Beyond the size bound?', 'Q',
+    'Can the conclusion for tilted symmetric laws survive without c ≤ 7? The comparison argument uses a reach estimate which becomes problematic for large laws.',
+    '@general-primaries:35-41')
+  compare('flow', 'speed', 'The comparison uses the scalar flight equation for two parabolic motions.', 'SitnikovCompare:343')
+  use('speed', 'gates', 'Strict order at opposite quarter phases gives the gate inequalities in the Kepler case.', 'SitnikovOscillation:204-212')
+  use('crossing', 'years', 'Repeated crossings and compact limits realise first finite and then two-sided schedules.', 'SitnikovGates:269-319')
+  use('years', 'newton', 'Choosing gaps which grow in both directions produces the axial orbit used in the spatial construction.', 'NewtonThreeBody:209-218')
+  use('gates', 'newton', 'The Kepler gates specialise the two-sided construction to each eccentricity.', 'SitnikovTwoSided:310-321')
+  use('crossing', 'section', 'At the end of an arc, nearby returning launches can make arbitrarily long flights.', 'SitnikovDimension:115-146')
+  use('years', 'shift', 'Once gates are available, the general theorem invokes the two-sided coding theorem.', 'ShiftTheorem:37-42')
+  compare('gates', 'shift', 'Both arguments seek an asymmetry of speeds. The general proof reaches it through action comparison.', '@general-primaries:24-33')
+  use('shift', 'polygon', 'The explicit size estimate applies the general criterion to these axial laws.', 'ShiftTheorem:205-231')
+  ask('shift', 'large', 'The reach estimate is the step where the size restriction enters.', 'ShiftGates:382-430')
+
+  // Constraints and escape
+  topic('phase', 'Phase pinning', 'L',
+    'In an abstract scattering map, pinning and containment combine with assumptions on measure and asymptotic phase to restrict oscillatory points.',
+    'AsymptoticPhase:126-144', ['AsymptoticPhase', 'Pinning', 'Containment', 'Dichotomy'])
+  topic('area', 'Area comparison', 'L',
+    'At one common observation date, the remaining area of a family of deep flights tends to zero. A volume inequality transports the estimate back to the launch section.',
+    'SitnikovConstraint:188-226', ['SitnikovConstraint', 'SitnikovConstraintDeep', 'SitnikovMeasureLiouville'])
+  topic('constraint', 'Nowhere density', 'L',
+    'Forward oscillatory states are nonempty, nowhere dense and in the closure of escaping states. This leaves their Lebesgue measure undecided.',
+    '@constraint', ['SitnikovConstraintPlane', 'SitnikovConstraintOpen'])
+  topic('layers', 'Escape layers', 'L',
+    'Group launches by the number of returns before escape. Individual parabolic layers and infinite selections of layers have explicit closure formulas.',
+    bd, ['B.Boundary', 'B.Strata', 'B.Exits'])
+  topic('tails', 'Prescribed tails', 'L',
+    'An arc entering near a parabolic end can be steered through prescribed late return windows. Constant tails give bounded motion on the boundary.',
+    'B.Coding:159-192', ['B.Coding'])
+  topic('directed', 'Directed escape', 'L',
+    'Signs of escape and zero versus nonzero limiting speed give four different exits. Their frontiers agree in the fixed-date state plane.',
+    'B.EscapePlane:289-319', ['B.EscapePlane', 'B.ParabolicPlane', 'B.SitnikovEscape'])
+  topic('boundary', 'Six motion classes', 'L',
+    'The four directed exits, bounded motion and oscillation partition each state plane. Every nonempty proper union has the same frontier. Connectedness of the regions is a separate issue.',
+    bd, ['B.FinalClasses', 'B.Bounded'])
+  topic('statistics', 'Residual windows', 'L',
+    'Relative to the common boundary, residual sets realise prescribed long windows of different behaviour. A countable family of schedules is fixed before taking the residual set.',
+    'B.PlaneStatistics:141-164', ['B.PlaneStatistics', 'B.EscapeStatistics', 'B.Historic'])
+  topic('envelope', 'Excursion envelope', 'L',
+    'On a dense residual subset of the boundary, the set of limit points of z(T)³/T² is exactly [−9/2, 9/2]. The same construction gives irregular time averages.',
+    bd, ['B.ParabolicEnvelope'])
+  compare('phase', 'area', 'Both proofs restrict open sets by phase and measure. In the physical proof one synchronises actual dates directly.', 'SitnikovConstraint:188-226')
+  use('area', 'constraint', 'The launch-section constraint passes through the return maps to the fixed-date plane.', 'SitnikovConstraintPlane:179-197')
+  use('gates', 'constraint', 'The Kepler theorem supplies gates for the constraint in the actual equation.', 'SitnikovConstraintPlane:233-239')
+  use('constraint', 'layers', 'The launch version of the constraint is used for accumulation of the union of parabolic layers.', 'B.Boundary:224-246')
+  use('layers', 'directed', 'Late returns of either parity put both escape directions on the section boundary, then on the plane boundary.', 'B.Exits:101-146')
+  use('layers', 'tails', 'The end-of-arc construction selects a late return and retains boundary membership in the limit.', 'B.Coding:264-316')
+  use('tails', 'boundary', 'Bounded tails provide the dense bounded part required for the partition argument.', 'B.FinalClasses:34-64')
+  use('directed', 'boundary', 'Common frontiers for the four exits combine with the other two pieces of the partition.', 'B.FinalClasses:93-126')
+  use('tails', 'statistics', 'Bounded late motion supplies long time intervals in a compact region.', 'B.PlaneStatistics:76-100')
+  use('directed', 'statistics', 'Both parabolic ends are dense on the frontier. Flow continuity transfers each finite time window.', 'B.SitnikovEscape:109-117')
+  use('statistics', 'envelope', 'Intersecting residual conditions yields the joint cluster and time-average conclusions.', 'B.ParabolicEnvelope:277-305')
+  use('speed', 'envelope', 'Parabolic comparison bounds the scaled height. The two extremal limits are realised densely.', 'B.ParabolicEnvelope:225-250')
+
+
+  // Hausdorff dimension
+  topic('clock', 'Return distortion', 'L',
+    'Two long returning flights of duration at most U have a truncated landing-distance estimate with growth of order U⁵ᐟ³. This is a finite-difference estimate on actual returns.',
+    'D.Landing:229-257', ['D.Landing', 'D.Growth', 'D.Energy', 'D.Clock', 'D.Split', 'D.Flight'])
+  topic('pressure', 'Finite alphabet', 'L',
+    'A sufficiently rich finite family of separated flight windows admits a weight exponent s greater than 3/5. It is chosen for the fixed system.',
+    'D.Alphabet:101', ['D.Alphabet'])
+  topic('decode', 'Hölder decoding', 'L',
+    'Separation of return windows and a distortion budget allow one to read back a continuous parameter from the flights. Its regularity gives a lower bound for Hausdorff dimension.',
+    'D.Decode:97-123', ['D.Decode', 'D.Schedule', 'D.Size'])
+  topic('entry', 'Critical entry', 'L',
+    'One can enter the coding region from an arbitrarily short interval below critical speed, keeping the launch date fixed. A common construction works on a small interval of dates.',
+    'D.Patch:23-45', ['D.Patch', 'D.Seed'])
+  topic('slice', 'Speed fibres', 'L',
+    'At every upward crossing date and for each 0 < e < 1, every left neighbourhood of the critical speed contains forward oscillatory speeds of Hausdorff dimension greater than 3/5.',
+    dim, ['D.Physical', 'D.Local'])
+  topic('transport', 'Flow transport', 'L',
+    'Local control of the section maps and flight flow transports dimension bounds from crossing data to physical states at a fixed date.',
+    'D.Section:197-214', ['D.Section', 'D.SectionLand'])
+  topic('dimension', 'Local dimension', 'L',
+    'For every 0 < e < 1, at every observation date, the forward oscillatory states have Hausdorff dimension greater than 8/5 inside any open set that meets their closure.',
+    dim, ['D.Local', 'D.Patch'])
+  topic('glue', 'Orbit gluing', 'L',
+    'The gluing lemma aligns one past itinerary and one future itinerary on the same trajectory. It can be used without the full classification of final motions.',
+    'ShiftMotions:219-246', ['ShiftMotions'])
+  topic('both', 'Two time directions', 'L',
+    'For every 0 < e < 1 the initial states oscillating in both directions have dimension greater than 6/5 in every fixed-date plane. This bound concerns the whole plane.',
+    dim, ['D.SectionBoth', 'D.Both'])
+  topic('finite', 'Bounded decoder', 'L',
+    'A finite-alphabet decoder uses separated windows without forcing unbounded late flights. This permits bounded tails and a positive dimension estimate at the same time.',
+    'D.CrossDecode:19-50', ['D.CrossDecode'])
+  topic('bounded', 'Bounded frontier', 'L',
+    'On each launch-speed line, the two speed-set frontiers share bounded motions of dimension greater than 3/5 locally below critical speed. Their first excursion can exceed any fixed height. A uniform height cap starts at the first return.',
+    dim, ['D.CrossPhysical', 'D.CrossEntry'])
+  use('flow', 'clock', 'Two flight legs are estimated separately and recombined at landing.', 'D.Landing:229-257')
+  use('clock', 'decode', 'The growth estimate sets the cost of each window in the inverse Hölder estimate.', 'D.Decode:35-46')
+  use('pressure', 'decode', 'Weights for ordinary windows pay for a sparse sequence of forced long flights.', 'D.Schedule:138-163')
+  use('tails', 'entry', 'The entry step uses the arc construction for prescribing later flights.', 'D.Seed:75-95')
+  use('entry', 'slice', 'The patch construction fixes the date and restricts initial speeds to the requested interval.', 'D.Local:35-85')
+  use('decode', 'slice', 'The flight data recover a parameter interval from the oscillatory speeds.', 'D.Patch:47-85')
+  compare('section', 'slice', 'The earlier bound comes from projecting onto the date axis. The speed estimate keeps the date fixed.', 'D.Physical:68-110')
+  use('transport', 'dimension', 'Transport through finitely many landings moves the constructed sets into the chosen neighbourhood.', 'D.Local:89-117')
+  use('layers', 'dimension', 'Late parabolic counts give a suitable entrance inside any patch meeting the oscillatory closure.', 'D.Local:89-117')
+  use('entry', 'dimension', 'Varying the launch date on a common patch supplies a parameter square.', 'D.Patch:47-85')
+  use('decode', 'dimension', 'Decoding the speed parameter uniformly while retaining the date supplies the bound above 1 + 3/5.', 'D.Local:89-117')
+  use('years', 'both', 'The gate-level prescribed-years result realises the two-sided schedule.', 'D.Both:108-118')
+  use('glue', 'both', 'The actual gluing lemma connects the two time directions.', 'D.Both:51-79')
+  use('decode', 'both', 'Reading both codes produces a two-parameter set on a section.', 'D.Both:84-125')
+  use('transport', 'both', 'The two-sided section estimate passes to the state plane at an arbitrary observation date.', 'D.SectionBoth:73-106')
+  use('pressure', 'finite', 'The same finite alphabet admits a separate decoder for bounded flights.', 'D.CrossDecode:19-50')
+  use('clock', 'finite', 'One-step separation is certified using the return estimate in the bounded-speed proof.', 'D.CrossPhysical:103-150')
+  use('entry', 'bounded', 'A limit of oscillatory approximants at one date preserves every finite return window.', 'D.CrossEntry:39-89')
+  use('finite', 'bounded', 'Finite decoding retains the dimension lower bound with a cap after the first return.', 'D.CrossPhysical:103-150')
+  use('tails', 'bounded', 'A uniform upper bound on later flight times supplies the height bound.', 'D.CrossPhysical:68-99')
+
+  // Measure and rigidity
+  topic('null', 'Zero area for the ODE?', 'Q',
+    'Do oscillatory initial conditions for the original differential equation have zero Lebesgue measure? Density, category and the present dimension estimates do not decide this.',
+    '@null-set:5-13')
+  topic('delay', 'Delayed returns', 'L',
+    'For a modified return map, a delay applied far out makes oscillatory launches null while preserving their existence at every date. There is also an almost sure result for independent random delays on prescribed levels.',
+    '@null-set:27-62', ['NullSetSitnikov', 'NullSet', 'NullSetRandom'])
+  topic('baire', 'Generic delays', 'P',
+    'A residual set of delays in the specified function space gives a null oscillatory set. The topology of this function space matters.',
+    '@null-set:67-75')
+  topic('positive', 'Positive area', 'P',
+    'A different area-preserving change near infinity produces a positive-area oscillatory set. The small-displacement version controls the phase and logarithmic depth, with no bound on derivatives.',
+    '@null-set:77-99')
+  topic('smooth', 'Small smooth changes?', 'Q',
+    'What happens under changes small in a differentiable norm? Both the leakage estimate for delays and the positive-area construction face additional constraints.',
+    '@null-set:119-127')
+  topic('rigidity', 'Local rigidity', 'P',
+    'At fixed mean and under a C³ bound, a transparent periodic law sufficiently close to a constant must be constant. The proof uses a positive Fourier kernel and a weighted remainder.',
+    '@rigidity:83-99')
+  topic('families', 'Analytic families', 'P',
+    'In analytic families the alternatives are transparency throughout or a discrete set of transparent parameters. The note treats scaling and constant shifts of a nonconstant law.',
+    '@rigidity:103-117')
+  topic('global', 'Global rigidity?', 'Q',
+    'Can a nonconstant periodic law be transparent, sending every incoming parabolic motion through to a parabolic exit? The local estimate loses control away from constants.',
+    '@rigidity:143-155')
+  ask('constraint', 'null', 'A nowhere dense set can still have positive area.', '@constraint:20-21')
+  ask('dimension', 'null', 'The lower bound for dimension leaves the area question open.', geom+':48')
+  use('gates', 'delay', 'The gates give a leak for the delay construction and specialise the result to Kepler motion.', 'NullSetSitnikov:479-494')
+  use('crossing', 'delay', 'Nested arcs preserve actual oscillatory launches after the modification.', 'NullSetSitnikov:455-469')
+  use('delay', 'baire', 'The written Baire argument reuses the first-record estimate at continuity points.', '@null-set:67-75')
+  compare('delay', 'positive', 'These two modifications yield opposite measure outcomes while preserving selected remote data.', '@null-set:111-127')
+  ask('delay', 'null', 'An answer for a changed return map leaves the original law to be studied.', '@null-set:11-13')
+  ask('positive', 'null', 'The positive-area example tests which features of the original dynamics a proof would need.', '@null-set:111-127')
+  ask('positive', 'smooth', 'Small displacement of the transported discs does not control derivatives.', '@null-set:95-99')
+  ask('delay', 'smooth', 'Smooth smallness could limit the available delay at a new record.', '@null-set:125-127')
+  compare('shift', 'rigidity', 'Both study variation of the primary law. The note compares action shifts with transparent scattering for even laws.', '@rigidity:119')
+  ask('rigidity', 'global', 'The small-displacement assumption limits the local result.', '@rigidity:143-155')
+  ask('families', 'global', 'Discreteness in the interior leaves open the existence of exceptional parameters.', '@rigidity:103-117')
+
+  // Scattering models and planar dynamics
+  topic('shadow', 'Soft shadowing', 'L',
+    'Crossing and nesting suffice to construct oscillatory trajectories in an abstract scattering system, including tangential crossings.',
+    'SoftShadowing:200-209', ['SoftShadowing'])
+  topic('parabolic', 'Parabolic infinity', 'L',
+    'Under the hypotheses of this abstract model, including shape crossings back into a specified open set, oscillatory points have codimension at most one.',
+    'ParabolicInfinity:197-248', ['ParabolicInfinity', 'ExampleAnnulus'])
+  topic('hopf', 'Hopf obstruction', 'L',
+    'Equivariance over the Hopf fibration forces each nonconstant Fourier coefficient to vanish somewhere. The zero can depend on the harmonic.',
+    'HopfObstruction:138-158', ['HopfObstruction'])
+  topic('inputs', 'Planar hypotheses', 'C',
+    'The planar note records estimates by Guardia, Martín, Paradela and Seara and a twist theorem in H1 to H5. The argument is conditional and records normalization differences.',
+    '@equal-masses:34-55')
+  topic('planar', 'Planar end states', 'C',
+    'For arbitrary positive masses at fixed negative energy and sufficiently large total angular momentum, the argument gives sixteen pairs of final motions under its stated hypotheses.',
+    '@equal-masses:142-199')
+  topic('horseshoe', 'Equal-mass horseshoe?', 'Q',
+    'Can the proposed KAM-curve crossing be made transverse for three equal masses? The bound in the note does not control the required angular term.',
+    '@equal-masses:201-205')
+  use('crossing', 'shadow', 'The abstract argument uses the elementary crossing lemma in the Sitnikov file.', 'SoftShadowing:137')
+  use('shadow', 'parabolic', 'The parabolic model supplies the data for the soft shadowing theorem.', 'ParabolicInfinity:197-248')
+  use('inputs', 'planar', 'The conditional proof uses annular scattering and KAM barriers under H1 to H5.', '@equal-masses:142-199')
+  compare('inputs', 'parabolic', 'The abstract model draws motivation from the planar passage estimates. The physical hypotheses are not verified by the model.', 'ParabolicInfinity:7-19')
+  compare('hopf', 'inputs', 'The Hopf calculation explains a limitation of uniform harmonic control over all shapes. The planar note works on an annulus.', 'HopfObstruction:8-14')
+  ask('planar', 'horseshoe', 'Prescribed end states do not settle the stronger hyperbolicity question.', '@equal-masses:201-205')
+  // Residence time and dimension
+  const profiles=geom+'/profiles.md'
+  topic('pairs', 'Paired excursions', 'L',
+    'A block of ordinary symbols is followed by two controlled excursions on opposite sides. Their total duration grows quadratically with the block index. An endpoint fraction can leave one of those durations bounded.',
+    profiles, ['D.NeighbourPlan', 'D.NeighbourCode'])
+  topic('clock-time', 'Physical time', 'L',
+    'Fix any height H and speed threshold V, both positive. The time well beyond H with speed below V has the prescribed fraction on each side. The estimate includes observations partway through a block.',
+    'D.NeighbourTime:166-182', ['D.NeighbourTime','D.NeighbourPassage','D.NeighbourDensity','D.NeighbourTranslate'])
+  topic('profiles', 'Time profiles', 'L',
+    'For each eccentricity one exponent s > 3/5 works for every prescribed fraction. The speed-line bound is s, the local forward bound is 1 + s and the global two-sided bound is 2s. Past and future fractions can be chosen independently in the whole state plane.',
+    profiles, ['D.NeighbourTheorem','D.NeighbourDimension','D.NeighbourLocal','D.NeighbourJoint','D.NeighbourPlane'])
+  use('pressure','pairs','The finite alphabet leaves enough weight for the inserted flights at the same strict exponent.','D.NeighbourPlan:39-80')
+  use('pairs','clock-time','Alternation fixes the spatial signs. A bound for the unfinished pair controls the continuous-time limit.','D.NeighbourTime:71-114')
+  use('clock-time','profiles','Each word gives the same prescribed occupation fractions for every realization.','D.NeighbourDimension:25-62')
+  use('entry','profiles','A common entrance date interval lets the speed estimate hold at any chosen launch date.','D.NeighbourDimension:63-99')
+  use('decode','profiles','The modified schedules still allow inverse decoding of a continuous parameter.','D.NeighbourDimension:37-62')
+  use('both','profiles','Two words are realised together, with the past word encoded using the complementary fraction after reversal.','D.NeighbourJoint:72-89')
+  use('layers','profiles','An even return count preserves the sign in the local forward argument.','D.NeighbourLocal:18-71')
+  use('transport','profiles','Transport to the observation date preserves the dimension bound and a finite time shift preserves the limiting fractions.','D.NeighbourPlane:63-85')
+  compare('statistics','profiles','The residual construction has irregular time averages. Each of these large level sets has a specified limit instead.',profiles)
+  return {concepts, charts: [{id:'main', focus:'dimension', edges}]}
+}

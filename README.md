@@ -11,6 +11,16 @@ peer reviewed. Every statement carries a grade, and [STATUS.md](STATUS.md) lists
 | **P** | complete written proof, read by an AI referee, not peer reviewed, not machine checked |
 | **C** | complete written proof, conditional on explicitly listed results from the literature; not refereed |
 
+## Explore the research
+
+<a href="https://zh3nggg.github.io/troika-three-body/#research/dimension"><img src="docs/research.svg" width="49%" alt="Open the 3D research map of results, methods and questions"></a>
+<a href="https://zh3nggg.github.io/troika-three-body/#lean/ThreeBody.SitnikovSize.Local"><img src="docs/lean.svg" width="49%" alt="Explore direct imports and transitive dependencies in Lean"></a>
+
+**[Research map](https://zh3nggg.github.io/troika-three-body/#research/dimension)** · **[Lean dependencies](https://zh3nggg.github.io/troika-three-body/#lean/ThreeBody.SitnikovSize.Local)** · [Text index](https://zh3nggg.github.io/troika-three-body/#index) · [Offline HTML](https://github.com/zh3nggg/troika-three-body/raw/refs/heads/main/docs/index.html)
+
+Select a node to follow the evidence. Colour shows status. Shape identifies recorded AI assistance.
+Proof grades appear separately. Unnamed points show connections only and make no claim to a result or priority.
+
 ## Results
 
 **[Sitnikov problem, every eccentricity](projects/sitnikov/README.md) (L).** Two primaries of

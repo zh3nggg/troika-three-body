@@ -4,26 +4,26 @@ Lean names are in the namespace `ThreeBody`.
 
 | Claim | Grade | Where |
 |---|---|---|
-| Sitnikov, all 0<e<1: oscillation in both time directions, for Newton's equations in space | L | `sitnikov_oscillatory` |
-| Every sequence of years with gaps at least K(e), indexed by the integers, is realised | L | `Sitnikov.exists_two_sided` |
-| At every date the parabolic launch speed is a limit of oscillatory ones; Hausdorff dimension ≥ 1 | L | `Sitnikov.oscillatory_launches` |
-| Oscillatory states are non-empty, nowhere dense, in the closure of the escaping states | L | `Sitnikov.constraint_theorem` |
-| Forward oscillatory speeds of dimension > 3/5 locally below the critical speed at every crossing date | L | `SitnikovSize.kepler_slice`, `SitnikovSize.Physical.critical_slice` |
-| At each crossing date, dimension > 3/5 for bounded motion on both speed-set frontiers locally below critical, with any requested first height exceeded and a uniform cap from the first return | L | `SitnikovSize.Cross.kepler_bounded_slice` |
-| Every fixed-date plane, forward dimension > 8/5 in each open set meeting the oscillatory closure, two-sided dimension > 6/5 globally | L | `SitnikovSize.kepler_local`, `SitnikovSize.kepler_both_plane` |
-| Exact escape-layer closures and frontiers for arbitrary selections of return counts | L | `Sitnikov.EscapeStrata.kepler_layers`, `Sitnikov.EscapeStrata.kepler_selection` |
-| Six forward classes, common frontier for any nonempty proper grouping, in every fixed-date plane | L | `Sitnikov.EscapeStrata.kepler_final_classes` |
-| Prescribed late flights and residual physical-time windows on the boundary | L | `Sitnikov.EscapeStrata.kepler_late_codes`, `Sitnikov.EscapeStrata.kepler_statistics` |
-| Residual cluster interval [−9/2, 9/2] for cubed height over squared time and two families of irregular time averages | L | `Sitnikov.EscapeStrata.kepler_envelope` |
-| Prescribed physical-time fractions in the two distant slow regions, with uniform dimension bounds for each launch date, local forward states and independent past and future profiles in the state plane | L | [Time profiles](projects/sitnikov-geometry/profiles.md) · `SitnikovSize.Neighbour.kepler_profiles`, `SitnikovSize.Neighbour.tilted_profiles` |
-| Even periodic primaries, c ≤ 7, tilted over half a period: prescribed crossings, all sixteen combinations of final motions | L | `Sitnikov.System.Symmetric.main` |
-| The same for the Sitnikov problem and for regular N-gons, 2 ≤ N ≤ 2900, all 0<e<1 | L | `Sitnikov.sitnikov_rich`, `Sitnikov.polygon` |
-| Soft shadowing in any dimension, tangential crossings allowed | L | `SoftScattering.exists_oscillating` |
-| The same near parabolic infinity, with codimension at most one | L | `ParabolicInfinity.exists_oscillating`, `ParabolicInfinity.le_dimH` |
-| Abstract constraint theorem for measure-preserving scattering maps | L | `ScatteringMap.oscillatory_boundary_of_phase` |
+| Sitnikov, all 0<e<1: oscillation in both time directions, for Newton's equations in space | L | [`sitnikov_oscillatory`](lean/ThreeBody/NewtonThreeBody.lean#L209) |
+| Every sequence of years with gaps at least K(e), indexed by the integers, is realised | L | [`Sitnikov.exists_two_sided`](lean/ThreeBody/SitnikovTwoSided.lean#L310) |
+| At every date the parabolic launch speed is a limit of oscillatory ones; Hausdorff dimension ≥ 1 | L | [`Sitnikov.oscillatory_launches`](lean/ThreeBody/SitnikovDimension.lean#L200) |
+| Oscillatory states are non-empty, nowhere dense, in the closure of the escaping states | L | [`Sitnikov.constraint_theorem`](lean/ThreeBody/SitnikovConstraintPlane.lean#L233) |
+| Forward oscillatory speeds of dimension > 3/5 locally below the critical speed at every crossing date | L | [`SitnikovSize.kepler_slice`](lean/ThreeBody/SitnikovSize/Local.lean#L121), [`SitnikovSize.Physical.critical_slice`](lean/ThreeBody/SitnikovSize/Physical.lean#L101) |
+| At each crossing date, dimension > 3/5 for bounded motion on both speed-set frontiers locally below critical, with any requested first height exceeded and a uniform cap from the first return | L | [`SitnikovSize.Cross.kepler_bounded_slice`](lean/ThreeBody/SitnikovSize/CrossPhysical.lean#L145) |
+| Every fixed-date plane, forward dimension > 8/5 in each open set meeting the oscillatory closure, two-sided dimension > 6/5 globally | L | [`SitnikovSize.kepler_local`](lean/ThreeBody/SitnikovSize/Local.lean#L129), [`SitnikovSize.kepler_both_plane`](lean/ThreeBody/SitnikovSize/SectionBoth.lean#L103) |
+| Exact escape-layer closures and frontiers for arbitrary selections of return counts | L | [`Sitnikov.EscapeStrata.kepler_layers`](lean/ThreeBody/SitnikovBoundary/SitnikovEscape.lean#L26), [`Sitnikov.EscapeStrata.kepler_selection`](lean/ThreeBody/SitnikovBoundary/SitnikovEscape.lean#L37) |
+| Six forward classes, common frontier for any nonempty proper grouping, in every fixed-date plane | L | [`Sitnikov.EscapeStrata.kepler_final_classes`](lean/ThreeBody/SitnikovBoundary/FinalClasses.lean#L170) |
+| Prescribed late flights and residual physical-time windows on the boundary | L | [`Sitnikov.EscapeStrata.kepler_late_codes`](lean/ThreeBody/SitnikovBoundary/SitnikovEscape.lean#L66), [`Sitnikov.EscapeStrata.kepler_statistics`](lean/ThreeBody/SitnikovBoundary/SitnikovEscape.lean#L109) |
+| Residual cluster interval [−9/2, 9/2] for cubed height over squared time and two families of irregular time averages | L | [`Sitnikov.EscapeStrata.kepler_envelope`](lean/ThreeBody/SitnikovBoundary/ParabolicEnvelope.lean#L277) |
+| Prescribed physical-time fractions in the two distant slow regions, with uniform dimension bounds for each launch date, local forward states and independent past and future profiles in the state plane | L | [Time profiles](projects/sitnikov-geometry/profiles.md) · [`SitnikovSize.Neighbour.kepler_profiles`](lean/ThreeBody/SitnikovSize/NeighbourTheorem.lean#L54), [`SitnikovSize.Neighbour.tilted_profiles`](lean/ThreeBody/SitnikovSize/NeighbourTheorem.lean#L48) |
+| Even periodic primaries, c ≤ 7, tilted over half a period: prescribed crossings, all sixteen combinations of final motions | L | [`Sitnikov.System.Symmetric.main`](lean/ThreeBody/ShiftTheorem.lean#L37) |
+| The same for the Sitnikov problem and for regular N-gons, 2 ≤ N ≤ 2900, all 0<e<1 | L | [`Sitnikov.sitnikov_rich`](lean/ThreeBody/ShiftTheorem.lean#L229), [`Sitnikov.polygon`](lean/ThreeBody/ShiftTheorem.lean#L205) |
+| Soft shadowing in any dimension, tangential crossings allowed | L | [`SoftScattering.exists_oscillating`](lean/ThreeBody/SoftShadowing.lean#L200) |
+| The same near parabolic infinity, with codimension at most one | L | [`ParabolicInfinity.exists_oscillating`](lean/ThreeBody/ParabolicInfinity.lean#L197), [`ParabolicInfinity.le_dimH`](lean/ThreeBody/ParabolicInfinity.lean#L257) |
+| Abstract constraint theorem for measure-preserving scattering maps | L | [`ScatteringMap.oscillatory_boundary_of_phase`](lean/ThreeBody/AsymptoticPhase.lean#L126) |
 | Planar three-body problem, all positive masses: all sixteen combinations of final motions | C | [note](projects/equal-masses/README.md) |
 | Transparent scattering forces constant primaries, near constants; discreteness in families | P | [note](projects/rigidity/README.md) |
-| Sitnikov return map followed by a delay at depth < e₀: null oscillatory set for almost every delay | L | `Sitnikov.exists_null_delay`, `Sitnikov.System.Gates.ae_null_delay` |
+| Sitnikov return map followed by a delay at depth < e₀: null oscillatory set for almost every delay | L | [`Sitnikov.exists_null_delay`](lean/ThreeBody/NullSetSitnikov.lean#L537), [`Sitnikov.System.Gates.ae_null_delay`](lean/ThreeBody/NullSetSitnikov.lean#L503) |
 | The same map changed by a C⁰-small area-preserving map near infinity: oscillatory set of positive area | P | [note](projects/null-set/README.md) |
 
 Not claimed: anything about the Lebesgue measure of oscillatory motions of the differential equation, which remains open.
