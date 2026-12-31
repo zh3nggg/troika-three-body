@@ -1,0 +1,85 @@
+# Publication record
+
+[Current claims](STATUS.md) · [Research projects](projects/README.md) · [Corrections](CORRECTIONS.md) · [Releases](https://github.com/zh3nggg/troika-three-body/releases)
+
+The links below preserve the version of each result as it entered this repository. For the current statement use the project guide and check the correction record. The dates are GitHub timestamps in UTC. A push and a release are different events. Neither establishes that a mathematical result was previously unknown.
+
+The source for the branch times is the repository [activity log](https://github.com/zh3nggg/troika-three-body/activity) and its [API](https://api.github.com/repos/zh3nggg/troika-three-body/activity?ref=refs%2Fheads%2Fmain&per_page=100). The first entry records branch creation. Subsequent entries record pushes to `main`. The numeric event identifiers below allow comparison with those records. The commit links use complete object identifiers even when their labels are shortened.
+
+## First Sitnikov results
+
+Spatial oscillation at every elliptic eccentricity, prescribed crossing years, the constraint theorem and abstract results on scattering. Read the next entry for a correction to the historical comparison.
+
+GitHub branch creation `57802302262` on 2026-12-31 18:48:04 UTC. Release [v0.1.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.1.0) followed on 2026-12-31 18:48:07 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/6ddedb0025560eba781341f50e55cc0c871e7237/projects/sitnikov/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/6ddedb0025560eba781341f50e55cc0c871e7237/STATUS.md) · [Commit `6ddedb0`](https://github.com/zh3nggg/troika-three-body/commit/6ddedb0025560eba781341f50e55cc0c871e7237)
+
+## Attribution correction
+
+The account of Dankowicz and Holmes (1995) was corrected. Their Theorem 2 already covers all but possibly finitely many eccentricities. The mathematical statements are unchanged.
+
+GitHub push `57803027983` on 2026-12-31 18:53:48 UTC. Release [v0.1.1](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.1.1) followed on 2026-12-31 18:53:50 UTC.
+
+[Correction](https://github.com/zh3nggg/troika-three-body/blob/e724ea0aadc46bcc0cf50d40525418bfc6819c13/CORRECTIONS.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/e724ea0aadc46bcc0cf50d40525418bfc6819c13/STATUS.md) · [Commit `e724ea0`](https://github.com/zh3nggg/troika-three-body/commit/e724ea0aadc46bcc0cf50d40525418bfc6819c13) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/6ddedb0025560eba781341f50e55cc0c871e7237...e724ea0aadc46bcc0cf50d40525418bfc6819c13)
+
+## Planar three-body problem
+
+The conditional result on all sixteen end-state pairs for arbitrary positive masses. Its five external hypotheses remain part of the statement.
+
+GitHub push `57803761324` on 2026-12-31 18:59:41 UTC. Release [v0.2.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.2.0) followed on 2026-12-31 18:59:43 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/f81ede66100b7d9579a6a21f5db80458d1a6fbe8/projects/equal-masses/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/f81ede66100b7d9579a6a21f5db80458d1a6fbe8/STATUS.md) · [Commit `f81ede6`](https://github.com/zh3nggg/troika-three-body/commit/f81ede66100b7d9579a6a21f5db80458d1a6fbe8) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/e724ea0aadc46bcc0cf50d40525418bfc6819c13...f81ede66100b7d9579a6a21f5db80458d1a6fbe8)
+
+## General primaries
+
+The axial theorem for even periodic primary laws, its Sitnikov specialisation and regular polygons.
+
+GitHub push `57804887402` on 2026-12-31 19:08:12 UTC. Release [v0.3.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.3.0) followed on 2026-12-31 19:08:14 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/2327acd3627cc75c2aedec373395be0a4be1b22c/projects/general-primaries/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/2327acd3627cc75c2aedec373395be0a4be1b22c/STATUS.md) · [Commit `2327acd`](https://github.com/zh3nggg/troika-three-body/commit/2327acd3627cc75c2aedec373395be0a4be1b22c) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/f81ede66100b7d9579a6a21f5db80458d1a6fbe8...2327acd3627cc75c2aedec373395be0a4be1b22c)
+
+## Transparency
+
+Local rigidity near a constant and discreteness results for families.
+
+GitHub push `57805295767` on 2026-12-31 19:11:22 UTC. Release [v0.4.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.4.0) followed on 2026-12-31 19:11:24 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/614a6d420de48e18bf9d1505f6e24ae1f1acb7cc/projects/rigidity/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/614a6d420de48e18bf9d1505f6e24ae1f1acb7cc/STATUS.md) · [Commit `614a6d4`](https://github.com/zh3nggg/troika-three-body/commit/614a6d420de48e18bf9d1505f6e24ae1f1acb7cc) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/2327acd3627cc75c2aedec373395be0a4be1b22c...614a6d420de48e18bf9d1505f6e24ae1f1acb7cc)
+
+## Modified return maps
+
+Null and positive-area oscillatory sets for two different modifications of the return map. The original measure problem remains open.
+
+GitHub push `57805933157` on 2026-12-31 19:16:19 UTC. Release [v0.5.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.5.0) followed on 2026-12-31 19:16:20 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/99378879da15a415eade2b28ef39a3bc2be80600/projects/null-set/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/99378879da15a415eade2b28ef39a3bc2be80600/STATUS.md) · [Commit `9937887`](https://github.com/zh3nggg/troika-three-body/commit/99378879da15a415eade2b28ef39a3bc2be80600) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/614a6d420de48e18bf9d1505f6e24ae1f1acb7cc...99378879da15a415eade2b28ef39a3bc2be80600)
+
+## Dimension and boundaries
+
+Fixed-date speed lines, their bounded frontier points, local forward dimension, global two-sided dimension, return layers, the common frontier of six classes and residual time statistics.
+
+GitHub push `57828279867` on 2026-12-31 22:23:16 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/08a935a02fc6f1258c7ee9967947226813fd7e3a/projects/sitnikov-geometry/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/08a935a02fc6f1258c7ee9967947226813fd7e3a/STATUS.md) · [Commit `08a935a`](https://github.com/zh3nggg/troika-three-body/commit/08a935a02fc6f1258c7ee9967947226813fd7e3a) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/99378879da15a415eade2b28ef39a3bc2be80600...08a935a02fc6f1258c7ee9967947226813fd7e3a)
+
+## Time fractions
+
+Prescribed occupation fractions with uniform dimension estimates and independent past and future choices.
+
+GitHub push `57830508261` on 2026-12-31 22:43:33 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/696a83ffbd57d2dd72117ff1f31cb40dc09e820b/projects/sitnikov-geometry/profiles.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/696a83ffbd57d2dd72117ff1f31cb40dc09e820b/STATUS.md) · [Commit `696a83f`](https://github.com/zh3nggg/troika-three-body/commit/696a83ffbd57d2dd72117ff1f31cb40dc09e820b) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/08a935a02fc6f1258c7ee9967947226813fd7e3a...696a83ffbd57d2dd72117ff1f31cb40dc09e820b)
+
+## Research and import maps
+
+The first interactive maps, reproducible layout and links from the claim register to Lean declarations. Unnamed points assert no results and establish no priority.
+
+GitHub push `57831029334` on 2026-12-31 22:48:19 UTC.
+
+[Viewer source](https://github.com/zh3nggg/troika-three-body/blob/ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0/docs/index.html) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0/STATUS.md) · [Commit `ce9c2df`](https://github.com/zh3nggg/troika-three-body/commit/ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/696a83ffbd57d2dd72117ff1f31cb40dc09e820b...ce9c2df5f2ca943bec3b267a1a24bf8c223dc5a0)
+
+## How to verify a revision
+
+Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
+
+The original proof files remain reachable from these links when the current guide changes. Corrections and withdrawals are recorded in [CORRECTIONS.md](CORRECTIONS.md) with a reference to the affected version.

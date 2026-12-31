@@ -1,0 +1,21 @@
+# Research projects
+
+Start with the question closest to yours. Each guide separates results by what can be stated and checked independently. The same proof may serve several results. Links return to the original source in that case.
+
+## [Oscillation at every eccentricity](sitnikov/guide.md)
+
+A massless particle moves along the normal to the plane of two equal primaries. Follow the proof from prescribed crossing years to spatial Newtonian motion, then ask which states can lie near escape. The guide distinguishes the differential equation from experiments with modified return maps.
+
+## [Geometry and physical time](sitnikov-geometry/guide.md)
+
+How much freedom remains once the launch date, the speed interval or the time spent far above the plane is fixed? This guide separates dimension bounds, common frontiers and the statistics seen along individual trajectories. It builds on the crossing construction in the first project.
+
+## [Final motions and scattering](general-primaries/guide.md)
+
+Start with the sixteen possible pairs of final motions for an axial system. Follow the applications to particular configurations, the abstract tools for scattering and the separate conditional argument for three positive masses.
+
+## Finding a precise statement
+
+The [claims table](../STATUS.md) links to the current declarations under the [Lean package](../lean/). The [publication record](../HISTORY.md) links to dated source snapshots. [Corrections](../CORRECTIONS.md) apply even when reading an earlier snapshot.
+
+[Back to TROIKA](../README.md)

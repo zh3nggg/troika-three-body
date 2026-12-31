@@ -1,5 +1,7 @@
 # Status of every claim
 
+[Research projects](projects/README.md) · [Dated source versions](HISTORY.md) · [Corrections](CORRECTIONS.md)
+
 Lean names are in the namespace `ThreeBody`.
 
 | Claim | Grade | Where |

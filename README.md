@@ -21,44 +21,19 @@ peer reviewed. Every statement carries a grade, and [STATUS.md](STATUS.md) lists
 Select a node to follow the evidence. Colour shows status. Shape identifies recorded AI assistance.
 Proof grades appear separately. Unnamed points show connections only and make no claim to a result or priority.
 
-## Results
+<a name="results"></a>
 
-**[Sitnikov problem, every eccentricity](projects/sitnikov/README.md) (L).** Two primaries of
-mass 1/2 move on Kepler ellipses of eccentricity *e*; a massless body moves on the axis. For
-*every* 0 < *e* < 1 there are motions that oscillate in the past and in the future, and the years
-of all crossings of the plane of the primaries can be prescribed. No small parameter, no
-exceptional values, no transversality.
+## Research projects
 
-**[General primaries](projects/general-primaries/README.md) (L).** The same for every even periodic
-distance of the primaries that grows over half a period, up to an explicit size. This covers regular
-polygons of 2 to 2900 primaries at every eccentricity, and gives all sixteen combinations of past and
-future final motions, for the Sitnikov problem too.
+| Project | Central question |
+|---|---|
+| **[Oscillation at every eccentricity](projects/sitnikov/guide.md)** | Can one prescribe the crossing years of a spatial Sitnikov orbit in both directions of time? |
+| **[Geometry and physical time](projects/sitnikov-geometry/guide.md)** | How large are the sets of initial states with a prescribed long-term behaviour? |
+| **[Final motions and scattering](projects/general-primaries/guide.md)** | Which pairs of past and future motions occur as the model or the masses change? |
 
-**[Constraint theorem](projects/constraint/README.md) (L for the Sitnikov problem).** The
-oscillatory initial states are nowhere dense and lie in the closure of the escaping ones.
+Each project leads to individual results, hypotheses and proofs. See the [project directory](projects/README.md), [claims and grades](STATUS.md), [publication record](HISTORY.md) and [corrections](CORRECTIONS.md).
 
-**[Oscillatory sets and escape boundaries](projects/sitnikov-geometry/README.md) (L).** For every
-0 < *e* < 1 and every crossing date the forward oscillatory speeds have Hausdorff dimension
-greater than 3/5 in every left neighbourhood of the critical speed. In every fixed-date state
-plane the forward local bound is greater than 8/5 at the oscillatory closure. All six types
-of forward motion have the same frontier.
-The dimension bounds also hold for each [prescribed time fraction](projects/sitnikov-geometry/profiles.md).
-The two-sided result allows independent past and future fractions in the full state plane.
-
-**[Planar three-body problem, all masses](projects/equal-masses/README.md) (C).** For arbitrary
-positive masses, three equal masses included, all sixteen combinations of past and future final
-motions (oscillatory, bounded, parabolic, hyperbolic escape of one body) occur. Conditional on
-estimates of Guardia, Martín, Paradela and Seara, listed there one by one. This part is not
-formalised.
-
-**[Is the oscillatory set null?](projects/null-set/README.md) (L and P).** Open for the real problem.
-For the *return map* followed by a remote delay, almost every choice of the delay makes the
-oscillatory set Lebesgue null (L). Another remote area-preserving change, continuously small, gives it
-positive area (P). So a proof of the conjecture must use the dynamics near infinity in detail.
-
-**[Rigidity](projects/rigidity/README.md) (P).** If every orbit that comes parabolically from infinity
-leaves parabolically again, must the distance of the primaries be constant? Yes near constants. In
-natural one-parameter families, yes except for a discrete set of parameters. Open in general.
+The measure of the oscillatory set for the original differential equation remains open. The [planar result for three positive masses](projects/equal-masses/README.md) is conditional.
 
 ## Check it yourself
 

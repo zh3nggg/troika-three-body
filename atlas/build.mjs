@@ -18,11 +18,13 @@ const earlier='99378879da15a415eade2b28ef39a3bc2be80600'
 const repo='https://github.com/zh3nggg/troika-three-body'
 const draft=process.argv.includes('--preview')
 const dest=draft?resolve(here,'preview'):resolve(root,'docs')
+// Navigation-only edits leave the linked research revision unchanged.
+const researchPaths=['lean','projects',':(exclude)projects/README.md',':(exclude)projects/*/guide.md']
 if(!draft){
-  assert.equal(git('diff','HEAD','--name-only','--','lean','projects'),'', 'Commit the research sources first')
-  assert.equal(git('ls-files','--others','--exclude-standard','--','lean','projects'),'', 'Review untracked research files')
+  assert.equal(git('diff','HEAD','--name-only','--',...researchPaths),'', 'Commit the research sources first')
+  assert.equal(git('ls-files','--others','--exclude-standard','--',...researchPaths),'', 'Review untracked research files')
 }
-const sha=git('log','-1','--format=%H','--','lean','projects')
+const sha=git('log','-1','--format=%H','--',...researchPaths)
 assert.match(sha,/^[\da-f]{40}$/)
 const docs=new Map()
 function source(path, range=null){
