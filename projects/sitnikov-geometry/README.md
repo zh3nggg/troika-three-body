@@ -51,6 +51,18 @@ These statements concern the axial differential equation itself. They give no si
 
 For every $0\leq \alpha\leq 1$, one may also prescribe that a fraction $\alpha$ of physical time be spent far above the plane at arbitrarily small speed, and the remaining fraction far below. The speed-line and local plane bounds above still hold for each fraction. The global two-sided bound permits independent prescriptions in the two time directions. See the [proof and precise quantifiers](profiles.md).
 
+## Cumulative occupation times
+
+Instead of prescribing a single fraction, prescribe a running total $F(T)$ for the time spent high above the plane at low speed. The total starts at zero and increases by at most the elapsed time. The target below the plane is $T-F(T)$. The same trajectory follows both targets to within $O(\sqrt{T})$ for each fixed pair of positive cutoffs. The order is optimal for equal sharing. [Theorems 1 and 2](tracking.md#1-statement) · [Proof of the obstruction](tracking.md#7-a-universal-obstruction-at-square-times)
+
+The respective dimension lower bounds are now $3/5$, $8/5$ and $6/5$. At each of these exponents every countable cover contains a member of infinite Hausdorff outer measure. [Theorem A](tracking.md#appendix-a-non-σ-finiteness-at-the-three-lower-bound-exponents)
+
+## Independent choices on a compact family
+
+In every nonempty relatively open part of one compact family, both time directions may be prescribed independently. A direction can exhibit oscillation with a given time fraction or parabolic escape of either sign. Two oscillatory directions give dimension greater than $6/5$, and one paired with parabolic escape gives dimension greater than $3/5$. [Theorem 1](local-families.md#1-the-compact-family)
+
+On this family, choose countably many sequences of observation windows whose left endpoints tend to infinity. A dense set of motions, given by a countable intersection of open sets, exhibits every pair of fractions along whole windows. The subsequence may depend on the motion, window sequence and target pair. [Theorem 2](local-families.md#2-a-typical-motion-on-this-family)
+
 ## Relation to previous results
 
 Gorodetski and Kaloshin obtain **full** dimension for two-sided oscillations for a residual subset of an open set of eccentricities accumulating at zero. Their proof includes the two-dimensional section at date zero. Finite-time flow carries that conclusion to other dates. Our estimates hold for **every** $0<e<1$, and the first one fixes the exact crossing date inside a speed interval of arbitrarily small width. See [their Theorem 2 and §8](https://arxiv.org/pdf/2610.25750v1#page=7) and the [detailed comparison](dimension.md#comparison-with-earlier-work).

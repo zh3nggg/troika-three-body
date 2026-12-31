@@ -31,4 +31,14 @@ Prescribe any fraction between zero and one for time spent far above the plane a
 
 [Statement and proof](profiles.md) · [Kepler case](../../lean/ThreeBody/SitnikovSize/NeighbourTheorem.lean#L54) · [Other primary motions](../../lean/ThreeBody/SitnikovSize/NeighbourTheorem.lean#L48) · [First version](../../HISTORY.md#time-fractions)
 
+## What can be prescribed beyond a limiting fraction?
+
+| Question | Conclusion | Lean |
+|---|---|---|
+| Can a time-dependent target be followed at every sufficiently large time? | [Tracking](tracking.md#1-statement) with square-root error and three dimension bounds | [Kepler law](../../lean/ThreeBody/SitnikovSize/TrackingTheorem.lean#L35) |
+| Can one ask for smaller error for all targets? | [Equal sharing](tracking.md#7-a-universal-obstruction-at-square-times) forces square-root errors infinitely often | [Obstruction](../../lean/ThreeBody/SitnikovSize/TrackingTheorem.lean#L43) |
+| How large are these sets at the three lower-bound exponents? | [No countable cover by sets of finite Hausdorff outer measure](tracking.md#appendix-a-non-σ-finiteness-at-the-three-lower-bound-exponents) | [Covering result](../../lean/ThreeBody/SitnikovSize/FineTrackTheorem.lean#L60) |
+| Can both directions be chosen in the same local family? | [Independent choices](local-families.md#1-the-compact-family) on every relative patch, including parabolic escape | [Compact family](../../lean/ThreeBody/SitnikovSize/TwinTheorem.lean#L98) |
+| Can a typical motion approximate all pairs of fractions? | [A dense Gδ](local-families.md#2-a-typical-motion-on-this-family) works for countably many sequences of entire windows | [Windows](../../lean/ThreeBody/SitnikovSize/TwinCalendar.lean#L57) |
+
 The [measure question](../sitnikov/guide.md#the-measure-question-for-modified-maps) remains open for the original equation.
