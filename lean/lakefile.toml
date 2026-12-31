@@ -8,3 +8,6 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "ThreeBody"
+# This library uses legacy imports of mathlib. Avoid repeating the module-system
+# advisory in every transitive build trace. Lean proof checks are unchanged.
+allowNonModules = true

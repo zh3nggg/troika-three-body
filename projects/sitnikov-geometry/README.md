@@ -1,0 +1,69 @@
+# Oscillatory initial conditions in the elliptic Sitnikov problem
+
+**zh3nggg · 31 December 2026 · Grade L · AI-assisted, no external peer review**
+
+For each eccentricity $0<e<1$, fix the instant at which the particle crosses the plane upwards. How large is the set of upward speeds leading to indefinitely repeated excursions of unbounded height? **In every left neighbourhood of the critical return speed its Hausdorff dimension is strictly greater than $3/5$.** We also obtain local bounds in the physical state plane and identify the common escape boundary there.
+
+[Proof of the dimension bounds](dimension.md) · [Escape boundaries and statistics](boundary.md) · [Lean checks](../../lean/Check.lean)
+
+## Equation and sets
+
+Use the normalization of the [Sitnikov note](../sitnikov/README.md). The two equal primaries have total mass one, their relative semimajor axis is one and their period is $2\pi$. Let $E$ solve $E(u)-e\sin E(u)=u$ and put $c(u)=((1-e\cos E(u))/2)^2$. With initial date $d$ and elapsed physical time $t$ the axial equation is
+
+$$
+\dot z=v,\qquad
+\dot v=-\frac{z}{(z^2+c(d+t))^{3/2}}.
+$$
+
+Write $O_d$ for initial states $(z(0),v(0))$ whose solution has arbitrarily late zeros and exceeds each prescribed height in absolute value at arbitrarily late times. For $O_d^{\pm}$ require the same two properties also in negative time, for the same solution. Write $U_d^+$ and $U_d^-$ for escape to positive and negative infinity, including escape at zero limiting speed. All closures and boundaries below are taken in the full state plane unless specified otherwise.
+
+## Results for every eccentricity
+
+1. **A prescribed crossing date.** At each real date $a$, let $v_*(a)$ be the supremum of positive speeds from $z=0$ which give a later zero. For every $\varepsilon>0$,
+
+$$
+\dim_H\{v>0:(0,v)\in O_a,\quad v_*(a)-\varepsilon<v<v_*(a)\}>\frac35.
+$$
+
+There is also a bound $C$ depending only on the eccentricity with the following property. At the same date, for every such interval and every $A>0$, consider the speeds giving forward bounded motion which lie on both speed-set frontiers (bounded and oscillatory), reach height greater than $A$ before the first return, and satisfy $|z|\le C$ from that return onward. This set has Hausdorff dimension greater than $3/5$. See the [fixed-line corollary](dimension.md#bounded-motion-on-a-fixed-speed-line).
+
+2. **A prescribed observation date.** For every real $d$ and every open set $V$ meeting $\overline{O_d}$,
+
+$$
+\dim_H(V\cap O_d)>\frac85,\qquad \dim_H O_d^{\pm}>\frac65.
+$$
+
+The second estimate is global. The first is local even at a point of the closure outside $O_d$.
+
+3. **A common boundary for six outcomes.** At each $d$ the set $X_d=\overline{O_d}$ is nonempty and nowhere dense, and
+
+$$
+X_d=\partial U_d^+=\partial U_d^-=\partial(U_d^+\cup U_d^-).
+$$
+
+More precisely, there are six disjoint classes of forward motion. A trajectory has bounded height for all future time, is oscillatory, or escapes in one of two directions with either zero or nonzero limiting speed. Every neighbourhood of every point of $X_d$ meets all six classes. **The union of any nonempty proper subfamily has boundary exactly $X_d$.** In particular, even the set of forward bounded states has this boundary.
+
+4. **Physical time on the boundary.** A dense residual subset of $X_d$ consists of points of $O_d$ for which the set of subsequential limits of $z(t)^3/t^2$ as $t\to+\infty$ is exactly $[-9/2,9/2]$. On the same set two families of bounded time averages have the full intervals of limits specified in the [boundary note](boundary.md). The residual set can depend on $e$ and $d$.
+
+These statements concern the axial differential equation itself. They give no sign or value for the Lebesgue area of the oscillatory set. No restriction to a small eccentricity or to a transversal intersection of invariant manifolds is imposed. The circular and collision limits are excluded.
+
+## Relation to previous results
+
+Gorodetski and Kaloshin obtain **full** dimension for two-sided oscillations for a residual subset of an open set of eccentricities accumulating at zero. Their proof includes the two-dimensional section at date zero. Finite-time flow carries that conclusion to other dates. Our estimates hold for **every** $0<e<1$, and the first one fixes the exact crossing date inside a speed interval of arbitrarily small width. See [their Theorem 2 and §8](https://arxiv.org/pdf/2610.25750v1#page=7) and the [detailed comparison](dimension.md#comparison-with-earlier-work).
+
+The boundary results use the [earlier constraint theorem](../constraint/README.md) and build on classical descriptions of escape layers and separating surfaces. The [boundary note](boundary.md#comparison-with-earlier-work) records these antecedents, including Sitnikov's 1960 forward existence statement and results of Alekseev, Llibre and Simó, Bakker and Simmons, and Costa Lesage. Our claims concern the full combinations of hypotheses and conclusions above. We make no claim of priority for the individual ingredients.
+
+## Verification and attribution
+
+We build on the [TROIKA code at 9937887](https://github.com/zh3nggg/troika-three-body/tree/99378879da15a415eade2b28ef39a3bc2be80600/lean/ThreeBody), in particular the Kepler gate construction, two-sided realization, phase-plane constraint and comparison estimates. The [Lean sources for dimension](../../lean/ThreeBody/SitnikovSize) and [for the escape boundary](../../lean/ThreeBody/SitnikovBoundary) contain the new arguments. In particular, the gate hypotheses used in intermediate statements are proved for the given Kepler law. `Physical.lean` identifies the critical speed by genuine future crossings and unfolds the two-sided section using the differential equation.
+
+From `lean/`, with the pinned Lean and mathlib versions and the dependency cache installed, run
+
+```sh
+lake build
+lake env lean Check.lean
+```
+
+The proofs use only the standard logical axioms `propext`, `Classical.choice` and `Quot.sound`. A kernel check concerns the precise formal statements. The interpretation of those statements and the comparisons with other work require separate scrutiny.
+
+zh3nggg set the research goals and standards for this work. GPT (OpenAI, via Codex) developed the estimates and arguments, wrote the new Lean modules and text, and carried out literature and verification checks. These modules depend on earlier AI-assisted work in this repository, credited in the [main README](../../README.md). The checking and review described here did not involve an external human referee. The [correction record](../../CORRECTIONS.md) applies to these results as well.

@@ -27,6 +27,12 @@ future final motions, for the Sitnikov problem too.
 **[Constraint theorem](projects/constraint/README.md) (L for the Sitnikov problem).** The
 oscillatory initial states are nowhere dense and lie in the closure of the escaping ones.
 
+**[Oscillatory sets and escape boundaries](projects/sitnikov-geometry/README.md) (L).** For every
+0 < *e* < 1 and every crossing date the forward oscillatory speeds have Hausdorff dimension
+greater than 3/5 in every left neighbourhood of the critical speed. In every fixed-date state
+plane the forward local bound is greater than 8/5 at the oscillatory closure. All six types
+of forward motion have the same frontier.
+
 **[Planar three-body problem, all masses](projects/equal-masses/README.md) (C).** For arbitrary
 positive masses, three equal masses included, all sixteen combinations of past and future final
 motions (oscillatory, bounded, parabolic, hyperbolic escape of one body) occur. Conditional on

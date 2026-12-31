@@ -37,3 +37,7 @@ import ThreeBody.ShiftTheorem
 import ThreeBody.NullSet
 import ThreeBody.NullSetRandom
 import ThreeBody.NullSetSitnikov
+import ThreeBody.SitnikovBoundary.ParabolicEnvelope
+import ThreeBody.SitnikovBoundary.FinalClasses
+import ThreeBody.SitnikovSize.Physical
+import ThreeBody.SitnikovSize.CrossPhysical

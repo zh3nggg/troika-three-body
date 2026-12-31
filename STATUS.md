@@ -8,6 +8,13 @@ Lean names are in the namespace `ThreeBody`.
 | Every sequence of years with gaps at least K(e), indexed by the integers, is realised | L | `Sitnikov.exists_two_sided` |
 | At every date the parabolic launch speed is a limit of oscillatory ones; Hausdorff dimension ≥ 1 | L | `Sitnikov.oscillatory_launches` |
 | Oscillatory states are non-empty, nowhere dense, in the closure of the escaping states | L | `Sitnikov.constraint_theorem` |
+| Forward oscillatory speeds of dimension > 3/5 locally below the critical speed at every crossing date | L | `SitnikovSize.kepler_slice`, `SitnikovSize.Physical.critical_slice` |
+| At each crossing date, dimension > 3/5 for bounded motion on both speed-set frontiers locally below critical, with any requested first height exceeded and a uniform cap from the first return | L | `SitnikovSize.Cross.kepler_bounded_slice` |
+| Every fixed-date plane, forward dimension > 8/5 in each open set meeting the oscillatory closure, two-sided dimension > 6/5 globally | L | `SitnikovSize.kepler_local`, `SitnikovSize.kepler_both_plane` |
+| Exact escape-layer closures and frontiers for arbitrary selections of return counts | L | `Sitnikov.EscapeStrata.kepler_layers`, `Sitnikov.EscapeStrata.kepler_selection` |
+| Six forward classes, common frontier for any nonempty proper grouping, in every fixed-date plane | L | `Sitnikov.EscapeStrata.kepler_final_classes` |
+| Prescribed late flights and residual physical-time windows on the boundary | L | `Sitnikov.EscapeStrata.kepler_late_codes`, `Sitnikov.EscapeStrata.kepler_statistics` |
+| Residual cluster interval [−9/2, 9/2] for cubed height over squared time and two families of irregular time averages | L | `Sitnikov.EscapeStrata.kepler_envelope` |
 | Even periodic primaries, c ≤ 7, tilted over half a period: prescribed crossings, all sixteen combinations of final motions | L | `Sitnikov.System.Symmetric.main` |
 | The same for the Sitnikov problem and for regular N-gons, 2 ≤ N ≤ 2900, all 0<e<1 | L | `Sitnikov.sitnikov_rich`, `Sitnikov.polygon` |
 | Soft shadowing in any dimension, tangential crossings allowed | L | `SoftScattering.exists_oscillating` |
