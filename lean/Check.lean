@@ -171,3 +171,6 @@ import ThreeBody
 #print axioms ThreeBody.SitnikovSize.Twin.Flex.classification_gates
 #print axioms ThreeBody.SitnikovSize.Twin.Flex.kepler_classification
 #print axioms ThreeBody.SitnikovSize.Twin.Flex.classification.attained
+#print axioms ThreeBody.Sitnikov.System.Symmetric.integral_speed_sq
+#print axioms ThreeBody.Sitnikov.Kepler.mean_square
+#print axioms ThreeBody.Sitnikov.Kepler.exists_critical_speed

@@ -48,3 +48,4 @@ import ThreeBody.SitnikovSize.FineTrackTheorem
 import ThreeBody.SitnikovSize.EdgeTrackTheorem
 import ThreeBody.SitnikovSize.TrackThresholdTheorem
 import ThreeBody.SitnikovSize.HistoryClassification
+import ThreeBody.SitnikovMeanSquare

@@ -210,18 +210,23 @@ export function research({source, files}) {
   compare('shift', 'rigidity', 'Both study variation of the primary law. The note compares action shifts with transparent scattering for even laws.', '@rigidity:119')
   ask('rigidity', 'global', 'The small-displacement assumption limits the local result.', '@rigidity:143-155')
   ask('families', 'global', 'Discreteness in the interior leaves open the existence of exceptional parameters.', '@rigidity:103-117')
-  topic('meansquare', 'Mean-square law', 'P',
+  topic('meansquare', 'Mean-square law', 'L',
     'The mean square of the critical launch speed from the plane equals twice the mean depth of the potential there. For the Sitnikov problem it has the same value at every eccentricity.',
-    '@hearing:15-17')
+    '@hearing:15-17', ['SitnikovMeanSquare'])
   topic('hearing', 'Hearing the primaries', 'P',
     'Near constant laws, and locally on an open dense set of periodic laws, the critical launch speed as a function of the date determines the motion of the primaries. Two derivatives are lost.',
-    '@hearing:25-32')
+    '@hearing:25-33')
+  topic('hearlarge', 'Hearing without closeness', 'P',
+    'Among laws of short period, and among slowly varying laws, the critical launch speed determines the law with a stability estimate. Two laws with the same critical speed have a difference that is one derivative smoother than the laws.',
+    '@hearing:38-44')
   topic('hearall', 'Global uniqueness?', 'Q',
-    'Can two very different periodic laws have the same critical launch speed at every date? It would suffice that the derivative is always injective and that the map is proper onto its image.',
-    '@hearing:106-114')
-  use('rigidity', 'hearing', 'The positive Fourier kernel of the rigidity note shows that no harmonic is lost at a constant law.', '@hearing:92-102')
-  compare('meansquare', 'hearing', 'Both follow from the velocity field of parabolic solutions.', '@hearing:60-76')
-  ask('hearing', 'hearall', 'Local uniqueness does not exclude a distant law with the same critical speed.', '@hearing:106-114')
+    'Can two very different periodic laws have the same critical launch speed at every date, when the period is comparable to the time of escape?',
+    '@hearing:161-169')
+  use('rigidity', 'hearing', 'The positive Fourier kernel of the rigidity note shows that no harmonic is lost at a constant law.', '@hearing:104-112')
+  use('rigidity', 'hearlarge', 'The sign of the same kernel survives averaging over constants, as Wiener\'s theorem requires.', '@hearing:116-159')
+  use('hearing', 'hearlarge', 'The formula for the second derivative of the critical speed gives the gain of one derivative.', '@hearing:116-159')
+  compare('meansquare', 'hearing', 'In the note both follow from the velocity field of parabolic solutions. The Lean proof uses the action instead.', '@hearing:72-102')
+  ask('hearlarge', 'hearall', 'Neither argument applies on intermediate time scales.', '@hearing:161-169')
 
   // Scattering models and planar dynamics
   topic('shadow', 'Soft shadowing', 'L',

@@ -2,9 +2,9 @@
 
 **Question.** In a Sitnikov-type problem $z''=-z/(z^2+c(t))^{3/2}$ with $c>0$ periodic, let $V(t)$ be the critical launch speed from $z=0$ at date $t$: faster particles escape, slower ones fall back. Does the function $V$ determine $c$?
 
-**Short answer.** Locally yes, near every constant $c$ and near every $c$ in an open dense set (Theorems 3, 4 and Corollary 5). The price is exactly two derivatives. Whether two very different $c$ can share the same $V$ is open. On the way one finds that for the Sitnikov problem the mean of $V^2$ is the same for all eccentricities (Theorem 1).
+**Short answer.** Yes, among laws with values in a fixed range $[m,M]$, if both have the same sufficiently short period or both vary sufficiently slowly (Theorems 6 and 7). The two laws need not be close to each other. For arbitrary periodic $c$ we know it locally: near every constant and near every $c$ in an open dense set (Theorems 3, 4 and Corollary 5). The price is exactly two derivatives. Whether two very different $c$ on an intermediate time scale can share the same $V$ is open. On the way one finds that for the Sitnikov problem the mean of $V^2$ is the same for all eccentricities (Theorem 1).
 
-**Status: grade P** (complete written proofs, AI-assisted, read by one independent AI referee, not peer reviewed, not machine checked). See "How this was checked".
+**Status.** Theorem 1 at $z=0$ for the Sitnikov problem and for even $2\pi$-periodic Lipschitz $c$ is **grade L**: [`Kepler.mean_square`](../../lean/ThreeBody/SitnikovMeanSquare.lean). Everything else is **grade P** (complete written proofs, AI-assisted, read by independent AI referees, not peer reviewed, not machine checked). See "How this was checked".
 
 ## 1. Setting and results
 
@@ -33,7 +33,17 @@ So $V''$ sees $c$ directly, up to a term that is one derivative smoother. A corn
 
 *Proof.* Isomorphisms form an open set. For density, apply Theorem 4 to the segment from the mean of $c$ to $c$. ∎
 
-Theorems 3 and 4 do not exclude a distant $c$ with the same $V$.
+Theorems 3 and 4 do not exclude a distant $c$ with the same $V$. The next two do, in two regimes. In Theorem 7 the laws need not be periodic.
+
+**Theorem 6 (short periods).** For all $0<m<M$ there are $P_0,C>0$ such that, if $c_1,c_2$ are $P$-periodic with $P\le P_0$ and values in $[m,M]$, then $\sup|c_1-c_2|\le C\,\|V_1-V_2\|_{C^2}$. In particular $V_1=V_2$ implies $c_1=c_2$.
+
+**Theorem 7 (slowly varying laws).** For all $0<m<M$ there are $L,\varepsilon,C>0$ such that the same conclusion holds for all continuous $c_1,c_2:\mathbb R\to[m,M]$ that oscillate by at most $\varepsilon$ on every interval of length $L$.
+
+This covers slow laws $c(\omega t)$, $c$ in a set of positive periodic functions that is compact in the sup norm and $\omega$ small, and all laws uniformly close to a given constant, with a closeness that depends on the constant but not on any period.
+
+**Corollary 8.** For every positive periodic $c$, $DF(\lambda c)$ is an isomorphism for all $\lambda>0$ outside a finite set.
+
+None of the constants is computed.
 
 ## 2. Parabolic solutions and their first variation
 
@@ -103,17 +113,62 @@ because the cosine transform of $p^3$ is positive ([rigidity note](../rigidity/R
 
 **Families.** The operator $\big(-\tfrac32V_\mu c_\mu^{-5/2}\big)^{-1}(D^2-1)DF(c_\mu)$ is the identity plus a compact operator, analytic in $\mu$ in the operator norm. By the analytic Fredholm theorem it is invertible outside a closed discrete set, or nowhere. For the Kepler family, $c_e(t)=\tfrac14(1-e\cos E)^2$ with $E-e\sin E=t$ is analytic in $e\in(-1,1)$ with values in $C^0$, and constant at $e=0$. ∎
 
-## 6. The global question
+## 6. Proof of Theorems 6 and 7 and Corollary 8
 
-**Open.** Is $F$ injective on $\mathcal P$?
+Here $c$ is a continuous function on $\mathbb R$ with values in $[m,M]$, not necessarily periodic.
 
-**Proposition 6.** Suppose that $DF(c)$ is injective for every $c\in\mathcal P$ and that $F$ is proper as a map onto its image. Then $F$ is injective.
+**Lemma 3 (uniform bounds).** There is $C=C(m,M)$ such that for all such $c$ and all $t$
+
+1. $V,\,1/V,\,|a|,\,|b|,\,|d|\le C$, where $d=v_{zzz}(0,t)$;
+2. the kernel $k_c(t,x)=\eta(x)f_c(z(x),c(t+x))/\eta(0)$ of (1) satisfies $0\le k_c\le C(1+x)^{-3}$ and $\int_0^\infty k_c\,dx\ge1/C$;
+3. for two such laws, $|b_1-b_2|+|d_1-d_2|\le C\sup|c_1-c_2|$;
+4. if $c_n\to c$ locally uniformly, then $k_{c_n}(t,\cdot)\to k_c(t,\cdot)$ in $L^1$, locally uniformly in $t$.
+
+*Proof.* The sandwich controls $z$ and $z'$ uniformly, so $z=(9/2)^{1/3}x^{2/3}(1+o(1))$ and $f_z=\frac49x^{-2}(1+O(x^{-s}))$ with some $s>0$, uniformly. Hence $\eta\sim x^{-1/3}$ comes from a Volterra equation on $[X,\infty)$ with $X=X(m,M)$, and $\eta,\eta'$ are bounded on $[0,X]$.
+
+*Lower bound for $\eta$.* By the proof of Lemma 1, $z'\eta-z\eta'=\int_x^\infty3z^3(z^2+c)^{-5/2}\eta\ge q>0$ on $[0,X]$, with $q$ given by the tail. At $x=0$ this is $\eta(0)\ge q/V$, and the bound persists on a short interval. Further out, if $\eta(x_1)$ were very small, then $\eta'(x_1)\le-q/(2z(x_1))$ would be bounded away from $0$, and as $\eta''$ is bounded, $\eta$ would vanish soon after, against Lemma 1. So $\eta\ge q'>0$ on $[0,X]$.
+
+This gives 2. It also bounds the Green operator in Lemma 2, so the implicit function theorem there has a radius in $(\zeta,\gamma)$, $\zeta$ complex, and bounds that depend only on $m,M$. Cauchy's estimates give 1, and 3 along the segment from $c_1$ to $c_2$. For 4, formula (1) and 2 give $|V_c-V_{\tilde c}|(t)\le C\int_0^\infty(1+x)^{-3}|c-\tilde c|(t+x)\,dx$, so the initial speeds converge, $z_n\to z$ locally uniformly, the Volterra equations pass to the limit, and dominated convergence applies. ∎
+
+**The identities without periodicity.** The last estimate, applied to $c$ and its translates and also at starts $\zeta$ near $0$, shows that $v(\zeta,\cdot)$ is continuous in $t$, and so are $a,b,d$ by Cauchy's estimates. The quotient in Section 2 then gives a continuous right derivative in $t$, so $v$ is $C^1$ in $t$ and (2) holds; for complex $\zeta$ continue the time-integrated form of (2). Hence the three equations of Section 4 hold too. (Monotonicity is strict at $t$ only if $c_1\ne c_2$ somewhere on $(t,\infty)$. It is used below only for periodic laws.)
+
+**Lemma 4 (one derivative for free).** Let $g_i=c_i^{-3/2}$ and $V_1=V_2=V$. Then
+
+$$g_1-g_2=-V\,(b_1-b_2),\qquad \big|(g_1-g_2)'\big|\le C\sup|c_1-c_2|.$$
+
+In general, with $D=\|V_1-V_2\|_{C^2}\le1$, $g_1-g_2=-V_1(b_1-b_2)+O(D)$, and $V_1(b_1-b_2)$ has Lipschitz constant at most $C(\sup|c_1-c_2|+D)$.
+
+*Proof.* By Theorem 2, $g=V''/V-2a^2-Vb$ with $a=-V'/V$. Subtract. Then use $b'=-3ab-Vd$, $V'=-Va$ and Lemma 3. ∎
+
+So the difference of two laws with the same $V$ is smoother than the laws themselves. Put $\delta=\sup|g_1-g_2|$, which is comparable to $\sup|c_1-c_2|$, and $u=(g_1-g_2)/\delta$, so $\sup|u|=1$.
+
+**Proof of Theorem 6.** Suppose $D\le\delta/K$. By Lemma 4, $u$ is within $C/K$ of a $P$-periodic function with Lipschitz constant $C$. If $K$ is large and $P$ small, $u$ varies by less than $\frac12$, so $|u|\ge\frac12$ and $c_1-c_2$ has one sign everywhere, with $|c_1-c_2|\ge\delta/C$. By (1) along the segment from $c_1$ to $c_2$ and $\int k_c\ge1/C$, $|V_1-V_2|\ge\delta/C'$. So $\delta\le\max(K,C')D$ whenever $D\le1$, and for $D>1$ the claim is trivial, as $\delta$ is bounded. ∎
+
+**Proof of Theorem 7.** If it fails, there are $c_{1,n},c_{2,n}$ with values in $[m,M]$ that oscillate by at most $1/n$ on intervals of length $n$, with $\delta_n>0$ and $D_n\le\delta_n/n$. After a translation $|u_n(0)|\ge\frac12$. For a subsequence $c_{i,n}\to c_i^*$ locally uniformly, where $c_1^*,c_2^*$ are constants, possibly different, and by Lemma 4 $u_n\to u$ locally uniformly with $|u(0)|\ge\frac12$, $|u|\le1$.
+
+Let $c_\theta=c_2+\theta(c_1-c_2)$. By (1),
+
+$$V_1-V_2=-\int_0^1\!\!\int_0^\infty k_{c_\theta}(t,x)\,(c_1-c_2)(t+x)\,dx\,d\theta .$$
+
+Here $c_1-c_2=-w\,(g_1-g_2)$ with $w=\frac23\int_0^1(g_2+\theta(g_1-g_2))^{-5/3}d\theta>0$, and $w_n$ tends to a positive constant. Divide by $\delta_n$ and let $n\to\infty$. By Lemma 3
+
+$$\int_0^\infty K(x)\,u(t+x)\,dx=0\quad\text{for all }t\in\mathbb R,\qquad K=\int_0^1k_{c_\theta^*}\,d\theta\in L^1 .$$
+
+For a constant law $c$, Section 5 and scaling give $\int_0^\infty k_ce^{i\omega x}dx=-c^{-5/4}m(\omega c^{3/4})$. Its imaginary part is positive for every $\omega>0$, negative for $\omega<0$ by conjugation, and at $\omega=0$ it is a positive number. **Signs survive averaging over $\theta$.** So the Fourier transform of $K$ has no real zero. By Wiener's Tauberian theorem a bounded $u$ whose convolution with (the reflection of) $K$ vanishes is zero. This contradicts $|u(0)|\ge\frac12$. ∎
+
+**Proof of Corollary 8.** By index $0$ only injectivity matters. If $DF(c)\gamma=0$, the linearised Lemma 4 bounds the derivative of $c^{-5/2}\gamma$ by $C\sup|\gamma|$, and the two proofs apply to $\gamma$. With $z=\lambda^{1/2}Z$ and $t=\lambda^{3/4}T$, the law $\lambda c$ becomes $c(\lambda^{3/4}T)$. For large $\lambda$ its period is short. For small $\lambda$ it is slow, as $c$ is uniformly continuous. So $DF(\lambda c)$ is an isomorphism near $\lambda=0$ and near $\lambda=\infty$. In between, Theorem 4 applies to the analytic family $\lambda c$. ∎
+
+## 7. The global question
+
+**Open.** Is $F$ injective on $\mathcal P$? What remains is the intermediate regime: a period comparable to the time of escape and $c$ far from constant. Then limits of translates are not constant, and the operator in the last proof is no longer a convolution.
+
+**Proposition 9.** Suppose that $DF(c)$ is injective for every $c\in\mathcal P$ and that $F$ is proper as a map onto its image. Then $F$ is injective.
 
 *Proof.* By index $0$ and the inverse function theorem, $F$ is a local homeomorphism and $F(\mathcal P)$ is open and connected. Being proper, $F$ is a finite covering of $F(\mathcal P)$. Translations in time act continuously on the finite fibre over a constant $V$, so they fix each of its points, which are therefore constant functions $c$. Constant $c$ gives $V=\sqrt2\,c^{-1/4}$, so the fibre is a single point, and the covering has one sheet. ∎
 
 Neither hypothesis is known. If some non-constant $c$ had a constant $V$, its time translates would form a curve in a fibre, and $DF(c)$ would be singular.
 
-## 7. Numerical experiments
+## 8. Numerical experiments
 
 The scripts are in [`code`](code). They are experiments, not proofs.
 
@@ -123,13 +178,19 @@ The scripts are in [`code`](code). They are experiments, not proofs.
 
 This is consistent with injectivity of $DF(c)$ everywhere. That alone would not give global uniqueness.
 
-## 8. Related work
+- **Sign of the kernel** (`sign.py`). For $c=0.1$ and $1$ the imaginary part used in Section 6 was positive at 25 frequencies between $0.01$ and $40$. For $c=10$ it is below the rounding error at high frequency, so that case says nothing there.
+
+## 9. Related work
 
 A brief search found neither the inverse problem nor Theorem 1 in the literature, which is weak evidence of novelty. The mechanism of Theorem 1 is standard, and only its consequence for the Sitnikov problem may be new.
 
 - S. Luo, H. V. Tran, Y. Yu, [Some inverse problems in periodic homogenization of Hamilton–Jacobi equations](https://arxiv.org/abs/1505.05943): what the effective Hamiltonian says about a potential. Only the abstract was consulted.
 - L. Bakker, S. Simmons, [A separating surface for Sitnikov-like n+1-body problems](https://arxiv.org/abs/1410.2636): the surface between escape and return. Only the abstract was consulted.
 
-## 9. How this was checked
+## 10. How this was checked
 
-The proofs were written with AI assistance. One AI referee who had not taken part read a draft from the beginning, re-derived the lemmas and theorems and repeated part of the numerics, but did not see the search for a singular derivative. The referee found Theorems 1 to 4 correct, one false side remark (now the corrected remark in Section 3, whose counterexample was confirmed numerically), and gaps in the existence and uniqueness of $V$, the uniformity in $t$, the derivative $v_t$ and Section 6. These have been repaired as the referee proposed. Corollary 5 was added later and has been checked only by its author. There has been no peer review, and nothing here is formalised.
+The proofs were written with AI assistance. One AI referee who had not taken part read a draft from the beginning, re-derived the lemmas and theorems and repeated part of the numerics, but did not see the search for a singular derivative. The referee found Theorems 1 to 4 correct, one false side remark (now the corrected remark in Section 3, whose counterexample was confirmed numerically), and gaps in the existence and uniqueness of $V$, the uniformity in $t$, the derivative $v_t$ and Proposition 9. These have been repaired as the referee proposed. Corollary 5 was added later and has been checked only by its author.
+
+Section 6 was written after the first release. A second AI referee, who had not taken part either, read it with this note at hand and found the argument correct after repairs: the remarks on laws that are not periodic, the convergence of the kernels and the lower bound for $\eta$ near $0$ were too thin. The referee also proposed the common form of Theorem 7 and the stability estimates in Theorems 6 and 7. The same referee then checked the final text of Section 6 with these additions and found no error.
+
+The Lean theorem `Kepler.mean_square` covers $0<e<1$ and compiles with the standard axioms only. It concerns any $V$ whose value at each date is the initial speed of a parabolic solution, and `Kepler.exists_critical_speed` shows that there is one. The general statement in Lean is `System.Symmetric.integral_speed_sq`. Its proof follows the action of the parabolic orbits instead of the velocity field. There has been no peer review.
