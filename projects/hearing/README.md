@@ -45,6 +45,16 @@ This covers slow laws $c(\omega t)$, $c$ in a set of positive periodic functions
 
 None of the constants is computed.
 
+Three further results concern what $V$ remembers of $c$. They are proved in Section 8.
+
+**Theorem 10 (the future determines the past).** Let $c_1,c_2:\mathbb R\to[m,M]$ be continuous, not necessarily periodic, with $V_1=V_2$ on $\mathbb R$. If $c_1=c_2$ on some half-line $[t_0,\infty)$, then $c_1=c_2$ on $\mathbb R$.
+
+**Theorem 11 (equal regularity).** Let $c\in\mathcal P$. For every $k\ge0$, $c$ is $C^k$ if and only if $V$ is $C^{k+2}$. Moreover $c$ is real-analytic if and only if $V$ is.
+
+**Theorem 12 (constant critical speed).** Let $c\in\mathcal P$ be non-constant. Then $V_{\lambda c}$ is constant for at most finitely many $\lambda>0$. Equivalently, if the shape of $c$ is kept and only its period is changed, at most finitely many periods give a constant critical speed.
+
+We do not know whether a non-constant $c$ with constant $V$ exists. If it does, it is real-analytic by Theorem 11.
+
 ## 2. Parabolic solutions and their first variation
 
 **Existence and uniqueness.** Let $m\le c\le M$. Every parabolic solution satisfies the sandwich $\sqrt2(z^2+M)^{-1/4}\le z'\le\sqrt2(z^2+m)^{-1/4}$ for $z\ge0$ ([rigidity note](../rigidity/README.md), Section 1); larger initial speeds escape with positive limit speed, smaller ones return, and existence follows by shooting. Uniqueness: let $z_1,z_2$ be parabolic from the same point with $z_2>z_1$ just afterwards. Since $f(z,c)/z$ increases in $z$, $W=z_1z_2'-z_2z_1'$ has $W'=z_1z_2\big(f(z_2)/z_2-f(z_1)/z_1\big)>0$ as long as $z_2>z_1$, and $W\ge0$ at the start. So $z_2/z_1$ increases and stays above a number larger than $1$. But $z_2/z_1\to1$, since $z\sim(9/2)^{1/3}x^{2/3}$ for both. Contradiction.
@@ -168,7 +178,37 @@ For a constant law $c$, Section 5 and scaling give $\int_0^\infty k_ce^{i\omega 
 
 Neither hypothesis is known. If some non-constant $c$ had a constant $V$, its time translates would form a curve in a fibre, and $DF(c)$ would be singular.
 
-## 8. Numerical experiments
+## 8. What the critical speed remembers
+
+**The Cauchy problem behind $V$.** Let $c:\mathbb R\to[m,M]$ be continuous. By Lemma 3 and its proof there are $r,C>0$, depending only on $m,M$, with $r^2<m/2$, such that $v(\cdot,t)$ is holomorphic and bounded by $C$ on $|z|<r$, and continuous in $t$ at each $z$. By Theorem 2, which holds without periodicity (Section 6), $c$ can be recovered from $V$ and $v$:
+
+$$c(t)=\Gamma(t,v(\cdot,t)),\qquad \Gamma(t,w)=\Big(\frac{V''}{V}-2\frac{V'^2}{V^2}-V\,w_{zz}(0)\Big)^{-2/3}.$$
+
+So $v$ solves an equation from which $c$ has been eliminated:
+
+$$v_t=-v\,v_z+f\big(z,\Gamma(t,v)\big).\tag{3}$$
+
+The function $V$ is $C^2$ with bounds depending only on $m,M$. Let $X_s$, $\frac r2\le s\le r$, be the space of bounded holomorphic functions on $|z|<s$ with the sup norm. By Montel's theorem $t\mapsto v(\cdot,t)$ is continuous with values in $X_s$ for $s<r$, and by (3) it is $C^1$. By Cauchy's estimates, for two functions $v_1,v_2\in X_{s'}$ bounded by $C$ whose values of $\Gamma$ lie in $[m,M]$, the right-hand sides of (3) differ in $X_s$, $s<s'$, by at most $\frac{K}{s'-s}\|v_1-v_2\|_{s'}$ with $K=K(m,M)$.
+
+**Proof of Theorem 10.** The function $v_i(\cdot,t_0)$ depends only on $c_i$ on $[t_0,\infty)$, so $v_1(\cdot,t_0)=v_2(\cdot,t_0)$. Both solve (3) with the same $V$. Let $w=v_1-v_2$, $|t-t_0|\le T$, $\delta=r/4$. Then
+
+$$\|w(t)\|_s\le\frac K{s'-s}\Big|\int_{t_0}^t\|w(t')\|_{s'}dt'\Big| .$$
+
+Iterate this $n$ times with steps $s'-s=\delta/n$, from $s=\frac r2$ to $\frac34r$:
+
+$$\|w(t)\|_{r/2}\le\Big(\frac{Kn}\delta\Big)^n\frac{T^n}{n!}\,2C\le\Big(\frac{eKT}\delta\Big)^n2C\to0\qquad\text{if }T<\frac{\delta}{eK}.$$
+
+So $v_1=v_2$ near $z=0$ for $|t-t_0|\le T$, hence on $|z|<r$, and $c_1=\Gamma(t,v_1)=\Gamma(t,v_2)=c_2$ there. As $T$ depends only on $m,M$, the step can be repeated. ∎
+
+The proof uses only that $v_1(\cdot,t_0)=v_2(\cdot,t_0)$ near $z=0$ for one $t_0$.
+
+**Proof of Theorem 11.** *Finite regularity.* Let $c$ be periodic and $C^j$. Then $t\mapsto c(t+\cdot)$ is a $C^j$ map into $BC[0,\infty)$, and by Lemma 2 the coefficients $V,a,b,d$ are $C^j$. By $b'=-3ab-Vd$, $b$ is $C^{j+1}$. Likewise $V'=-Va$ and $a'=-a^2-Vb-c^{-3/2}$ show that $a,V$ are $C^{j+1}$. Now use $V''=2Va^2+V^2b+Vc^{-3/2}$. If $c$ is $C^k$, take $j=k$: the right-hand side is $C^k$, so $V$ is $C^{k+2}$. Conversely let $V$ be $C^{k+2}$. If $c$ is $C^j$ with $j<k$, then $c^{-3/2}=V''/V-2a^2-Vb$ with $a=-V'/V$ is $C^{j+1}$. Start with $j=0$.
+
+*Analyticity.* If $c$ is real-analytic and periodic, $t\mapsto c(t+\cdot)$ extends holomorphically to a strip with values in complex-valued $BC[0,\infty)$, and $V$ is analytic by Lemma 2. Conversely let $V$ be real-analytic. Being periodic, it is holomorphic in a strip, where $V\ne0$ if the strip is narrow. Fix a real $t_0$ and consider complex $t$ with $|t-t_0|<\rho$ and $u\in X_s$ with $\|u-v(\cdot,t_0)\|_s<R$. If $\rho$ and $R$ are small, the bracket in $\Gamma(t,u)$ stays in a small complex neighbourhood of $[M^{-3/2},m^{-3/2}]$ and $|z^2+\Gamma(t,u)|\ge m/4$ for $|z|<r$. There the right-hand side of (3) is holomorphic in $(t,u)$, satisfies the Lipschitz estimate above with a larger $K$, and at $u=v(\cdot,t_0)$ it is $O(1/(r-s))$ in $X_s$. This is the setting of the abstract Cauchy–Kovalevskaya theorem (Ovsyannikov, [Nirenberg](https://doi.org/10.4310/jdg/1214430643), [Nishida](https://doi.org/10.4310/jdg/1214434231)). Its Picard iterates are holomorphic in $t$ and converge uniformly, for $\rho$ small, in $X_{r/2}$. So there is a solution that is holomorphic in $t$ and equals $v(\cdot,t_0)$ at $t_0$. For real $t$ near $t_0$, $v$ lies in the same ball, and the iteration in the proof of Theorem 10, with the larger $K$, shows that the two agree. So $c=\Gamma(t,v)$ is real-analytic. ∎
+
+**Proof of Theorem 12.** Suppose $V_{\lambda c}$ is constant. By Theorem 11, $c$ is $C^1$. All translates of $\lambda c$ have the same critical speed. Differentiating along the translates gives $DF(\lambda c)\,c'=0$, and $c'\ne0$. So $DF(\lambda c)$ is not an isomorphism, and by Corollary 8 this happens for finitely many $\lambda$ only. The statement about periods follows by scaling. ∎
+
+## 9. Numerical experiments
 
 The scripts are in [`code`](code). They are experiments, not proofs.
 
@@ -179,18 +219,24 @@ The scripts are in [`code`](code). They are experiments, not proofs.
 This is consistent with injectivity of $DF(c)$ everywhere. That alone would not give global uniqueness.
 
 - **Sign of the kernel** (`sign.py`). For $c=0.1$ and $1$ the imaginary part used in Section 6 was positive at 25 frequencies between $0.01$ and $40$. For $c=10$ it is below the rounding error at high frequency, so that case says nothing there.
+- **Elimination of $c$** (`past.py`). For $c=1+0.5\cos t$, $V$ and $v$ near $z=0$ were computed by shooting, and $c$ was rebuilt as $\Gamma(t,v)$ at six dates, with errors below $10^{-5}$.
+- **Constant critical speed** (`constV.py`). A least-squares search with five harmonics of $\log c$, six time scales and 16 starts each found no candidate for a non-constant $c$ with constant $V$. Only harmonics 1 to 5 of $V$ were tested, each descent was stopped after at most 14 steps, and on several time scales the smallest residual changed by a factor of two to four on a finer grid. This is weak evidence. (`signq.py` supplies the integrator.)
 
-## 9. Related work
+## 10. Related work
 
 A brief search found neither the inverse problem nor Theorem 1 in the literature, which is weak evidence of novelty. The mechanism of Theorem 1 is standard, and only its consequence for the Sitnikov problem may be new.
 
 - S. Luo, H. V. Tran, Y. Yu, [Some inverse problems in periodic homogenization of Hamilton–Jacobi equations](https://arxiv.org/abs/1505.05943): what the effective Hamiltonian says about a potential. Only the abstract was consulted.
 - L. Bakker, S. Simmons, [A separating surface for Sitnikov-like n+1-body problems](https://arxiv.org/abs/1410.2636): the surface between escape and return. Only the abstract was consulted.
+- B. Simon, [A new approach to inverse spectral theory, I](https://arxiv.org/abs/math/9906118): the potential is eliminated from an evolution equation whose uniqueness gives a local uniqueness theorem for Schrödinger operators. Section 8 has the same structure, and Theorem 11 resembles the remark there that the $A$-function differs from the potential by a smoother term.
+- D. Durdiev, Zh. Totieva, [a hyperbolic inverse problem](https://elib.sfu-kras.ru/bitstream/2311/148516/1/Durdiev_Totieva_n.pdf): scales of analytic Banach spaces in an inverse problem, a method credited there to Romanov.
 
-## 10. How this was checked
+## 11. How this was checked
 
 The proofs were written with AI assistance. One AI referee who had not taken part read a draft from the beginning, re-derived the lemmas and theorems and repeated part of the numerics, but did not see the search for a singular derivative. The referee found Theorems 1 to 4 correct, one false side remark (now the corrected remark in Section 3, whose counterexample was confirmed numerically), and gaps in the existence and uniqueness of $V$, the uniformity in $t$, the derivative $v_t$ and Proposition 9. These have been repaired as the referee proposed. Corollary 5 was added later and has been checked only by its author.
 
 Section 6 was written after the first release. A second AI referee, who had not taken part either, read it with this note at hand and found the argument correct after repairs: the remarks on laws that are not periodic, the convergence of the kernels and the lower bound for $\eta$ near $0$ were too thin. The referee also proposed the common form of Theorem 7 and the stability estimates in Theorems 6 and 7. The same referee then checked the final text of Section 6 with these additions and found no error.
+
+Section 8 was added later. A third AI referee, who had not taken part, read it with the rest of the note at hand and found Theorems 10 to 12 correct. The referee asked for the details of the analytic case, which have been added, and proposed the present proof of Theorem 12, which is shorter than the original one. The repaired text has been checked only by its author.
 
 The Lean theorem `Kepler.mean_square` covers $0<e<1$ and compiles with the standard axioms only. It concerns any $V$ whose value at each date is the initial speed of a parabolic solution, and `Kepler.exists_critical_speed` shows that there is one. The general statement in Lean is `System.Symmetric.integral_speed_sq`. Its proof follows the action of the parabolic orbits instead of the velocity field. There has been no peer review.

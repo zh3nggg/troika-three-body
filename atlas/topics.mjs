@@ -221,12 +221,18 @@ export function research({source, files}) {
     '@hearing:38-44')
   topic('hearall', 'Global uniqueness?', 'Q',
     'Can two very different periodic laws have the same critical launch speed at every date, when the period is comparable to the time of escape?',
-    '@hearing:161-169')
-  use('rigidity', 'hearing', 'The positive Fourier kernel of the rigidity note shows that no harmonic is lost at a constant law.', '@hearing:104-112')
-  use('rigidity', 'hearlarge', 'The sign of the same kernel survives averaging over constants, as Wiener\'s theorem requires.', '@hearing:116-159')
-  use('hearing', 'hearlarge', 'The formula for the second derivative of the critical speed gives the gain of one derivative.', '@hearing:116-159')
-  compare('meansquare', 'hearing', 'In the note both follow from the velocity field of parabolic solutions. The Lean proof uses the action instead.', '@hearing:72-102')
-  ask('hearlarge', 'hearall', 'Neither argument applies on intermediate time scales.', '@hearing:161-169')
+    '@hearing:171-179')
+  use('rigidity', 'hearing', 'The positive Fourier kernel of the rigidity note shows that no harmonic is lost at a constant law.', '@hearing:114-122')
+  use('rigidity', 'hearlarge', 'The sign of the same kernel survives averaging over constants, as Wiener\'s theorem requires.', '@hearing:126-169')
+  use('hearing', 'hearlarge', 'The formula for the second derivative of the critical speed gives the gain of one derivative.', '@hearing:126-169')
+  compare('meansquare', 'hearing', 'In the note both follow from the velocity field of parabolic solutions. The Lean proof uses the action instead.', '@hearing:82-112')
+  ask('hearlarge', 'hearall', 'Neither argument applies on intermediate time scales.', '@hearing:171-179')
+  topic('hearpast', 'The future determines the past', 'P',
+    'Two laws with the same critical launch speed at all dates and the same future have the same past. The speed is exactly two derivatives smoother than the law, and a constant speed is possible for at most finitely many periods of a given shape.',
+    '@hearing:50-56')
+  use('hearing', 'hearpast', 'The formula for the second derivative lets one eliminate the law from the equation of the velocity field.', '@hearing:181-209')
+  use('hearlarge', 'hearpast', 'The count of exceptional periods rests on the result for the derivative at short and long periods.', '@hearing:181-209')
+  ask('hearpast', 'hearall', 'Can a non-constant law have a constant critical speed?', '@hearing:54-56')
 
   // Scattering models and planar dynamics
   topic('shadow', 'Soft shadowing', 'L',
