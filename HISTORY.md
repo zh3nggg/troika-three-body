@@ -118,6 +118,14 @@ GitHub push `57839117647` on 2027-01-01 00:03:57 UTC. Release [v0.8.0](https://g
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/b8505d53ea313494f6ef95a52c3271310744f9e8/projects/parabolic-encounters/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/b8505d53ea313494f6ef95a52c3271310744f9e8/STATUS.md) · [Commit `b8505d5`](https://github.com/zh3nggg/troika-three-body/commit/b8505d53ea313494f6ef95a52c3271310744f9e8) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/8a453838105eef925fe31028ada5839faba4fd0e...b8505d53ea313494f6ef95a52c3271310744f9e8)
 
+## Capture near the retrograde circle
+
+A shape of the inner orbit from which every parabolic visitor is captured, conditional on an adaptation of published estimates that is not in the literature.
+
+GitHub push `57840117866` on 2027-01-01 00:13:01 UTC. Release [v0.9.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.9.0) followed on 2027-01-01 00:13:03 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/af6e42aa1fa30104b54992552b355a46b9f3320d/projects/parabolic-encounters/retrograde.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/af6e42aa1fa30104b54992552b355a46b9f3320d/STATUS.md) · [Commit `af6e42a`](https://github.com/zh3nggg/troika-three-body/commit/af6e42aa1fa30104b54992552b355a46b9f3320d) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/cfcbfc0...af6e42aa1fa30104b54992552b355a46b9f3320d)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
