@@ -41,4 +41,15 @@ Prescribe any fraction between zero and one for time spent far above the plane a
 | Can both directions be chosen in the same local family? | [Independent choices](local-families.md#1-the-compact-family) on every relative patch, including parabolic escape | [Compact family](../../lean/ThreeBody/SitnikovSize/TwinTheorem.lean#L98) |
 | Can a typical motion approximate all pairs of fractions? | [A dense Gδ](local-families.md#2-a-typical-motion-on-this-family) works for countably many sequences of entire windows | [Windows](../../lean/ThreeBody/SitnikovSize/TwinCalendar.lean#L57) |
 
+## Accuracy, sampling and joint limits
+
+| Question | Conclusion | Lean |
+|---|---|---|
+| How much error buys a strict dimension gain? | [Two rates at a common exponent above 3/5](tracking-scales.md) | [Two rates](../../lean/ThreeBody/SitnikovSize/EdgeTrackTheorem.lean#L104) |
+| Can a coding method improve both time scales? | [A lower bound on the product of two errors under a cylinder estimate](tracking-scales.md) | [Product bound](../../lean/ThreeBody/SitnikovSize/TrackProductTheorem.lean#L68) |
+| Does the same restriction hold at the threshold? | [Two counterexamples at exponent one](tracking-scales.md) | [Threshold examples](../../lean/ThreeBody/SitnikovSize/TrackThresholdTheorem.lean#L66) |
+| Which conflicting requests can we satisfy? | [A formula from the increment constraint on occupation times](history-criteria.md) | [Optimal fitting](../../lean/ThreeBody/SitnikovSize/HistoryData.lean#L115) |
+| What if every window must be kept? | [A sharp cost determined by consecutive endpoints](history-criteria.md) | [Windows](../../lean/ThreeBody/SitnikovSize/HistoryOptimal.lean#L62) |
+| Which pairs of fractions can accumulate together? | [Exactly the nonempty compact connected sets in the square](history-criteria.md) | [Joint limit sets](../../lean/ThreeBody/SitnikovSize/ContinuumTheorem.lean#L45) |
+
 The [measure question](../sitnikov/guide.md#the-measure-question-for-modified-maps) remains open for the original equation.

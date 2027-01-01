@@ -63,6 +63,18 @@ In every nonempty relatively open part of one compact family, both time directio
 
 On this family, choose countably many sequences of observation windows whose left endpoints tend to infinity. A dense set of motions, given by a countable intersection of open sets, exhibits every pair of fractions along whole windows. The subsequence may depend on the motion, window sequence and target pair. [Theorem 2](local-families.md#2-a-typical-motion-on-this-family)
 
+## Trading accuracy for dimension
+
+The square-root bound above gives a launch-line dimension of at least $3/5$. Allowing an error of order $\sqrt{T\log T}$ for general targets gives a strictly larger lower bound $s>3/5$. For a target that assigns all time to a single end, logarithmic error suffices at the same dimension. The two tails are independent, with joint dimension at least $2s$. [Two rates, §1](tracking-scales.md#1-statement)
+
+Why do these rates appear together? A [product inequality](tracking-scales.md#8-a-product-inequality-at-every-observation-time) gives an eventual lower bound of order $T\log T$ on the largest error so far multiplied by the time spent outside both sectors. This obstruction is almost sure under a power bound on parameter cylinders with exponent greater than one. [Examples at the threshold](tracking-scales.md#9-the-exponent-in-the-cylinder-estimate) show the role of that exponent.
+
+## Keeping every observation window
+
+Suppose observations are made at times $2^n$. What is the smallest asymptotic error that works for every sequence of requested fractions? It is $1/3$. For successive windows $[a_n,b_n]$ with $0<a_n\le b_n<a_{n+1}$ and $a_n\to\infty$, the answer is $\limsup b_n/(b_n+a_{n+1})$. [Sharp errors, §2](history-criteria.md#2-prescribed-windows-and-the-price-of-rapid-changes)
+
+The more general [optimal fitting theorem](history-criteria.md#1-an-observation-problem) handles conflicting requests at arbitrary dates. One can also prescribe the entire [joint limit set](history-criteria.md#4-exact-joint-limit-sets) of past and future fractions. Any nonempty compact connected subset of the unit square occurs, with simultaneous visits on selected windows. The local realizations have dimension greater than $6/5$ in every relative patch of a common family.
+
 ## Relation to previous results
 
 Gorodetski and Kaloshin obtain **full** dimension for two-sided oscillations for a residual subset of an open set of eccentricities accumulating at zero. Their proof includes the two-dimensional section at date zero. Finite-time flow carries that conclusion to other dates. Our estimates hold for **every** $0<e<1$, and the first one fixes the exact crossing date inside a speed interval of arbitrarily small width. See [their Theorem 2 and §8](https://arxiv.org/pdf/2610.25750v1#page=7) and the [detailed comparison](dimension.md#comparison-with-earlier-work).

@@ -45,3 +45,6 @@ import ThreeBody.SitnikovSize.NeighbourTheorem
 import ThreeBody.SitnikovSize.TrackingTheorem
 import ThreeBody.SitnikovSize.TwinCalendar
 import ThreeBody.SitnikovSize.FineTrackTheorem
+import ThreeBody.SitnikovSize.EdgeTrackTheorem
+import ThreeBody.SitnikovSize.TrackThresholdTheorem
+import ThreeBody.SitnikovSize.HistoryClassification
