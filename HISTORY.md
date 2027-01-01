@@ -150,6 +150,14 @@ GitHub push `57848900821` on 2027-01-01 01:34:41 UTC. Both papers and 62 new Lea
 
 [Two time scales](https://github.com/zh3nggg/troika-three-body/blob/e0c4313bb8eae293c2411b373e512dc8850de046/projects/sitnikov-geometry/tracking-scales.md) · [Sharp errors](https://github.com/zh3nggg/troika-three-body/blob/e0c4313bb8eae293c2411b373e512dc8850de046/projects/sitnikov-geometry/history-criteria.md) · [Formal sources](https://github.com/zh3nggg/troika-three-body/tree/e0c4313bb8eae293c2411b373e512dc8850de046/lean/ThreeBody/SitnikovSize) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/e0c4313bb8eae293c2411b373e512dc8850de046/STATUS.md) · [Commit `e0c4313`](https://github.com/zh3nggg/troika-three-body/commit/e0c4313bb8eae293c2411b373e512dc8850de046) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/5958f427dc45c1d938a481ee51b9ca182ac817f2...e0c4313bb8eae293c2411b373e512dc8850de046)
 
+## Hearing the primaries without closeness
+
+Within a fixed range of values, the critical launch speed determines the law of the primaries among laws of short period and among slowly varying laws, with a stability estimate. The mean-square law for the Sitnikov problem is proved in Lean.
+
+GitHub push `57850567165` on 2027-01-01 01:50:43 UTC. Release [v0.13.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.13.0) followed on 2027-01-01 01:50:45 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/a108d9fd1c9655ecbc2bca8a4cf4589457ca3210/projects/hearing/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/a108d9fd1c9655ecbc2bca8a4cf4589457ca3210/STATUS.md) · [Commit `a108d9f`](https://github.com/zh3nggg/troika-three-body/commit/a108d9fd1c9655ecbc2bca8a4cf4589457ca3210) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/088faae7706b5ffa751b8565d0782e1a56568107...a108d9fd1c9655ecbc2bca8a4cf4589457ca3210)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
