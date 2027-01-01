@@ -158,6 +158,14 @@ GitHub push `57850567165` on 2027-01-01 01:50:43 UTC. Release [v0.13.0](https://
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/a108d9fd1c9655ecbc2bca8a4cf4589457ca3210/projects/hearing/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/a108d9fd1c9655ecbc2bca8a4cf4589457ca3210/STATUS.md) · [Commit `a108d9f`](https://github.com/zh3nggg/troika-three-body/commit/a108d9fd1c9655ecbc2bca8a4cf4589457ca3210) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/088faae7706b5ffa751b8565d0782e1a56568107...a108d9fd1c9655ecbc2bca8a4cf4589457ca3210)
 
+## What the critical speed remembers
+
+Two laws with the same critical launch speed and the same future have the same past. The speed is exactly two derivatives smoother than a periodic law. A given non-constant shape can have a constant critical speed for at most finitely many periods.
+
+GitHub push `57854126590` on 2027-01-01 02:24:52 UTC. Release [v0.14.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.14.0) followed on 2027-01-01 02:24:54 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/0bc969ee22886808ae0e726bd6520ae57a18cf83/projects/hearing/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/0bc969ee22886808ae0e726bd6520ae57a18cf83/STATUS.md) · [Commit `0bc969e`](https://github.com/zh3nggg/troika-three-body/commit/0bc969ee22886808ae0e726bd6520ae57a18cf83) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/0be2773b819eb29f86d77232ac25c4c077ec1ca6...0bc969ee22886808ae0e726bd6520ae57a18cf83)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
