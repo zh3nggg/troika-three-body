@@ -134,6 +134,14 @@ GitHub push `57843013947` on 2027-01-01 00:39:29 UTC. Release [v0.10.0](https://
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/27d047345ad2c49fcbda8e983ef96c33f1a467e6/projects/constraint/model-with-portal.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/27d047345ad2c49fcbda8e983ef96c33f1a467e6/STATUS.md) · [Commit `27d0473`](https://github.com/zh3nggg/troika-three-body/commit/27d047345ad2c49fcbda8e983ef96c33f1a467e6) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/2f0d5e6...27d047345ad2c49fcbda8e983ef96c33f1a467e6)
 
+## Hearing the primaries
+
+The critical launch speed determines the periodic law of the primaries near constants and locally on an open dense set of laws. Its mean square is the same at every eccentricity. Uniqueness in the large was left open.
+
+GitHub push `57849608948` on 2027-01-01 01:41:28 UTC. Release [v0.11.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.11.0) followed on 2027-01-01 01:41:30 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/c248370f743c6b17cde7164b4b26160b22ff59c2/projects/hearing/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/c248370f743c6b17cde7164b4b26160b22ff59c2/STATUS.md) · [Commit `c248370`](https://github.com/zh3nggg/troika-three-body/commit/c248370f743c6b17cde7164b4b26160b22ff59c2) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/e0c4313bb8eae293c2411b373e512dc8850de046...c248370f743c6b17cde7164b4b26160b22ff59c2)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
