@@ -13,7 +13,7 @@ export function research({source, files}) {
     return source(path, range)
   }
   const grades = {
-    L: 'L · Lean verified', P: 'P · Written proof', C: 'C · Conditional argument', 'C*': 'C* · Conditional on an adaptation',
+    L: 'L · Lean verified', P: 'P · Written proof', C: 'C · Conditional argument', 'C*': 'C* · Conditional on our version of published estimates',
     Q: 'Open in the cited note'
   }
   function topic(id, label, grade, note, document, modules = []) {
@@ -302,8 +302,8 @@ export function research({source, files}) {
   topic('phase-topology', 'Phases of an encounter', 'P',
     'For large angular momentum the phases cannot split into one arc of escape and one of capture for every shape of the inner orbit. Immediate when the pair has equal masses.',
     '@parabolic-encounters/topology.md:17-29')
-  topic('escape-shape', 'A shape of certain escape', 'C',
-    'Near the prograde circle some inner shape lets every parabolic visitor escape, whatever the phase. Conditional on listed estimates from the literature.',
+  topic('escape-shape', 'A shape of certain escape', 'C*',
+    'Near the prograde circle some inner shape lets every parabolic visitor escape, whatever the phase. Conditional on a reformulation of published estimates, including one extension.',
     '@parabolic-encounters:15-20')
   topic('capture-shape', 'A shape of certain capture', 'C*',
     'Near the retrograde circle some inner shape makes every parabolic visitor captured, whatever the phase. Conditional on an adaptation of published estimates that is not in the literature.',

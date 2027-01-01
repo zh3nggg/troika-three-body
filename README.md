@@ -10,7 +10,7 @@ peer reviewed. Every statement carries a grade, and [STATUS.md](STATUS.md) lists
 | **L** | verified by the Lean 4 kernel with mathlib: no `sorry`, only the three standard axioms |
 | **P** | complete written proof, read by an AI referee, not peer reviewed, not machine checked |
 | **C** | complete written proof, conditional on explicitly listed results from the literature; not refereed |
-| **C\*** | complete written proof, conditional on our own adaptation of published estimates; the adaptation is not in the literature. Weaker than C |
+| **C\*** | complete written proof, conditional on our own reformulation or adaptation of published estimates, which as such is not in the literature. Weaker than C |
 
 ## Explore the research
 

@@ -1,6 +1,6 @@
 # A shape from which every parabolic visitor escapes
 
-2027-01-01. Grade C: a written proof conditional on hypothesis (G) below. AI-assisted, read by an AI referee; no human expert has checked it and it is
+2027-01-01. Grade C* (first released as C, see CORRECTIONS.md): a written proof conditional on hypothesis (G) below. AI-assisted, read by an AI referee; no human expert has checked it and it is
 not formalised.
 
 ## 1. Statement
@@ -9,7 +9,7 @@ oscillatory motions in the 3 body problem*, arXiv:2207.14351 (GMPS). Theta: tota
 z = (eta0, xi0) shape of the inner ellipse near the prograde circle.
 
 **Hypothesis (G).** Our formulation of estimates taken from the statements and proofs of GMPS: Proposition 4.3, estimate (39), Theorems 4.4, 7.4, 7.9, 8.5, 8.7,
-Proposition 7.5 (also for complex u at distance O(1) from +-i/3), Lemmas 4.1, 8.1-8.11, A.1, D.1-D.4, E.3-E.6. The k-th harmonic h_k e^{ik gamma} is measured with weight |e^{-ik phi}|, where
+Proposition 7.5 (extended by us to complex u at distance O(1) from +-i/3), Lemmas 4.1, 8.1-8.11, A.1, D.1-D.4, E.3-E.6. The k-th harmonic h_k e^{ik gamma} is measured with weight |e^{-ik phi}|, where
 |e^{i phi}| ~ dist^{-1/2} at +i/3 and ~ dist^{1/2} at -i/3. The theorem is conditional on (G), not only on the theorems stated in the introduction of GMPS.
 
 **Theorem.** Assume (G). For all masses and a fixed negative energy there is Theta_0 such that for total angular momentum Theta >= Theta_0 there is an inner shape z*,
@@ -92,5 +92,5 @@ the sum is dominated by l = 2, j = 0 and is O(om^{1/2}) = O(Theta^{3/2}), the ta
 
 ## 7. Consequence, and what is not covered
 - With topology.md: the simple pattern "one arc of escape, one arc of capture" also fails at some shape with |z| > c Theta^{-3/2}. (Only section 3 is used.)
-- Retrograde orbits: see [retrograde.md](retrograde.md): near the retrograde circle there is a shape from which every visitor is captured. That result needs an adaptation of the estimates and has a weaker grade.
+- Retrograde orbits: see [retrograde.md](retrograde.md): near the retrograde circle there is a shape from which every visitor is captured. That result needs a further adaptation of the estimates.
 - Numerical support: equal masses, prograde circle, all sampled phases escape for pericentre distances 2.5 to 6 semi-major axes.
