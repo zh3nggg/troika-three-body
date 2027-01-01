@@ -25,11 +25,15 @@ theorem three_body_lift {m₀ m₁ m₂ : ℝ} {q₀ q₁ q₂ v₀ v₁ v₂ : 
           (jr m₀ m₁ q₀ q₁ q₂ t).ofLp
           ((m₂ * (m₀ + m₁) / (m₀ + m₁ + m₂)) • jr m₀ m₁ v₀ v₁ v₂ t).ofLp ∧
           u ⬝ᵥ u / l ^ 2 + l ^ 2 * (U ⬝ᵥ U) = 8 * (m₀ * m₁ / (m₀ + m₁)) * l ^ 2
-            * (m₀ * m₁ + ‖jx q₀ q₁ t‖ * (innerEnergy m₀ m₁ q₀ q₁ v₀ v₁ t + η))) ∧
+            * (m₀ * m₁ + ‖jx q₀ q₁ t‖ * (innerEnergy m₀ m₁ q₀ q₁ v₀ v₁ t + η)) ∧
+          ks u = (jx q₀ q₁ t).ofLp) ∧
         HasDerivAt γ ((poisson (J⁻¹ : ℝ)).𝕁 (fderiv ℂ oscillator (γ (τ t))
           + fderiv ℂ (pert l (J ^ 2) J⁻¹ (m₀ * m₁ / (m₀ + m₁)) (m₂ * (m₀ + m₁) / (m₀ + m₁ + m₂))
             (m₀ * m₁) (newtonV (m₀ * m₂) (m₁ / (m₀ + m₁)) (m₁ * m₂) (-(m₀ / (m₀ + m₁)))))
-              (γ (τ t)))) (τ t) := by
+              (γ (τ t)))) (τ t) ∧
+        oscillator (γ (τ t)) + pert l (J ^ 2) J⁻¹ (m₀ * m₁ / (m₀ + m₁))
+          (m₂ * (m₀ + m₁) / (m₀ + m₁ + m₂)) (m₀ * m₁)
+          (newtonV (m₀ * m₂) (m₁ / (m₀ + m₁)) (m₁ * m₂) (-(m₀ / (m₀ + m₁)))) (γ (τ t)) = 0 := by
   have hm : 0 < m₀ + m₁ := by positivity
   have hM : 0 < m₀ + m₁ + m₂ := by positivity
   set μ := m₀ * m₁ / (m₀ + m₁) with hμ
@@ -87,9 +91,9 @@ theorem three_body_lift {m₀ m₁ m₂ : ℝ} {q₀ q₁ q₂ v₀ v₁ v₂ : 
       linarith)
   have eσ : 1 / (J ^ 2 * J⁻¹ : ℝ) = J⁻¹ := by field_simp
   rw [eσ] at motion
-  refine ⟨τ, γ, τ0, fun t ht => by simpa only [len_ofLp] using dτ t ht, fun t ht => ⟨?_, motion t ht⟩⟩
+  refine ⟨τ, γ, τ0, fun t ht => by simpa only [len_ofLp] using dτ t ht, fun t ht => ⟨?_, motion t ht, (data t ⟨ht.1.le, ht.2.le⟩).2.2⟩⟩
   obtain ⟨⟨u, hu, e⟩, o, -⟩ := data t ⟨ht.1.le, ht.2.le⟩
-  refine ⟨u, _, e, ?_⟩
+  refine ⟨u, _, e, ?_, hu⟩
   rw [e, oscillator_point, Complex.ofReal_inj, pp, len_ofLp] at o
   have hx0 : ‖jx q₀ q₁ t‖ ≠ 0 := norm_ne_zero_iff.mpr (H.ne₀₁ t)
   have o2 := mul_left_cancel₀ Real.pi_ne_zero (o.trans (show _ = Real.pi * (8 * μ * l ^ 2
@@ -154,7 +158,7 @@ theorem energy_step {m₀ m₁ m₂ : ℝ} {q₀ q₁ q₂ v₀ v₁ v₂ : ℝ 
   set pr := pert l (J ^ 2) J⁻¹ μ ν k V with hpr
   -- the motion is in the core
   have inCore (t) (ht : t ∈ Icc 0 T) : γ (τ t) ∈ core R ρ Q M := by
-    obtain ⟨⟨u, U, e, o⟩, -⟩ := data t (sub t ht)
+    obtain ⟨⟨u, U, e, o, -⟩, -⟩ := data t (sub t ht)
     refine ⟨?_, fun j => (jr m₀ m₁ q₀ q₁ q₂ t).ofLp j / J ^ 2,
       fun j => (ν • jr m₀ m₁ v₀ v₁ v₂ t).ofLp j / J⁻¹, ?_, ?_, ?_, ?_⟩
     · refine le_of_sq_le_sq ?_ hR
@@ -226,14 +230,14 @@ theorem energy_step {m₀ m₁ m₂ : ℝ} {q₀ q₁ q₂ v₀ v₁ v₂ : ℝ 
     (fun s hs => by
       obtain ⟨t, ht, rfl⟩ := back s hs
       rw [Xder _ (inU _ (inCore t ht))]
-      exact (data t (sub t ht)).2) (τ T) ⟨τT, le_rfl⟩
+      exact (data t (sub t ht)).2.1) (τ T) ⟨τT, le_rfl⟩
   -- the value of the mean
   set e := (m₀ * m₂ + m₁ * m₂) * (8 * (X + l ^ 2 * R ^ 2) / (J ^ 2 * ρ) ^ 2) with he
   have value (t) (ht : t ∈ Icc 0 T) :
       |(((region_symmetry (J⁻¹ : ℝ) R ρ Q M δ).mean Xo).1 (γ (τ t))).re
         - c * (-(E t + η) * (4 * μ * l ^ 4 * (k + ‖jx q₀ q₁ t‖ * (E t + η))) - k)|
       ≤ c * (l ^ 2 * R ^ 2 * e) := by
-    obtain ⟨⟨u, U, ez, o⟩, -⟩ := data t (sub t ht)
+    obtain ⟨⟨u, U, ez, o, -⟩, -⟩ := data t (sub t ht)
     have hcore := inCore t ht
     rw [ez] at hcore ⊢
     have g := good t ht

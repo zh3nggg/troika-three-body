@@ -84,7 +84,7 @@ The elliptic Sitnikov results hold for every eccentricity 0 < e < 1 with two equ
 
 | Topic | Result | Grade and source |
 |---|---|---|
-| Stability of the close pair | At fixed total energy −η < 0 and large angular momentum J, a closest pair with energy between −η − b/J² and −η/2 keeps it up to C/J³ for a time exp(aJ²). The eccentricity of the pair and the inclination are arbitrary. Collisions are excluded. | **L** · [Theorem](lean/ThreeBody/PairStability.lean#L232) · [Note and earlier work](projects/pair-stability/README.md) |
+| Stability of the close pair | At fixed total energy −η < 0 and large angular momentum J, a closest pair with energy between −η − b/J² and −η/2 keeps it up to C/J⁴ for a time exp(aJ³). The eccentricity of the pair and the inclination are arbitrary. Collisions are excluded. | **L** · [Theorem](lean/ThreeBody/CubicStability.lean#L221) · [Note and earlier work](projects/pair-stability/README.md) |
 | No exchange | If J² times the absolute value of the energy exceeds an explicit bound, the closest pair is the same at all times. The result is classical in substance. | **L** · [Theorem](lean/ThreeBody/HillSpace.lean#L139) |
 
 ### Other primaries, inverse problems and scattering

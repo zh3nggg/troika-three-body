@@ -314,3 +314,6 @@ import ThreeBody
 #print axioms ThreeBody.KS.exists_hamiltonian_motion
 #print axioms ThreeBody.KS.energy_step
 #print axioms ThreeBody.NBody.pair_energy_stable
+#print axioms ThreeBody.KS.squeeze_symplectic
+#print axioms ThreeBody.KS.energy_step_cubic
+#print axioms ThreeBody.NBody.pair_energy_stable_cubic

@@ -20,7 +20,7 @@ Record the critical launch speed at every date. Does it determine how the primar
 
 ## [Stability of a close pair](pair-stability/README.md)
 
-A close pair is followed by a distant third body, with no small mass. The energy of the pair is almost conserved for a time exponential in the square of the angular momentum. The note explains the proof and its relation to earlier work.
+A close pair is followed by a distant third body, with no small mass. The energy of the pair is almost conserved for a time exponential in the cube of the angular momentum. The note explains the proof and its relation to earlier work.
 
 ## Finding a precise statement
 

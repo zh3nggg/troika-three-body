@@ -69,7 +69,8 @@ const later=new Set(`
     AdiabaticInvariant PeriodicAverage PeriodicFields Poisson CircleAverage CircleAction KSPhase KS
     LinearODE KSMotion TimeChange KSRegular KSHamiltonian KSRegion InvLength NewtonPotential KSEstimate
     HillStability HillDistance Jacobi HillRegion RealPotential KSHamiltonianMotion KSMean AdiabaticSecond
-    CircleSecond EnergyStep HillSpace PairStability
+    CircleSecond EnergyStep HillSpace PairStability Squeeze InvDifference Frame FrameBounds FrameRemainder
+    FrameField FrameMotion CubicStep CubicStability
 `.trim().split(/\s+/).map(m=>'ThreeBody.'+m))
 const modulePath=k=>'lean/'+k.replaceAll('.','/')+'.lean'
 for(const relative of readdirSync('lean/ThreeBody',{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>s.endsWith('.lean')).sort()){
