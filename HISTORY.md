@@ -176,6 +176,14 @@ GitHub push `57871893419` on 2027-01-01 05:22:03 UTC. The four papers and 108 ad
 
 [Source at first publication](https://github.com/zh3nggg/troika-three-body/tree/81393e682f2d8329644c355eaa4232946ad0c56a/lean/ThreeBody/SitnikovSize) · [Checks](https://github.com/zh3nggg/troika-three-body/blob/81393e682f2d8329644c355eaa4232946ad0c56a/lean/Check.lean) · [Change from the preceding revision](https://github.com/zh3nggg/troika-three-body/compare/d881c2739cadc9b1d50bb487fef5179a1124a063...81393e682f2d8329644c355eaa4232946ad0c56a)
 
+## Stability of a close pair
+
+For three arbitrary positive masses in space and large angular momentum, the energy of the closest pair is almost conserved for an exponentially long time. The note records earlier Lean work on exponential stability for small planetary masses.
+
+GitHub push `57927206519` on 2027-01-01 13:58:26 UTC. Release [v0.16.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.16.0) followed on 2027-01-01 13:59:09 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/162b2fbcf98371724cdfbd48955a907c95bb0047/projects/pair-stability/README.md) · [Formal statement](https://github.com/zh3nggg/troika-three-body/blob/162b2fbcf98371724cdfbd48955a907c95bb0047/lean/ThreeBody/PairStability.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/162b2fbcf98371724cdfbd48955a907c95bb0047/STATUS.md) · [Commit `162b2fb`](https://github.com/zh3nggg/troika-three-body/commit/162b2fbcf98371724cdfbd48955a907c95bb0047) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/195cb60cb4b4dd86131c61988c268e415cbe1a39...162b2fbcf98371724cdfbd48955a907c95bb0047)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
