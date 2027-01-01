@@ -76,8 +76,10 @@ for(const relative of readdirSync('lean/ThreeBody',{recursive:true}).map(s=>s.re
     imports.push(match[1])
   }
   const defs=Array.from(src.matchAll(/^(?:@\[[^\]]+\]\s*)?(?:noncomputable\s+|protected\s+)?(?:def|theorem|lemma|structure|inductive|abbrev)\s+([^\s:({\[]+)/gm),m=>m[1]).filter(x=>x.length<64)
-  if(!old.has(name))assert(/^ThreeBody\.Sitnikov(Size|Boundary)\./.test(key),'Check attribution for '+key)
-  files[key]={path:source(name),owner:old.has(name)?'claude':'gpt',symbol:key.split('.').at(-1),
+  // Later modules recorded as Claude-assisted are listed here by name.
+  const claude=old.has(name)||['ThreeBody.SitnikovMeanSquare'].includes(key)
+  if(!claude)assert(/^ThreeBody\.Sitnikov(Size|Boundary)\./.test(key),'Check attribution for '+key)
+  files[key]={path:source(name),owner:claude?'claude':'gpt',symbol:key.split('.').at(-1),
     state:'published',scope:'TROIKA · '+imports.length+' direct import'+(imports.length===1?'':'s'),deps:[...new Set(imports)],defs}
 }
 for(const {deps} of Object.values(files)){
