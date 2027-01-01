@@ -210,6 +210,18 @@ export function research({source, files}) {
   compare('shift', 'rigidity', 'Both study variation of the primary law. The note compares action shifts with transparent scattering for even laws.', '@rigidity:119')
   ask('rigidity', 'global', 'The small-displacement assumption limits the local result.', '@rigidity:143-155')
   ask('families', 'global', 'Discreteness in the interior leaves open the existence of exceptional parameters.', '@rigidity:103-117')
+  topic('meansquare', 'Mean-square law', 'P',
+    'The mean square of the critical launch speed from the plane equals twice the mean depth of the potential there. For the Sitnikov problem it has the same value at every eccentricity.',
+    '@hearing:15-17')
+  topic('hearing', 'Hearing the primaries', 'P',
+    'Near constant laws, and locally on an open dense set of periodic laws, the critical launch speed as a function of the date determines the motion of the primaries. Two derivatives are lost.',
+    '@hearing:25-32')
+  topic('hearall', 'Global uniqueness?', 'Q',
+    'Can two very different periodic laws have the same critical launch speed at every date? It would suffice that the derivative is always injective and that the map is proper onto its image.',
+    '@hearing:106-114')
+  use('rigidity', 'hearing', 'The positive Fourier kernel of the rigidity note shows that no harmonic is lost at a constant law.', '@hearing:92-102')
+  compare('meansquare', 'hearing', 'Both follow from the velocity field of parabolic solutions.', '@hearing:60-76')
+  ask('hearing', 'hearall', 'Local uniqueness does not exclude a distant law with the same critical speed.', '@hearing:106-114')
 
   // Scattering models and planar dynamics
   topic('shadow', 'Soft shadowing', 'L',

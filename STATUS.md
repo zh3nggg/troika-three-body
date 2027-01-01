@@ -41,6 +41,8 @@ Lean names are in the namespace `ThreeBody`.
 | Same setting as the escape and capture results: for some shape the phases do not split into one arc of escape and one of capture (immediate for an equal pair) | P | [note](projects/parabolic-encounters/topology.md) |
 | Formula for the mean of a small splitting, and an index count, for abstract circle-fibred hypersurfaces; not applied to all shapes of the three-body problem | P | [note](projects/parabolic-encounters/mean.md) |
 | Transparent scattering forces constant primaries, near constants; discreteness in families | P | [note](projects/rigidity/README.md) |
+| The critical launch speed determines the periodic law of the primaries near constants, and locally on an open dense set of laws; global uniqueness is open | P | [note](projects/hearing/README.md) |
+| Mean square of the critical launch speed from the plane equals 4 at every eccentricity (Sitnikov, G = total mass = semi-major axis = 1) | P | [note](projects/hearing/README.md) |
 | Sitnikov return map followed by a delay at depth < e₀: null oscillatory set for almost every delay | L | [`Sitnikov.exists_null_delay`](lean/ThreeBody/NullSetSitnikov.lean#L537), [`Sitnikov.System.Gates.ae_null_delay`](lean/ThreeBody/NullSetSitnikov.lean#L503) |
 | The same map changed by a C⁰-small area-preserving map near infinity: oscillatory set of positive area | P | [note](projects/null-set/README.md) |
 

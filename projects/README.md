@@ -14,6 +14,10 @@ How much freedom remains once the launch date, the speed interval or the time sp
 
 Start with the sixteen possible pairs of final motions for an axial system. Follow the applications to particular configurations, the abstract tools for scattering and the separate conditional argument for three positive masses.
 
+## [Hearing the primaries](hearing/README.md)
+
+Record the critical launch speed at every date. Does it determine how the primaries move? The note answers this locally, finds one quantity that is the same at every eccentricity, and leaves the global question open.
+
 ## Finding a precise statement
 
 The [claims table](../STATUS.md) links to the current declarations under the [Lean package](../lean/). The [publication record](../HISTORY.md) links to dated source snapshots. [Corrections](../CORRECTIONS.md) apply even when reading an earlier snapshot.
