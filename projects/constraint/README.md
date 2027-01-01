@@ -14,6 +14,10 @@ writing the flow as a limit of shears, since mathlib has no Liouville theorem fo
 **General form (Grade L, abstract).** `ScatteringMap.oscillatory_boundary_of_phase` proves the same
 for measure-preserving scattering maps with an asymptotic phase, provided scattering is not rigid.
 
+**Limits of the method (Grade P).** In four dimensions a symplectic model with parabolic infinity and a
+[capture portal](model-with-portal.md) violates the conclusion. It is a model, not the three-body problem,
+and it rests on an exact coincidence. Whether the planar three-body problem has this property is open.
+
 **What was known.** Alekseev proved limit properties of this kind for the points of his horseshoes.
 The accumulation lemma of Mather (1981) is a close relative of the method.
 

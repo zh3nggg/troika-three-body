@@ -313,5 +313,15 @@ export function research({source, files}) {
   use('mean-exchange', 'capture-shape', 'The bracket has the opposite sign for retrograde motion and dominates at the zero of the first harmonic.', '@parabolic-encounters/retrograde.md:44-64')
   compare('escape-shape', 'capture-shape', 'The same argument with the angular weights reversed. Harmonics are damped instead of amplified.', '@parabolic-encounters/retrograde.md:25-43')
 
+  topic('portal-model', 'A model that traps oscillation', 'P',
+    'A symplectic model with parabolic infinity and a capture portal has an open region that never escapes and contains an oscillatory state. It is not the three-body problem.',
+    '@constraint/model-with-portal.md:13-16')
+  topic('generic-constraint', 'Constraint for smooth generic maps?', 'Q',
+    'The model rests on an exact coincidence. Is every oscillatory state a limit of escaping ones for generic smooth maps? Shown only for perturbations small in position.',
+    '@constraint/model-with-portal.md:52-61')
+  compare('constraint', 'portal-model', 'The conclusion proved on the axis fails in the model. Without the shape variable the same contact with infinity is excluded by a change of sign.', '@constraint/model-with-portal.md:42-51')
+  compare('capture-shape', 'portal-model', 'The model has the same kind of portal. Its basic encounter is the first harmonic together with a positive mean.', '@constraint/model-with-portal.md:17-21')
+  ask('portal-model', 'generic-constraint', 'Small smooth perturbations open the trapped region of the example.', '@constraint/model-with-portal.md:52-61')
+
   return {concepts, charts: [{id:'main', focus:'dimension', edges}]}
 }

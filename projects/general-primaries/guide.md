@@ -32,5 +32,6 @@ If every incoming parabolic trajectory leaves parabolically, the law is called t
 - **Conditional on an adaptation · C\*.** Some shape near the retrograde circle makes [every visitor captured](../parabolic-encounters/retrograde.md). The estimates are adapted by us from the prograde case and are not in the literature.
 - **Topology · P.** The phases cannot split into one arc of escape and one of capture [for every shape](../parabolic-encounters/topology.md). For two equal primaries this is immediate.
 - **Mean and index · P.** An abstract [formula for the mean exchange](../parabolic-encounters/mean.md). Its application to all shapes remains open.
+- **A model · P.** With a capture portal, oscillatory states [need not be limits of escaping ones](../constraint/model-with-portal.md). This is shown for a symplectic model, not for three bodies.
 
 [Scope](../equal-masses/README.md#9-what-is-not-proved) · [First version](../../HISTORY.md#planar-three-body-problem)
