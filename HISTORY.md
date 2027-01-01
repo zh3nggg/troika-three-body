@@ -110,6 +110,14 @@ GitHub push `57837540944` on 2026-12-31 23:49:09 UTC.
 
 [Project guide](https://github.com/zh3nggg/troika-three-body/blob/41664ace835854d16e5e45647fa20fa890534522/projects/sitnikov-geometry/guide.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/41664ace835854d16e5e45647fa20fa890534522/STATUS.md) · [Commit `41664ace`](https://github.com/zh3nggg/troika-three-body/commit/41664ace835854d16e5e45647fa20fa890534522) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/0817edc8d6b774dd4d36517ef4ba8a0362df483b...41664ace835854d16e5e45647fa20fa890534522)
 
+## Parabolic encounters
+
+A conditional theorem on a shape of the inner orbit from which every parabolic visitor escapes, a topological constraint on the phases, and an abstract formula for the mean exchange.
+
+GitHub push `57839117647` on 2027-01-01 00:03:57 UTC. Release [v0.8.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.8.0) followed on 2027-01-01 00:03:59 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/b8505d53ea313494f6ef95a52c3271310744f9e8/projects/parabolic-encounters/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/b8505d53ea313494f6ef95a52c3271310744f9e8/STATUS.md) · [Commit `b8505d5`](https://github.com/zh3nggg/troika-three-body/commit/b8505d53ea313494f6ef95a52c3271310744f9e8) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/8a453838105eef925fe31028ada5839faba4fd0e...b8505d53ea313494f6ef95a52c3271310744f9e8)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
