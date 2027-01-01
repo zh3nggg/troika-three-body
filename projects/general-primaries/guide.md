@@ -26,4 +26,10 @@ If every incoming parabolic trajectory leaves parabolically, the law is called t
 
 **Conditional · C.** For arbitrary positive masses, including three equal masses, the [planar argument](../equal-masses/README.md) obtains all sixteen pairs at fixed negative energy and sufficiently large total angular momentum. It uses [five inputs from the literature](../equal-masses/README.md#3-hypotheses). The abstract Lean results above do not check those inputs or the planar conclusion.
 
+**Which visitors are captured?** A third body arrives parabolically and passes a binary once. Its fate depends on the shape of the binary's orbit and on the phase.
+
+- **Conditional · C.** For all positive masses and large angular momentum, some shape near the prograde circle makes [every visitor escape](../parabolic-encounters/README.md), whatever the phase. The estimates used come from the statements and proofs of one paper and are listed there.
+- **Topology · P.** The phases cannot split into one arc of escape and one of capture [for every shape](../parabolic-encounters/topology.md). For two equal primaries this is immediate.
+- **Mean and index · P.** An abstract [formula for the mean exchange](../parabolic-encounters/mean.md). Its application to all shapes, and shapes from which every visitor is captured, remain open.
+
 [Scope](../equal-masses/README.md#9-what-is-not-proved) · [First version](../../HISTORY.md#planar-three-body-problem)

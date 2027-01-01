@@ -295,5 +295,22 @@ export function research({source, files}) {
   use('transport','twin','Evaluation at a fixed date transfers the dimension bounds to the state plane.',twin+':129-142')
   use('twin','windows','Every relative patch contains each limiting pair. Open conditions on compact windows and a countable intersection yield the simultaneous statement.',twin+':144-163')
   compare('statistics','windows','Both constructions use category arguments. The compact family and the common escape boundary carry different relative topologies.',twin+':165-175')
+  // Parabolic encounters with a binary
+  topic('mean-exchange', 'Mean exchange', 'P',
+    'For two nearby hypersurfaces fibred by circles of equal action, the mean of their separation is a sum of Poisson brackets of its harmonics. An abstract index count follows under further assumptions.',
+    '@parabolic-encounters/mean.md:26-49')
+  topic('phase-topology', 'Phases of an encounter', 'P',
+    'For large angular momentum the phases cannot split into one arc of escape and one of capture for every shape of the inner orbit. Immediate when the pair has equal masses.',
+    '@parabolic-encounters/topology.md:17-29')
+  topic('escape-shape', 'A shape of certain escape', 'C',
+    'Near the prograde circle some inner shape lets every parabolic visitor escape, whatever the phase. Conditional on listed estimates from the literature.',
+    '@parabolic-encounters:15-20')
+  topic('capture-shape', 'Shapes of certain capture?', 'Q',
+    'First-order theory and integrations suggest retrograde shapes from which every visitor is captured. No proof is given.',
+    '@parabolic-encounters:93-96')
+  use('mean-exchange', 'escape-shape', 'At the zero of the first harmonic the mean is given by the bracket and dominates.', '@parabolic-encounters:21-36')
+  use('phase-topology', 'escape-shape', 'The lemmas on the encounter identify the sign of the separation with the outcome.', '@parabolic-encounters:21-28')
+  ask('escape-shape', 'capture-shape', 'The method does not reach retrograde orbits.', '@parabolic-encounters:93-96')
+
   return {concepts, charts: [{id:'main', focus:'dimension', edges}]}
 }

@@ -29,6 +29,9 @@ Lean names are in the namespace `ThreeBody`.
 | The same near parabolic infinity, with codimension at most one | L | [`ParabolicInfinity.exists_oscillating`](lean/ThreeBody/ParabolicInfinity.lean#L197), [`ParabolicInfinity.le_dimH`](lean/ThreeBody/ParabolicInfinity.lean#L257) |
 | Abstract constraint theorem for measure-preserving scattering maps | L | [`ScatteringMap.oscillatory_boundary_of_phase`](lean/ThreeBody/AsymptoticPhase.lean#L126) |
 | Planar three-body problem, all positive masses: all sixteen combinations of final motions | C | [note](projects/equal-masses/README.md) |
+| Planar three-body problem, all positive masses, large angular momentum: near the prograde circle there is a shape of the inner orbit from which every parabolic visitor escapes, whatever the phase | C | [note](projects/parabolic-encounters/README.md) |
+| Same setting: for some shape the phases do not split into one arc of escape and one of capture (immediate for an equal pair) | P | [note](projects/parabolic-encounters/topology.md) |
+| Formula for the mean of a small splitting, and an index count, for abstract circle-fibred hypersurfaces; not applied to all shapes of the three-body problem | P | [note](projects/parabolic-encounters/mean.md) |
 | Transparent scattering forces constant primaries, near constants; discreteness in families | P | [note](projects/rigidity/README.md) |
 | Sitnikov return map followed by a delay at depth < e₀: null oscillatory set for almost every delay | L | [`Sitnikov.exists_null_delay`](lean/ThreeBody/NullSetSitnikov.lean#L537), [`Sitnikov.System.Gates.ae_null_delay`](lean/ThreeBody/NullSetSitnikov.lean#L503) |
 | The same map changed by a C⁰-small area-preserving map near infinity: oscillatory set of positive area | P | [note](projects/null-set/README.md) |
