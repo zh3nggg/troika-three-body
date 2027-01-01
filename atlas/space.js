@@ -50,7 +50,7 @@ function space(c,remember=false){
  }).join('')
  const byline=Object.keys(mark).filter(t=>all.some(k=>data[k].owner===t)).map(k=>identity(k)).join('')
  const modes3=['all','one','two','up','down'].slice(0,isCode?5:3)
- const maskControls=hasMasks?extButton(ui.masked,'masked','aria-pressed="true"')+(isCode?extButton(grouped?ui.expandUnits:ui.groupUnits,'grouping'):''):''
+ const maskControls=hasMasks&&(isCode?inv.anonymous:inv.topics)?extButton(ui.masked,'masked','aria-pressed="true"')+(isCode?extButton(grouped?ui.expandUnits:ui.groupUnits,'grouping'):''):''
  const modeButtons=modes3.map((key,i)=>extButton(ui.group[i],key,`aria-pressed="${i===scope}" title="${e(ui.paths[i])}"`)).join('')
  const area=`<section class="cosmos" id="cosmos">
  <div class="spacebar"><div class="switcher"><button aria-pressed="${!isCode}" data-route="map/main">${ui.research}</button><button aria-pressed="${isCode}" data-route="lean/${e(isCode?chosen:concepts[chosen].file||defaultLean)}">${ui.imports}</button></div>
@@ -64,7 +64,7 @@ function space(c,remember=false){
  <div class="spacekey">
  <div class="colourKey" role="group" aria-label="${ui.legendTitle}" title="${ui.legendTitle}"><span class="keytitle">${ui.statusKey}</span>${colourKey}</div>
  <div class="shapeKey"><span class="keytitle">${ui.authorKey}</span>${byline}<span class="sep3"></span>
- ${(isCode?(hasMasks?['proof','context']:['proof']):(hasMasks?['proof','method','idea','context']:['proof','method','idea'])).map(k=>`<button class="edge3 ${k}" data-kind="${k}" aria-pressed="true">${isCode&&k==='proof'?ui.imported:kinds[k]}</button>`).join('')}</div>
+ ${(isCode?(hasMasks&&inv.anonymous?['proof','context']:['proof']):(hasMasks?['proof','method','idea','context']:['proof','method','idea'])).map(k=>`<button class="edge3 ${k}" data-kind="${k}" aria-pressed="true">${isCode&&k==='proof'?ui.imported:kinds[k]}</button>`).join('')}</div>
  </div></div>
  <section class="inspector" id="inspect" aria-label="${ui.inView}"></section>
  </div>

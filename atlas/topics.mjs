@@ -393,5 +393,59 @@ export function research({source, files}) {
   compare('windows','all-windows','Keeping every window imposes an endpoint condition that disappears if a subsequence may be chosen.',data+':66-105')
   compare('all-windows','joint-limits','Selecting synchronized windows leaves the freedom to traverse an arbitrary continuum.',data+':201-243')
 
+  // Crossing counts and observations in physical time.
+  topic('sparse', 'Sparse returns', 'L',
+    "Among forward oscillatory states, when the lower crossing frequency on the log log T scale is zero, the local Hausdorff dimension is one with non-σ-finite length. At small positive frequency bounds λ, the excess over one has order exp(−1/λ), or exp(−2/λ) with a preferred end.",
+    geom+'/rare-flight.md:40-108', ["D.RareFlightTheorem","D.RareFlightDefinitions","D.RareFlightRectangle","D.RareFlightCode","D.RareFlightSlope","D.RareFlightTube","D.RareFlightBack","D.RareFlightGrowth","D.RareFlightCover","D.RareFlightIndex","D.RareFlightDimension","D.RareFlightGauge","D.RareFlightCounting","D.RareFlightSpacing","D.RareFlightOccupation","D.RareFlightPatch","D.RareFlightLocal","D.RareFlightUpper","D.RareFlightZeros","D.RareFlightRatio","D.RareFlightPhysical","D.RareFlightMissing","D.RareDigitLimit","D.RareDigitScale","D.RareDigitBlockScale","D.RareDigitBlockPlan","D.RareDigitPlan","D.RareDigitRate","D.RareDigitPreferred","D.RareDigitBlockPreferred","D.RareDigitDimension","D.RareDigitContinuous","D.RareFlightSpectrum","D.RareDigitThreshold","D.RareDigitSigned","D.RareFlightThreshold","D.RareDigitBoth","D.RareFlightBoth"])
+  topic('counts', 'Counting crossings', 'L',
+    "For forward oscillatory motions and increasing bi-Lipschitz F, the minimum limsup discrepancy from F(log log T) is 1/2. It rises to 1 if one far, slow sector must have positive lower occupation.",
+    geom+'/count-tracking.md:74-101', ["D.CountTrackTheorem","D.CountTrackBase","D.CountTrackOffset","D.CountTrackPrecision","D.CountTrackScale","D.CountTrackGrid","D.CountTrackPlan","D.CountTrackSeed","D.CountTrackTime","D.CountTrackUpper","D.CountTrackPreferred","D.CountTrackDimension","D.CountTrackAbsolute","D.CountTrackDirected","D.CountTrackJoint"])
+  topic('residence', 'Forced residence', 'L',
+    "For an oscillatory motion, a limsup discrepancy A below one forces residence in alternating sectors near integer target values, with timing and width slack bounded by 1 − A.",
+    geom+'/count-tracking.md:103-117', ["D.CountTrackLock","D.CountTrackObstacle","D.CountTrackPin","D.CountTrackQuiet"])
+  topic('frontier', 'A sharp window', 'L',
+    "For slope λ and optimal discrepancy 1/2, eventual residence throughout the stated windows holds exactly when ε + λs < 1/2.",
+    geom+'/count-tracking.md:103-131', ["D.CountTrackFrontier","D.CountTrackLinear","D.CountTrackPad"])
+  topic('moving', 'Moving intervals', 'L',
+    "On a proper family of intervals one can prescribe the increments of any nondecreasing 1-Lipschitz function. Local compact sets of doubly oscillatory realisations have dimension greater than 6/5.",
+    geom+'/moving-windows.md:51-67', ["D.SegmentAbundant","D.SegmentClock","D.SegmentControl","D.SegmentOccupation","D.SegmentIndex","D.SegmentPressure","D.SegmentAdjust","D.SegmentInverse","D.SegmentYears","D.SegmentSupport","D.SegmentFamily","D.SegmentPatch","D.SegmentTargets","D.SegmentFlights","D.SegmentObserved"])
+  topic('cycles', 'Cycle criterion', 'L',
+    "The optimal asymptotic error on a proper family is determined by finite directed cycles.",
+    geom+'/moving-windows.md:73-102', ["D.SegmentCriterion","D.SegmentGraph","D.SegmentCycles","D.SegmentMean","D.SegmentSplice","D.SegmentOptimum"])
+  topic('sharing', 'Equal sharing', 'L',
+    "For a nondecreasing length threshold in the maximum endpoint radius, asymptotic equal sharing on every tested interval is possible exactly when that threshold diverges.",
+    geom+'/moving-windows.md:69-71', ["D.SegmentBand"])
+  topic('finite-tests', 'Finite tests', 'L',
+    "For every positive integer m some proper family has optimal error 1/(2m) although any m requests fit exactly.",
+    geom+'/moving-windows.md:263-268', ["D.SegmentFinite","D.SegmentStack","D.SegmentDeletion"])
+  topic('translations', 'Translation test', 'L',
+    "Vanishing one-cell translation variation is necessary and sufficient for all time signals. Binary signals tested at two adjacent shifts already detect this condition under the stated cutoff test.",
+    geom+'/weighted-observations.md:71-79', ["D.KernelCriterion","D.KernelRows","D.KernelSchur","D.KernelCell","D.KernelSeparation","D.KernelBinary","D.KernelScales","D.KernelSmooth","D.KernelTransfer"])
+  topic('weights', 'Weighted error', 'L',
+    "Under vanishing translation variation, finite signed combinations of the probability rows determine the optimal error. Baire typical binary requests attain the worst error.",
+    geom+'/weighted-observations.md:53-70', ["D.KernelTheorem","D.KernelLinear","D.KernelDual","D.KernelPrice","D.KernelEscape","D.KernelStages","D.KernelMean","D.KernelAttain","D.KernelWorst"])
+  topic('disjoint', 'Independent requests', 'L',
+    "Under vanishing translation variation, independent prescription is possible exactly when disjoint cell sets carry asymptotically all of the respective row masses. Pairwise small overlaps do not suffice.",
+    geom+'/weighted-observations.md:45-52', ["D.KernelInterpolation","D.KernelNorm","D.KernelVote","D.KernelAllocate","D.KernelLabels"])
+  use('clock-time','sparse',"Passage and return estimates relate a missed occupation interval to a crossing count.",geom+'/rare-flight.md:131-188')
+  compare('covers','sparse',"A dimension-one bound can coexist with length that fails to be σ-finite.",geom+'/rare-flight.md:399-417')
+  compare('scales','sparse',"The choice of a preferred end changes the cost of making visits rare.",geom+'/rare-flight.md:86-108')
+  compare('sparse','counts',"The same double logarithm measures scarcity and the additive error of a prescribed count.",geom+'/count-tracking.md:147-163')
+  compare('scales','counts',"Here the target controls the count at each late date. A shortfall in occupation is a separate observable.",geom+'/count-tracking.md:11-52')
+  use('clock-time','residence',"A crossing-free interval, away from either end of a flight, keeps the orbit high and slow.",geom+'/count-tracking.md:201-233')
+  use('residence','counts',"Positive lower occupation on a specified side rules out discrepancy below one.",geom+'/count-tracking.md:201-233')
+  use('residence','frontier',"For linear targets, phase tolerance and the width of the observed interval draw on the same error allowance.",geom+'/count-tracking.md:103-131')
+  use('counts','frontier',"Optimal counting provides the half-unit scale for the sharp residence threshold.",geom+'/count-tracking.md:103-131')
+  use('twin','moving',"Absolute dates on a nested family make it possible to prescribe moving intervals in both tails.",geom+'/moving-windows.md:103-122')
+  compare('fitting','moving',"Control of cumulative fractions is replaced by control of increments between any two allowed endpoints.",geom+'/moving-windows.md:51-67')
+  use('moving','cycles',"A nondecreasing trajectory with speed at most one becomes a physical prescription on the same interval family.",geom+'/moving-windows.md:214-253')
+  use('moving','sharing',"Apply the interval theorem to half the elapsed time. Long one-sided excursions obstruct bounded lengths.",geom+'/moving-windows.md:69-71')
+  use('cycles','finite-tests',"The cost of a long cycle may be invisible to every bounded collection of requests.",geom+'/moving-windows.md:263-268')
+  use('moving','translations',"Smoothing by long moving blocks transfers the physical estimate to probability rows.",geom+'/weighted-observations.md:86-106')
+  compare('fitting','weights',"The rows can now put weight on a disconnected set of cells and need not be uniform.",geom+'/weighted-observations.md:11-42')
+  use('translations','weights',"Small variation under a unit shift makes a single approximate signal applicable to all physical observations.",geom+'/weighted-observations.md:86-106')
+  use('weights','disjoint',"The largest error measures how much row mass is lost when the sets of assigned cells must be disjoint.",geom+'/weighted-observations.md:151-184')
+  compare('finite-tests','disjoint',"Small tests can miss incompatibility, both for contiguous intervals and for weighted requests.",geom+'/weighted-observations.md:80-85')
+
   return {concepts, charts: [{id:'main', focus:'dimension', edges}]}
 }

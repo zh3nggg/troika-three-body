@@ -166,6 +166,16 @@ GitHub push `57854126590` on 2027-01-01 02:24:52 UTC. Release [v0.14.0](https://
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/0bc969ee22886808ae0e726bd6520ae57a18cf83/projects/hearing/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/0bc969ee22886808ae0e726bd6520ae57a18cf83/STATUS.md) · [Commit `0bc969e`](https://github.com/zh3nggg/troika-three-body/commit/0bc969ee22886808ae0e726bd6520ae57a18cf83) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/0be2773b819eb29f86d77232ac25c4c077ec1ca6...0bc969ee22886808ae0e726bd6520ae57a18cf83)
 
+## Sparse returns and observations in physical time
+
+Counting actual crossings on a double logarithmic scale distinguishes rare returns from the cost of spending most of the time on a chosen side. The two other papers establish what can be prescribed on moving intervals and for weighted observations.
+
+GitHub push `57871893419` on 2027-01-01 05:22:03 UTC. The four papers and 108 additional Lean modules entered together.
+
+[Sparse returns](https://github.com/zh3nggg/troika-three-body/blob/81393e682f2d8329644c355eaa4232946ad0c56a/projects/sitnikov-geometry/rare-flight.md) · [Counting crossings](https://github.com/zh3nggg/troika-three-body/blob/81393e682f2d8329644c355eaa4232946ad0c56a/projects/sitnikov-geometry/count-tracking.md) · [Moving intervals](https://github.com/zh3nggg/troika-three-body/blob/81393e682f2d8329644c355eaa4232946ad0c56a/projects/sitnikov-geometry/moving-windows.md) · [Weighted observations](https://github.com/zh3nggg/troika-three-body/blob/81393e682f2d8329644c355eaa4232946ad0c56a/projects/sitnikov-geometry/weighted-observations.md)
+
+[Source at first publication](https://github.com/zh3nggg/troika-three-body/tree/81393e682f2d8329644c355eaa4232946ad0c56a/lean/ThreeBody/SitnikovSize) · [Checks](https://github.com/zh3nggg/troika-three-body/blob/81393e682f2d8329644c355eaa4232946ad0c56a/lean/Check.lean) · [Change from the preceding revision](https://github.com/zh3nggg/troika-three-body/compare/d881c2739cadc9b1d50bb487fef5179a1124a063...81393e682f2d8329644c355eaa4232946ad0c56a)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
