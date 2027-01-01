@@ -30,6 +30,7 @@ Lean names are in the namespace `ThreeBody`.
 | Abstract constraint theorem for measure-preserving scattering maps | L | [`ScatteringMap.oscillatory_boundary_of_phase`](lean/ThreeBody/AsymptoticPhase.lean#L126) |
 | Planar three-body problem, all positive masses: all sixteen combinations of final motions | C | [note](projects/equal-masses/README.md) |
 | Planar three-body problem, all positive masses, large angular momentum: near the prograde circle there is a shape of the inner orbit from which every parabolic visitor escapes, whatever the phase | C | [note](projects/parabolic-encounters/README.md) |
+| Same setting: near the retrograde circle there is a shape from which every parabolic visitor is captured, whatever the phase. Conditional on our adaptation of published estimates to retrograde motion, which is not in the literature | C\* | [note](projects/parabolic-encounters/retrograde.md) |
 | Same setting: for some shape the phases do not split into one arc of escape and one of capture (immediate for an equal pair) | P | [note](projects/parabolic-encounters/topology.md) |
 | Formula for the mean of a small splitting, and an index count, for abstract circle-fibred hypersurfaces; not applied to all shapes of the three-body problem | P | [note](projects/parabolic-encounters/mean.md) |
 | Transparent scattering forces constant primaries, near constants; discreteness in families | P | [note](projects/rigidity/README.md) |

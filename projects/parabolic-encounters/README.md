@@ -92,5 +92,5 @@ the sum is dominated by l = 2, j = 0 and is O(om^{1/2}) = O(Theta^{3/2}), the ta
 
 ## 7. Consequence, and what is not covered
 - With topology.md: the simple pattern "one arc of escape, one arc of capture" also fails at some shape with |z| > c Theta^{-3/2}. (Only section 3 is used.)
-- Retrograde orbits are not covered by this method. First-order theory and numerical integration suggest shapes there from which every visitor is captured.
+- Retrograde orbits: see [retrograde.md](retrograde.md): near the retrograde circle there is a shape from which every visitor is captured. That result needs an adaptation of the estimates and has a weaker grade.
 - Numerical support: equal masses, prograde circle, all sampled phases escape for pericentre distances 2.5 to 6 semi-major axes.

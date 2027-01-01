@@ -13,7 +13,7 @@ export function research({source, files}) {
     return source(path, range)
   }
   const grades = {
-    L: 'L · Lean verified', P: 'P · Written proof', C: 'C · Conditional argument',
+    L: 'L · Lean verified', P: 'P · Written proof', C: 'C · Conditional argument', 'C*': 'C* · Conditional on an adaptation',
     Q: 'Open in the cited note'
   }
   function topic(id, label, grade, note, document, modules = []) {
@@ -305,12 +305,13 @@ export function research({source, files}) {
   topic('escape-shape', 'A shape of certain escape', 'C',
     'Near the prograde circle some inner shape lets every parabolic visitor escape, whatever the phase. Conditional on listed estimates from the literature.',
     '@parabolic-encounters:15-20')
-  topic('capture-shape', 'Shapes of certain capture?', 'Q',
-    'First-order theory and integrations suggest retrograde shapes from which every visitor is captured. No proof is given.',
-    '@parabolic-encounters:93-96')
+  topic('capture-shape', 'A shape of certain capture', 'C*',
+    'Near the retrograde circle some inner shape makes every parabolic visitor captured, whatever the phase. Conditional on an adaptation of published estimates that is not in the literature.',
+    '@parabolic-encounters/retrograde.md:11-17')
   use('mean-exchange', 'escape-shape', 'At the zero of the first harmonic the mean is given by the bracket and dominates.', '@parabolic-encounters:21-36')
   use('phase-topology', 'escape-shape', 'The lemmas on the encounter identify the sign of the separation with the outcome.', '@parabolic-encounters:21-28')
-  ask('escape-shape', 'capture-shape', 'The method does not reach retrograde orbits.', '@parabolic-encounters:93-96')
+  use('mean-exchange', 'capture-shape', 'The bracket has the opposite sign for retrograde motion and dominates at the zero of the first harmonic.', '@parabolic-encounters/retrograde.md:44-64')
+  compare('escape-shape', 'capture-shape', 'The same argument with the angular weights reversed. Harmonics are damped instead of amplified.', '@parabolic-encounters/retrograde.md:25-43')
 
   return {concepts, charts: [{id:'main', focus:'dimension', edges}]}
 }
