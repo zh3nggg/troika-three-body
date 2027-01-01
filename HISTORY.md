@@ -126,6 +126,14 @@ GitHub push `57840117866` on 2027-01-01 00:13:01 UTC. Release [v0.9.0](https://g
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/af6e42aa1fa30104b54992552b355a46b9f3320d/projects/parabolic-encounters/retrograde.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/af6e42aa1fa30104b54992552b355a46b9f3320d/STATUS.md) · [Commit `af6e42a`](https://github.com/zh3nggg/troika-three-body/commit/af6e42aa1fa30104b54992552b355a46b9f3320d) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/cfcbfc0...af6e42aa1fa30104b54992552b355a46b9f3320d)
 
+## A model that traps oscillation
+
+A symplectic model with a capture portal in which an oscillatory state is not a limit of escaping states. It is not the three-body problem.
+
+GitHub push `57843013947` on 2027-01-01 00:39:29 UTC. Release [v0.10.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.10.0) followed on 2027-01-01 00:45:12 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/27d047345ad2c49fcbda8e983ef96c33f1a467e6/projects/constraint/model-with-portal.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/27d047345ad2c49fcbda8e983ef96c33f1a467e6/STATUS.md) · [Commit `27d0473`](https://github.com/zh3nggg/troika-three-body/commit/27d047345ad2c49fcbda8e983ef96c33f1a467e6) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/2f0d5e6...27d047345ad2c49fcbda8e983ef96c33f1a467e6)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
