@@ -184,6 +184,14 @@ GitHub push `57927206519` on 2027-01-01 13:58:26 UTC. Release [v0.16.0](https://
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/162b2fbcf98371724cdfbd48955a907c95bb0047/projects/pair-stability/README.md) · [Formal statement](https://github.com/zh3nggg/troika-three-body/blob/162b2fbcf98371724cdfbd48955a907c95bb0047/lean/ThreeBody/PairStability.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/162b2fbcf98371724cdfbd48955a907c95bb0047/STATUS.md) · [Commit `162b2fb`](https://github.com/zh3nggg/troika-three-body/commit/162b2fbcf98371724cdfbd48955a907c95bb0047) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/195cb60cb4b4dd86131c61988c268e415cbe1a39...162b2fbcf98371724cdfbd48955a907c95bb0047)
 
+## The cubic exponent for a close pair
+
+The theorem of v0.16.0 is strengthened. The energy of the close pair changes by at most C/J⁴ for times up to exp(aJ³), instead of C/J³ and exp(aJ²). The note now also cites approximate calculations for a single distant passage.
+
+GitHub push `57944513287` on 2027-01-01 16:16:55 UTC. Release [v0.17.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.17.0) followed on 2027-01-01 16:16:57 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6/projects/pair-stability/README.md) · [Formal statement](https://github.com/zh3nggg/troika-three-body/blob/ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6/lean/ThreeBody/CubicStability.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6/STATUS.md) · [Commit `ee6c349`](https://github.com/zh3nggg/troika-three-body/commit/ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/fe7e58e08ab114977e98d44769c40c2af35d085f...ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
