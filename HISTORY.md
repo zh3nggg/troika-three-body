@@ -142,6 +142,14 @@ GitHub push `57849608948` on 2027-01-01 01:41:28 UTC. Release [v0.11.0](https://
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/c248370f743c6b17cde7164b4b26160b22ff59c2/projects/hearing/README.md) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/c248370f743c6b17cde7164b4b26160b22ff59c2/STATUS.md) · [Commit `c248370`](https://github.com/zh3nggg/troika-three-body/commit/c248370f743c6b17cde7164b4b26160b22ff59c2) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/e0c4313bb8eae293c2411b373e512dc8850de046...c248370f743c6b17cde7164b4b26160b22ff59c2)
 
+## Two time scales and optimal observations
+
+Allowing different error rates gives a strict dimension gain for prescribed occupation times. A separate fitting result determines the best asymptotic error for arbitrary observation records and the possible joint limit sets of the two fractions.
+
+GitHub push `57848900821` on 2027-01-01 01:34:41 UTC. Both papers and 62 new Lean modules entered together.
+
+[Two time scales](https://github.com/zh3nggg/troika-three-body/blob/e0c4313bb8eae293c2411b373e512dc8850de046/projects/sitnikov-geometry/tracking-scales.md) · [Sharp errors](https://github.com/zh3nggg/troika-three-body/blob/e0c4313bb8eae293c2411b373e512dc8850de046/projects/sitnikov-geometry/history-criteria.md) · [Formal sources](https://github.com/zh3nggg/troika-three-body/tree/e0c4313bb8eae293c2411b373e512dc8850de046/lean/ThreeBody/SitnikovSize) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/e0c4313bb8eae293c2411b373e512dc8850de046/STATUS.md) · [Commit `e0c4313`](https://github.com/zh3nggg/troika-three-body/commit/e0c4313bb8eae293c2411b373e512dc8850de046) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/5958f427dc45c1d938a481ee51b9ca182ac817f2...e0c4313bb8eae293c2411b373e512dc8850de046)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.

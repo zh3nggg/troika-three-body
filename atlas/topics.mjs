@@ -335,5 +335,52 @@ export function research({source, files}) {
   compare('capture-shape', 'portal-model', 'The model has the same kind of portal. Its basic encounter is the first harmonic together with a positive mean.', '@constraint/model-with-portal.md:17-21')
   ask('portal-model', 'generic-constraint', 'Small smooth perturbations open the trapped region of the example.', '@constraint/model-with-portal.md:52-61')
 
+  // Two error scales and fitting observed fractions
+  const rates=geom+'/tracking-scales.md', data=geom+'/history-criteria.md'
+  const series=(prefix,names)=>names.split(' ').map(s=>'D.'+prefix+s)
+  topic('log-blocks', 'Flight blocks', 'L',
+    'Group returns into blocks whose duration is close to a prescribed increment. The flight lengths in the coding positions stay bounded, and the number of long control flights grows much more slowly than elapsed time.',
+    rates+':166-243', series('LogTrack','Theorem Clock Targets Blocks Plan Observation Flights Dimension'))
+  topic('scales', 'Two error scales', 'L',
+    'A common launch-line dimension bound s > 3/5 permits cumulative errors of order √(T log T) for any target and log T for a single preferred end. Local and joint bounds are 1 + s and 2s. The time outside both sectors has matching upper and lower bounds at every sufficiently late time.',
+    rates+':41-80', series('EdgeTrack','Theorem Clock Plan Observation Flights Accuracy Goal Program Dimension'))
+  topic('load', 'Cylinder cost', 'L',
+    'A power bound on parameter cylinders with exponent greater than one forces bounded average logarithmic digit size almost surely. Under that hypothesis, a balanced target costs at least order √(T log T) infinitely often. A single preferred end costs at least order log T eventually.',
+    rates+':316-416', [...series('TrackCost','Arrival Sum Cover Time Passage Schedule'),...series('TrackLoss','Log Scale Flights')])
+  topic('product-bound', 'Error times missing time', 'L',
+    'For targets that increase on both sides at a positive rate up to bounded errors, the running maximum discrepancy times the time outside both sectors is at least c T log T eventually under the cylinder hypothesis. The running maximum cannot simply be replaced by the current error.',
+    rates+':417-448', series('TrackProduct','Theorem Scalar Error Flights Time'))
+  topic('threshold', 'Exponent one', 'L',
+    'The cylinder obstructions can fail at exponent one. Two constructions give the counterexamples, one for equal sharing and one for a single preferred end.',
+    rates+':489-518', [...series('TrackThreshold','Theorem Plan Slow'),'D.TrackThreshold'])
+  topic('delayed', 'Flexible compact families', 'L',
+    'A decreasing family of launch sets allows increasingly late starts. A fixed finite past and future prefix still leaves enough choices to realize independent cumulative functions with uniform errors on compact subsets.',
+    data+':147-199', [...series('Delay','Theorem Base Cuts'),...series('Flex','Family Digits Flights Graph'),...series('History','Theorem Rule Clip Time Family')])
+  topic('fitting', 'Optimal observation error', 'L',
+    'Request arbitrary time fractions, including several at the same instant. The maximal asymptotic violation of the increment constraint, normalized by the sum of the two dates, gives the sharp error. Both time directions attain their respective optima together on local compact sets of dimension greater than 6/5.',
+    data+':27-64', series('History','Data Defect Envelope Threshold Classification'))
+  topic('all-windows', 'Keeping every window', 'L',
+    'For consecutive windows [aₙ, bₙ] with bₙ < aₙ₊₁ and aₙ → ∞ the minimax error over all target sequences is limsup bₙ/(bₙ + aₙ₊₁). At observation times 2ⁿ the answer is 1/3.',
+    data+':66-105', series('History','Optimal Windows Columns Penalty'))
+  topic('joint-limits', 'Exact joint limit sets', 'L',
+    'Past and future fractions can have any nonempty compact connected subset of the unit square as their exact joint limit set. Selected windows from countably many calendars can be synchronized across each finite collection of compact families.',
+    data+':201-243', series('Continuum','Theorem Walk Clock Cluster Law Select'))
+  compare('tracking','scales','Allowing a logarithmic factor in the squared error gives a strict dimension gain for general targets.',rates+':530-540')
+  use('pressure','log-blocks','Finite alphabets with a strict exponent margin leave room for occasional imposed positions.',rates+':130-165')
+  use('clock-time','log-blocks','Flight estimates convert the nominal schedule into real occupation times.',rates+':82-129')
+  use('log-blocks','scales','The blocks handle general targets. A different construction at a preferred end retains the same dimension bound.',rates+':244-314')
+  use('glue','scales','Separate encodings on the two tails yield a two-parameter set of initial conditions.',rates+':283-314')
+  compare('scales','load','The lower bounds concern parameter measures subject to the cylinder estimate. They impose no restriction on unrelated orbit families.',rates+':404-416')
+  use('load','product-bound','The bounded logarithmic load forces a tradeoff between the current loss and the largest discrepancy so far.',rates+':449-487')
+  compare('load','threshold','Reducing the power in the cylinder estimate to one permits words that defeat the two lower bounds.',rates+':489-518')
+  compare('sharp','product-bound','The unconditional square-root obstruction concerns current errors at selected times. The product estimate uses an extra hypothesis and holds at all late times.',rates+':417-448')
+  use('carrier','delayed','Restricted launch pieces preserve the flexibility of a finite prefix on each side.',data+':147-160')
+  use('delayed','fitting','Fitted cumulative paths are realized together with vanishing relative errors.',data+':161-199')
+  compare('scales','fitting','Global attainment follows directly from sublinear tracking. The local statement also requires uniformity on compact pieces in every patch.',data+':244-254')
+  use('fitting','all-windows','Increments between constant-fraction windows need only be tested at the nearest endpoints.',data+':66-105')
+  use('delayed','joint-limits','A slowly traversed sequence of targets keeps the prescribed limit set and schedules whole windows on compact pieces.',data+':201-243')
+  compare('windows','all-windows','Keeping every window imposes an endpoint condition that disappears if a subsequence may be chosen.',data+':66-105')
+  compare('all-windows','joint-limits','Selecting synchronized windows leaves the freedom to traverse an arbitrary continuum.',data+':201-243')
+
   return {concepts, charts: [{id:'main', focus:'dimension', edges}]}
 }
