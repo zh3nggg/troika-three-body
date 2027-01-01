@@ -259,6 +259,19 @@ export function research({source, files}) {
   compare('inputs', 'parabolic', 'The abstract model draws motivation from the planar passage estimates. The physical hypotheses are not verified by the model.', 'ParabolicInfinity:7-19')
   compare('hopf', 'inputs', 'The Hopf calculation explains a limitation of uniform harmonic control over all shapes. The planar note works on an annulus.', 'HopfObstruction:8-14')
   ask('planar', 'horseshoe', 'Prescribed end states do not settle the stronger hyperbolicity question.', '@equal-masses:201-205')
+  // Three arbitrary masses in space
+  topic('onephase', 'One fast phase', 'L',
+    'With a single fast periodic phase there are no small divisors. The average of the perturbation over the phase is conserved to second order, up to an exponentially small drift. The principle is known. The proof here has explicit constants and allows an equilibrium of the fast motion.',
+    'CircleSecond:57-67', ['CircleSecond', 'AdiabaticSecond', 'AdiabaticInvariant', 'CircleAction'])
+  topic('exchange', 'No exchange of partners', 'L',
+    'For arbitrary positive masses, a strictly closest pair stays the closest for all time when the squared angular momentum times the absolute energy exceeds an explicit bound. The result is classical in substance.',
+    'HillSpace:138-148', ['HillSpace', 'HillStability', 'HillDistance'])
+  topic('pairstable', 'Stability of a close pair', 'L',
+    'At fixed negative energy and large angular momentum, the energy of the closest pair, if it starts in a stated range, is almost conserved for a time exponential in the square of the angular momentum. Masses, eccentricity of the pair and inclination are arbitrary.',
+    '@pair-stability:17-25', ['PairStability', 'EnergyStep', 'KSEstimate', 'HillRegion'])
+  use('onephase', 'pairstable', 'In regularised variables the pair is a harmonic oscillator. Averaging over its phase controls its energy at every instant.', '@pair-stability:46-54')
+  use('exchange', 'pairstable', 'The pair stays the same and the third body stays far away as long as the energy of the pair stays in its range.', '@pair-stability:56')
+  compare('pairstable', 'planar', 'Both concern arbitrary positive masses at fixed negative energy and large angular momentum. One bounds the drift of the pair, the other asks for the end states of the third body.', '@pair-stability:29-34')
   // Residence time and dimension
   const profiles=geom+'/profiles.md'
   topic('pairs', 'Paired excursions', 'L',

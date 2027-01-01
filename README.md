@@ -31,6 +31,7 @@ Proof grades appear separately. Unnamed points show connections only and make no
 | **[Oscillation at every eccentricity](projects/sitnikov/guide.md)** | Can one prescribe the crossing years of a spatial Sitnikov orbit in both directions of time? |
 | **[Geometry and physical time](projects/sitnikov-geometry/guide.md)** | How large are the sets of initial states with a prescribed long-term behaviour? |
 | **[Final motions and scattering](projects/general-primaries/guide.md)** | Which pairs of past and future motions occur as the model or the masses change? |
+| **[Stability of a close pair](projects/pair-stability/README.md)** | How long does a close pair keep its energy when a third body of any mass moves far away? |
 
 Each project leads to individual results, hypotheses and proofs. See the [project directory](projects/README.md), [claims and grades](STATUS.md), [publication record](HISTORY.md) and [corrections](CORRECTIONS.md).
 
@@ -38,7 +39,7 @@ The measure of the oscillatory set for the original differential equation remain
 
 ## Results at a glance
 
-The elliptic Sitnikov results hold for every eccentricity 0 < e < 1 with two equal primaries and a massless third body. The last table separates the planar problem with three positive masses from the restricted and abstract models.
+The elliptic Sitnikov results hold for every eccentricity 0 < e < 1 with two equal primaries and a massless third body. The table on three arbitrary masses concerns Newton’s equations in space. The last table separates the planar problem with three positive masses from the restricted and abstract models.
 
 ### The Sitnikov problem
 
@@ -78,6 +79,13 @@ The elliptic Sitnikov results hold for every eccentricity 0 < e < 1 with two equ
 | Overlapping intervals | Finite directed cycles give the optimal error for conflicting requests. No fixed bound on the number of requests to test suffices. | **L** · [Cycles](lean/ThreeBody/SitnikovSize/SegmentCriterion.lean#L79) · [Examples](lean/ThreeBody/SitnikovSize/SegmentFinite.lean#L42) |
 | Weighted observations | Testing binary time signals at adjacent shifts detects vanishing translation variation. Under this condition, finite signed combinations of the rows give the optimal error. | **L** · [Shifts](lean/ThreeBody/SitnikovSize/KernelCriterion.lean#L41) · [Error](lean/ThreeBody/SitnikovSize/KernelTheorem.lean#L70) |
 | Independent prescriptions | For probability rows with vanishing translation variation, arbitrary complementary fractions are attainable exactly when disjoint sets capture asymptotically all of each row’s mass. | **L** · [Criterion](lean/ThreeBody/SitnikovSize/KernelInterpolation.lean#L101) |
+
+### Three arbitrary positive masses in space
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Stability of the close pair | At fixed total energy −η < 0 and large angular momentum J, a closest pair with energy between −η − b/J² and −η/2 keeps it up to C/J³ for a time exp(aJ²). The eccentricity of the pair and the inclination are arbitrary. Collisions are excluded. | **L** · [Theorem](lean/ThreeBody/PairStability.lean#L232) · [Note and earlier work](projects/pair-stability/README.md) |
+| No exchange | If J² times the absolute value of the energy exceeds an explicit bound, the closest pair is the same at all times. The result is classical in substance. | **L** · [Theorem](lean/ThreeBody/HillSpace.lean#L139) |
 
 ### Other primaries, inverse problems and scattering
 

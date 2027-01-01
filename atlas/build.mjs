@@ -63,6 +63,14 @@ function strip(src){
   assert(!depth&&!quoted)
   return out
 }
+// Later modules recorded as Claude-assisted are listed here by name.
+const later=new Set(`
+    SitnikovMeanSquare FormalNormalForm WeightedSums ApproxSymmetry OneFastPhase SelfConfinement
+    AdiabaticInvariant PeriodicAverage PeriodicFields Poisson CircleAverage CircleAction KSPhase KS
+    LinearODE KSMotion TimeChange KSRegular KSHamiltonian KSRegion InvLength NewtonPotential KSEstimate
+    HillStability HillDistance Jacobi HillRegion RealPotential KSHamiltonianMotion KSMean AdiabaticSecond
+    CircleSecond EnergyStep HillSpace PairStability
+`.trim().split(/\s+/).map(m=>'ThreeBody.'+m))
 const modulePath=k=>'lean/'+k.replaceAll('.','/')+'.lean'
 for(const relative of readdirSync('lean/ThreeBody',{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>s.endsWith('.lean')).sort()){
   const key='ThreeBody.'+relative.slice(0,-5).replaceAll('/','.')
@@ -76,8 +84,7 @@ for(const relative of readdirSync('lean/ThreeBody',{recursive:true}).map(s=>s.re
     imports.push(match[1])
   }
   const defs=Array.from(src.matchAll(/^(?:@\[[^\]]+\]\s*)?(?:noncomputable\s+|protected\s+)?(?:def|theorem|lemma|structure|inductive|abbrev)\s+([^\s:({\[]+)/gm),m=>m[1]).filter(x=>x.length<64)
-  // Later modules recorded as Claude-assisted are listed here by name.
-  const claude=old.has(name)||['ThreeBody.SitnikovMeanSquare'].includes(key)
+  const claude=old.has(name)||later.has(key)
   if(!claude)assert(/^ThreeBody\.Sitnikov(Size|Boundary)\./.test(key),'Check attribution for '+key)
   files[key]={path:source(name),owner:claude?'claude':'gpt',symbol:key.split('.').at(-1),
     state:'published',scope:'TROIKA · '+imports.length+' direct import'+(imports.length===1?'':'s'),deps:[...new Set(imports)],defs}

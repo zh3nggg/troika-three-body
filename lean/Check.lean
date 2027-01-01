@@ -307,3 +307,10 @@ import ThreeBody
 #print axioms ThreeBody.SitnikovSize.Twin.Kernel.disjoint_iff
 #print axioms ThreeBody.SitnikovSize.Twin.Kernel.weakIndependent.disjoint
 #print axioms ThreeBody.SitnikovSize.Twin.Kernel.kepler_interpolation
+#print axioms ThreeBody.NBody.closest_pair
+#print axioms ThreeBody.FastPhase.exists_second_order_invariant
+#print axioms ThreeBody.FastPhase.oscillator_action_stable
+#print axioms ThreeBody.FastPhase.mean_stable
+#print axioms ThreeBody.KS.exists_hamiltonian_motion
+#print axioms ThreeBody.KS.energy_step
+#print axioms ThreeBody.NBody.pair_energy_stable

@@ -18,6 +18,10 @@ Start with the sixteen possible pairs of final motions for an axial system. Foll
 
 Record the critical launch speed at every date. Does it determine how the primaries move? The note answers this locally, finds one quantity that is the same at every eccentricity, and leaves the global question open.
 
+## [Stability of a close pair](pair-stability/README.md)
+
+A close pair is followed by a distant third body, with no small mass. The energy of the pair is almost conserved for a time exponential in the square of the angular momentum. The note explains the proof and its relation to earlier work.
+
 ## Finding a precise statement
 
 The [claims table](../STATUS.md) links to the current declarations under the [Lean package](../lean/). The [publication record](../HISTORY.md) links to dated source snapshots. [Corrections](../CORRECTIONS.md) apply even when reading an earlier snapshot.
