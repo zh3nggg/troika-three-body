@@ -17,7 +17,7 @@ peer reviewed. Every statement carries a grade, and [STATUS.md](STATUS.md) lists
 <a href="https://zh3nggg.github.io/troika-three-body/#research/dimension"><img src="docs/research.svg" width="49%" alt="Open the 3D research map of results, methods and questions"></a>
 <a href="https://zh3nggg.github.io/troika-three-body/#lean/ThreeBody.SitnikovSize.Local"><img src="docs/lean.svg" width="49%" alt="Explore direct imports and transitive dependencies in Lean"></a>
 
-**[Research map](https://zh3nggg.github.io/troika-three-body/#research/dimension)** · **[Lean dependencies](https://zh3nggg.github.io/troika-three-body/#lean/ThreeBody.SitnikovSize.Local)** · [Text index](https://zh3nggg.github.io/troika-three-body/#index) · [Offline HTML](https://github.com/zh3nggg/troika-three-body/raw/refs/heads/main/docs/index.html)
+[Results at a glance](#results-at-a-glance) · **[Research map](https://zh3nggg.github.io/troika-three-body/#research/dimension)** · **[Lean dependencies](https://zh3nggg.github.io/troika-three-body/#lean/ThreeBody.SitnikovSize.Local)** · [Text index](https://zh3nggg.github.io/troika-three-body/#index) · [Offline HTML](https://github.com/zh3nggg/troika-three-body/raw/refs/heads/main/docs/index.html)
 
 Select a node to follow the evidence. Colour shows status. Shape identifies recorded AI assistance.
 Proof grades appear separately. Unnamed points show connections only and make no claim to a result or priority.
@@ -35,6 +35,52 @@ Proof grades appear separately. Unnamed points show connections only and make no
 Each project leads to individual results, hypotheses and proofs. See the [project directory](projects/README.md), [claims and grades](STATUS.md), [publication record](HISTORY.md) and [corrections](CORRECTIONS.md).
 
 The measure of the oscillatory set for the original differential equation remains open. The [planar result for three positive masses](projects/equal-masses/README.md) is conditional.
+
+## Results at a glance
+
+The elliptic Sitnikov results hold for every eccentricity 0 < e < 1 with two equal primaries and a massless third body. The last table separates the planar problem with three positive masses from the restricted and abstract models.
+
+### The Sitnikov problem
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Oscillatory motion | Newton’s equations admit a trajectory oscillatory in both time directions. Any two-sided sequence of crossing years with sufficiently large gaps can be realised. | **L** · [Newton](lean/ThreeBody/NewtonThreeBody.lean#L209) · [Crossings](lean/ThreeBody/SitnikovTwoSided.lean#L310) |
+| Parabolic launch speed | At every crossing date the critical speed is approached by oscillatory speeds. The oscillatory set is nowhere dense and lies in the closure of escaping states. | **L** · [Launches](lean/ThreeBody/SitnikovDimension.lean#L200) · [Closure](lean/ThreeBody/SitnikovConstraintPlane.lean#L233) |
+| Hausdorff dimension | Forward oscillatory speeds have local dimension greater than 3/5 below critical. In the state plane the corresponding local bound exceeds 8/5, and the global two-sided bound exceeds 6/5. | **L** · [Speeds](lean/ThreeBody/SitnikovSize/Local.lean#L121) · [Plane](lean/ThreeBody/SitnikovSize/Local.lean#L129) |
+| Bounded motion | At every crossing date, bounded launches on both speed frontiers have dimension greater than 3/5 locally below critical, even with an arbitrarily high first excursion. | **L** · [Frontiers](lean/ThreeBody/SitnikovSize/CrossPhysical.lean#L145) |
+| Escape boundary | Return counts determine the closures and frontiers of escape layers. Every nontrivial grouping of the six forward classes has the same frontier. | **L** · [Layers](lean/ThreeBody/SitnikovBoundary/SitnikovEscape.lean#L26) · [Classes](lean/ThreeBody/SitnikovBoundary/FinalClasses.lean#L170) |
+| Late flights | Late flights can be prescribed on the boundary. On a residual set the cluster set of cubed height divided by squared time is [−9/2, 9/2]. | **L** · [Flights](lean/ThreeBody/SitnikovBoundary/SitnikovEscape.lean#L66) · [Envelope](lean/ThreeBody/SitnikovBoundary/ParabolicEnvelope.lean#L277) |
+| Mean square speed | The average over launch dates of the squared critical speed from the plane is exactly 4 when G, total mass and semi-major axis are one. | **L** · [Mean square](lean/ThreeBody/SitnikovMeanSquare.lean#L297) |
+| Delayed returns | For almost every small delay in the modified return map the oscillatory set has measure zero. | **L** · [Delay](lean/ThreeBody/NullSetSitnikov.lean#L537) |
+| Perturbed returns | A uniformly small area-preserving change near infinity can give the modified map an oscillatory set of positive area. The measure question for the original flow remains open. | **P** · [Construction](projects/null-set/README.md) |
+
+### Occupation times and observation windows
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Time fractions | On a common compact launch family, one can prescribe past and future fractions independently. At each end of time the two distant, slow sectors receive complementary fractions. | **L** · [Profiles](lean/ThreeBody/SitnikovSize/NeighbourTheorem.lean#L54) · [Family](lean/ThreeBody/SitnikovSize/TwinTheorem.lean#L98) |
+| Repeated observations | For countably many sequences of windows tending to infinity, a common dense Gδ realises every pair of fractions along subsequences of whole windows. | **L** · [Windows](lean/ThreeBody/SitnikovSize/TwinCalendar.lean#L57) |
+| Cumulative time | Every nondecreasing 1-Lipschitz target starting at zero can be tracked within order √T. Equal sharing forces errors of this order at arbitrarily late square times. | **L** · [Tracking](lean/ThreeBody/SitnikovSize/TrackingTheorem.lean#L35) · [Sharpness](lean/ThreeBody/SitnikovSize/TrackingTheorem.lean#L43) |
+| Hausdorff measure | The tracking sets have non-σ-finite Hausdorff measure at the respective lower-bound exponents 3/5, 8/5 and 6/5. | **L** · [Covering](lean/ThreeBody/SitnikovSize/FineTrackTheorem.lean#L60) |
+| Accuracy and dimension | Allowing error of order √(T log T) raises the launch dimension bound above 3/5. For a single preferred end, order log T suffices. | **L** · [Rates](lean/ThreeBody/SitnikovSize/EdgeTrackTheorem.lean#L104) |
+| Product bound | For interior targets and cylinder exponent above one, peak error times missing time is eventually at least a constant times T log T almost surely. The obstruction can fail at exponent one. | **L** · [Bound](lean/ThreeBody/SitnikovSize/TrackProductTheorem.lean#L68) · [Examples](lean/ThreeBody/SitnikovSize/TrackThresholdTheorem.lean#L66) |
+| Conflicting requests | A sharp asymptotic error is attained for arbitrary past and future requests. For observations at powers of two the worst-case error is 1/3. | **L** · [Optimum](lean/ThreeBody/SitnikovSize/HistoryData.lean#L115) · [Separated windows](lean/ThreeBody/SitnikovSize/HistoryOptimal.lean#L62) |
+| Joint limit sets | Every nonempty compact connected subset of the unit square occurs as the exact joint limit set of the past and future fractions. | **L** · [Limit sets](lean/ThreeBody/SitnikovSize/ContinuumTheorem.lean#L45) |
+
+### Other primaries, inverse problems and scattering
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Final motions on the axis | All sixteen pairs of past and future motions occur for positive even Lipschitz periodic laws with c ≤ 7 and the stated tilt, including Sitnikov and regular polygons with 2 to 2,900 primaries. | **L** · [Axial law](lean/ThreeBody/ShiftTheorem.lean#L37) · [Examples](lean/ThreeBody/ShiftTheorem.lean#L205) |
+| Soft shadowing | The crossing criterion permits tangencies. At parabolic infinity, additional shape hypotheses bound the codimension of the oscillatory set on the section by one. | **L** · [Crossings](lean/ThreeBody/SoftShadowing.lean#L200) · [Dimension](lean/ThreeBody/ParabolicInfinity.lean#L257) |
+| Scattering maps | For a measure-preserving map with the stated asymptotic phase and nonrigidity hypotheses, oscillatory points lie in the closure of hyperbolic escape. | **L** · [Constraint](lean/ThreeBody/AsymptoticPhase.lean#L126) |
+| Planar three-body problem | For arbitrary positive masses at fixed negative energy and sufficiently large angular momentum, the argument for all sixteen past–future pairs is conditional on five external inputs. | **C** · [Assumptions](projects/equal-masses/README.md) |
+| Parabolic encounters | At large angular momentum, the prograde argument predicts escape at every phase for some shape, and the retrograde argument predicts capture for another. Both rely on unverified extensions of estimates. | **C\*** · [Prograde](projects/parabolic-encounters/README.md) · [Retrograde](projects/parabolic-encounters/retrograde.md) |
+| Symplectic model | In a four-dimensional model with a capture portal, an oscillatory state can lie outside the closure of escape. | **P** · [Example](projects/constraint/model-with-portal.md) |
+| Phase topology | Some shapes prevent a split into one arc of escape and one of capture. A separate mean and index formula holds for abstract circle-fibred hypersurfaces. | **P** · [Arcs](projects/parabolic-encounters/topology.md) · [Index](projects/parabolic-encounters/mean.md) |
+| Transparency | At fixed mean and bounded C³ norm, a transparent periodic law sufficiently close to a constant is constant. | **P** · [Rigidity](projects/rigidity/README.md) |
+| Inverse problem | The critical launch speed determines the law with stability in the stated short-period and slow-variation regimes. Equal speeds at all dates and a common future also force a common past. | **P** · [Recovery](projects/hearing/README.md) · [Past](projects/hearing/README.md#8-what-the-critical-speed-remembers) |
+| Regularity and period | A periodic law is Cᵏ exactly when the critical speed is Cᵏ⁺². Analyticity is equivalent too. A fixed nonconstant shape has at most finitely many periods giving constant speed. | **P** · [Regularity](projects/hearing/README.md#8-what-the-critical-speed-remembers) · [Periods](projects/hearing/README.md#1-setting-and-results) |
 
 ## Check it yourself
 
