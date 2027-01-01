@@ -75,6 +75,18 @@ Suppose observations are made at times $2^n$. What is the smallest asymptotic er
 
 The more general [optimal fitting theorem](history-criteria.md#1-an-observation-problem) handles conflicting requests at arbitrary dates. One can also prescribe the entire [joint limit set](history-criteria.md#4-exact-joint-limit-sets) of past and future fractions. Any nonempty compact connected subset of the unit square occurs, with simultaneous visits on selected windows. The local realizations have dimension greater than $6/5$ in every relative patch of a common family.
 
+## How rarely can the particle return?
+
+For forward oscillatory motions, count the crossings of the plane in elapsed time (0,T] from a fixed date. The natural scale for the sparse sets considered here is log log T. At lower frequency zero on this scale the [local Hausdorff dimension](rare-flight.md#1-physical-quantities-and-results) is one, yet no countable collection of finite-length sets covers the states. As a positive frequency bound λ tends to zero, the excess over one has order exp(−1/λ). Asking for positive lower occupation of a preferred end changes the order to exp(−2/λ).
+
+A different question asks for the [smallest error in the count itself](count-tracking.md#12-optimal-tracking) against an increasing bi-Lipschitz target F(log log T). The smallest limsup error is 1/2, or 1 with a preferred end. Optimal counting forces long visits to alternating ends. For a linear target there is a [sharp boundary](count-tracking.md#13-forced-intervals-and-a-sharp-boundary) for the widths of these visits.
+
+## What can a moving observer prescribe?
+
+A fixed minimum length cannot enforce equal sharing above and below the plane. An arbitrarily slowly diverging requirement on length, as a function of the farthest endpoint, suffices. More generally, [moving intervals](moving-windows.md#2-results) can track the increments of any nondecreasing 1-Lipschitz target on a proper family. Incompatible requests have a sharp error computed from finite cycles.
+
+An observer may instead assign a finite probability distribution to unit cells. Suppose each distribution changes by vanishing total variation under a one-cell shift. Then [arbitrary requests](weighted-observations.md#2-results) for complementary occupation fractions are possible exactly when disjoint sets capture asymptotically all the mass of the respective distributions. Small pairwise overlaps alone can leave a positive error.
+
 ## Relation to previous results
 
 Gorodetski and Kaloshin obtain **full** dimension for two-sided oscillations for a residual subset of an open set of eccentricities accumulating at zero. Their proof includes the two-dimensional section at date zero. Finite-time flow carries that conclusion to other dates. Our estimates hold for **every** $0<e<1$, and the first one fixes the exact crossing date inside a speed interval of arbitrarily small width. See [their Theorem 2 and §8](https://arxiv.org/pdf/2610.25750v1#page=7) and the [detailed comparison](dimension.md#comparison-with-earlier-work).

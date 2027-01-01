@@ -67,6 +67,18 @@ The elliptic Sitnikov results hold for every eccentricity 0 < e < 1 with two equ
 | Conflicting requests | A sharp asymptotic error is attained for arbitrary past and future requests. For observations at powers of two the worst-case error is 1/3. | **L** · [Optimum](lean/ThreeBody/SitnikovSize/HistoryData.lean#L115) · [Separated windows](lean/ThreeBody/SitnikovSize/HistoryOptimal.lean#L62) |
 | Joint limit sets | Every nonempty compact connected subset of the unit square occurs as the exact joint limit set of the past and future fractions. | **L** · [Limit sets](lean/ThreeBody/SitnikovSize/ContinuumTheorem.lean#L45) |
 
+### Crossing counts and moving observations
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Sparse crossings | For forward oscillatory states, zero lower crossing frequency on the log log T scale gives local Hausdorff dimension one with non-σ-finite length. A preferred end changes the small-frequency excess from order exp(−1/λ) to exp(−2/λ). | **L** · [Frequency spectra](lean/ThreeBody/SitnikovSize/RareFlightTheorem.lean#L54) |
+| Counting crossings | For forward oscillatory motions and increasing bi-Lipschitz F, the least limsup error against F(log log T) is 1/2, rising to 1 with positive lower occupation of one far, slow sector. | **L** · [Discrepancy](lean/ThreeBody/SitnikovSize/CountTrackTheorem.lean#L88) |
+| Forced residence | Accurate counts force residence in alternating sectors. For slope λ and optimal error 1/2, the sharp window condition is ε + λs < 1/2. | **L** · [Intervals](lean/ThreeBody/SitnikovSize/CountTrackLock.lean#L52) · [Threshold](lean/ThreeBody/SitnikovSize/CountTrackFrontier.lean#L76) |
+| Moving intervals | On proper families of intervals, every nondecreasing 1-Lipschitz target can be tracked in increments. For equal sharing with a nondecreasing minimum length, any divergent threshold suffices. | **L** · [Increments](lean/ThreeBody/SitnikovSize/SegmentAbundant.lean#L64) · [Balance](lean/ThreeBody/SitnikovSize/SegmentBand.lean#L106) |
+| Overlapping intervals | Finite directed cycles give the optimal error for conflicting requests. No fixed bound on the number of requests to test suffices. | **L** · [Cycles](lean/ThreeBody/SitnikovSize/SegmentCriterion.lean#L79) · [Examples](lean/ThreeBody/SitnikovSize/SegmentFinite.lean#L42) |
+| Weighted observations | Testing binary time signals at adjacent shifts detects vanishing translation variation. Under this condition, finite signed combinations of the rows give the optimal error. | **L** · [Shifts](lean/ThreeBody/SitnikovSize/KernelCriterion.lean#L41) · [Error](lean/ThreeBody/SitnikovSize/KernelTheorem.lean#L70) |
+| Independent prescriptions | For probability rows with vanishing translation variation, arbitrary complementary fractions are attainable exactly when disjoint sets capture asymptotically all of each row’s mass. | **L** · [Criterion](lean/ThreeBody/SitnikovSize/KernelInterpolation.lean#L101) |
+
 ### Other primaries, inverse problems and scattering
 
 | Topic | Result | Grade and source |

@@ -49,3 +49,7 @@ import ThreeBody.SitnikovSize.EdgeTrackTheorem
 import ThreeBody.SitnikovSize.TrackThresholdTheorem
 import ThreeBody.SitnikovSize.HistoryClassification
 import ThreeBody.SitnikovMeanSquare
+import ThreeBody.SitnikovSize.RareFlightTheorem
+import ThreeBody.SitnikovSize.CountTrackTheorem
+import ThreeBody.SitnikovSize.SegmentFinite
+import ThreeBody.SitnikovSize.KernelInterpolation
