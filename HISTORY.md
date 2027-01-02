@@ -208,6 +208,14 @@ GitHub push `58138719649` on 2027-01-02 19:05:55 UTC. Release [v0.19.0](https://
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/cbb073360e87360d2e3505effaf5ba159b2ac8c3/projects/one-of-three/README.md) · [Formal statements](https://github.com/zh3nggg/troika-three-body/blob/cbb073360e87360d2e3505effaf5ba159b2ac8c3/lean/ThreeBody/OneOfThree.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/cbb073360e87360d2e3505effaf5ba159b2ac8c3/STATUS.md) · [Commit `cbb0733`](https://github.com/zh3nggg/troika-three-body/commit/cbb073360e87360d2e3505effaf5ba159b2ac8c3) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/3ce3f9d5c3facb4e58b040e7f4973772d9ae9c91...cbb073360e87360d2e3505effaf5ba159b2ac8c3)
 
+## One velocity curve
+
+For a star with sufficiently light planets on generic, mutually tilted orbits, the velocity along the line of sight leaves only the mirror image, among systems within given bounds. The note names earlier fits to GJ 876.
+
+GitHub push `58147850573` on 2027-01-02 20:15:21 UTC. Release [v0.20.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.20.0) followed on 2027-01-02 20:15:49 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/7e0d0dabef751904d3d88461772284c105ac5704/projects/sightline/README.md) · [Formal statements](https://github.com/zh3nggg/troika-three-body/blob/7e0d0dabef751904d3d88461772284c105ac5704/lean/ThreeBody/Sightline.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/7e0d0dabef751904d3d88461772284c105ac5704/STATUS.md) · [Commit `7e0d0da`](https://github.com/zh3nggg/troika-three-body/commit/7e0d0dabef751904d3d88461772284c105ac5704) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/4119628d2db780665918a284743100738ebb8e6b...7e0d0dabef751904d3d88461772284c105ac5704)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
