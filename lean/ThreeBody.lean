@@ -57,3 +57,4 @@ import ThreeBody.PairStability
 import ThreeBody.CubicStability
 import ThreeBody.StarVelocity.Unique
 import ThreeBody.StarVelocity.Velocity
+import ThreeBody.OneOfThree

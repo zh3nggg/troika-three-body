@@ -72,7 +72,7 @@ const later=new Set(`
     CircleSecond EnergyStep HillSpace PairStability Squeeze InvDifference Frame FrameBounds FrameRemainder
     FrameField FrameMotion CubicStep CubicStability
     StarVelocity.Curve StarVelocity.Inverse StarVelocity.Exist StarVelocity.Cont StarVelocity.Sig StarVelocity.Step
-    StarVelocity.Final StarVelocity.Main StarVelocity.Unique StarVelocity.Circle StarVelocity.Velocity
+    StarVelocity.Final StarVelocity.Main StarVelocity.Unique StarVelocity.Circle StarVelocity.Velocity OneOfThree
 `.trim().split(/\s+/).map(m=>'ThreeBody.'+m))
 const modulePath=k=>'lean/'+k.replaceAll('.','/')+'.lean'
 for(const relative of readdirSync('lean/ThreeBody',{recursive:true}).map(s=>s.replaceAll('\\','/')).filter(s=>s.endsWith('.lean')).sort()){

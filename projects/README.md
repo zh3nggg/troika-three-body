@@ -26,6 +26,10 @@ A close pair is followed by a distant third body, with no small mass. The energy
 
 Planets are found by writing the velocity of a star as a sum of Keplerian signals. The note proves that this can be done in only one way, and says how large the practical ambiguities remain.
 
+## [One body of three gives away the other two](one-of-three/README.md)
+
+One body is visible and its companions are dark. The note shows that a binary never reveals its masses in this way and a triple almost always does, and treats the case in which only the velocity along the line of sight is known.
+
 ## Finding a precise statement
 
 The [claims table](../STATUS.md) links to the current declarations under the [Lean package](../lean/). The [publication record](../HISTORY.md) links to dated source snapshots. [Corrections](../CORRECTIONS.md) apply even when reading an earlier snapshot.

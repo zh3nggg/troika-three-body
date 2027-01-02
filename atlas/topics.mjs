@@ -278,6 +278,20 @@ export function research({source, files}) {
     '@star-velocity:21-27', ['StarVelocity.Velocity', 'StarVelocity.Main', 'StarVelocity.Unique', 'StarVelocity.Circle'])
   compare('starvelocity', 'hearing', 'Both ask whether an observed function of time fixes the law behind it. The methods differ.', '@star-velocity:53-87')
 
+  // One visible body
+  topic('oneofthree', 'One body of three', 'C',
+    'For almost every motion of three bodies with positive masses, the exact path of one of them determines all masses and the motion of the other two, among three-body systems. In a binary this never holds.',
+    '@one-of-three:21-25')
+  topic('sightline', 'Coplanar systems', 'L',
+    'Seen along the line of sight, coplanar systems show only the products m sin³ i, even if all velocities are known.',
+    '@one-of-three:132-136', ['OneOfThree'])
+  topic('sighttilt', 'Tilted orbits', 'P',
+    'For three to six bodies in general position, one line-of-sight velocity curve leaves finitely many possibilities for all masses and inclinations.',
+    '@one-of-three:138-140')
+  compare('starvelocity', 'oneofthree', 'The first treats companions that do not disturb each other, the second exact Newtonian motion.', '@one-of-three:21-29')
+  compare('oneofthree', 'sighttilt', 'The path in space is replaced by its velocity along one direction.', '@one-of-three:138-140')
+  compare('sightline', 'sighttilt', 'The tilt between the orbits removes the freedom of scale.', '@one-of-three:132-140')
+
   // Residence time and dimension
   const profiles=geom+'/profiles.md'
   topic('pairs', 'Paired excursions', 'L',

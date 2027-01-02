@@ -320,3 +320,6 @@ import ThreeBody
 #print axioms ThreeBody.StarVelocity.independent
 #print axioms ThreeBody.StarVelocity.star_fixes_planets
 #print axioms ThreeBody.StarVelocity.velocity_fixes
+#print axioms ThreeBody.OneOfThree.binary_hidden
+#print axioms ThreeBody.OneOfThree.coplanar_hidden
+#print axioms ThreeBody.OneOfThree.masses_equal
