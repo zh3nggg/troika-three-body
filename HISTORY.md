@@ -192,6 +192,14 @@ GitHub push `57944513287` on 2027-01-01 16:16:55 UTC. Release [v0.17.0](https://
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6/projects/pair-stability/README.md) · [Formal statement](https://github.com/zh3nggg/troika-three-body/blob/ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6/lean/ThreeBody/CubicStability.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6/STATUS.md) · [Commit `ee6c349`](https://github.com/zh3nggg/troika-three-body/commit/ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/fe7e58e08ab114977e98d44769c40c2af35d085f...ee6c3491fcdaa947a09febbc5b8f1bb54ee244d6)
 
+## The velocity of a star
+
+Two finite sums of Keplerian signals that give a star the same velocity during an interval are equal, apart from the merging of signals with equal period, eccentricity and phase. The note names an earlier result on the independence of solutions of Kepler's equation.
+
+GitHub push `58117289277` on 2027-01-02 16:27:38 UTC. Release [v0.18.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.18.0) followed on 2027-01-02 16:27:40 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/b894876f9b28d124e47f2a303f1afe7655e3437c/projects/star-velocity/README.md) · [Formal statement](https://github.com/zh3nggg/troika-three-body/blob/b894876f9b28d124e47f2a303f1afe7655e3437c/lean/ThreeBody/StarVelocity/Velocity.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/b894876f9b28d124e47f2a303f1afe7655e3437c/STATUS.md) · [Commit `b894876`](https://github.com/zh3nggg/troika-three-body/commit/b894876f9b28d124e47f2a303f1afe7655e3437c) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/32551a1a18110fa6ce20ee497e4d06d8cb651de6...b894876f9b28d124e47f2a303f1afe7655e3437c)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
