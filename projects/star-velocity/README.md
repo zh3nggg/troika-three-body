@@ -18,7 +18,7 @@ where the true anomaly $f_i$ depends on the period $P_i$, the eccentricity $0\le
 
 Are there exact confusions? One can imagine that a clever set of planets produces exactly the velocity of another set. Then no instrument could ever decide. We show that this does not happen for signals, apart from one obvious case.
 
-**Theorem 1.** *Let two finite sets of signals with $K_i>0$ be given, and suppose that in each set no two signals have the same $P$, the same $e$ and the same $T$ up to a multiple of $P$. If the two velocities agree during some interval, up to a polynomial in $t$, then the sets are equal: there is a one-to-one correspondence that keeps $P$, $e$, $T$ up to a multiple of $P$, $K$, and $\omega$ up to a multiple of $2\pi$.*
+**Theorem 1.** Let two finite sets of signals with $K_i>0$ be given, and suppose that in each set no two signals have the same $P$, the same $e$ and the same $T$ up to a multiple of $P$. If the two velocities agree during some interval, up to a polynomial in $t$, then the sets are equal: there is a one-to-one correspondence that keeps $P$, $e$, $T$ up to a multiple of $P$, $K$, and $\omega$ up to a multiple of $2\pi$.
 
 For a circular orbit $T$ has no meaning, and we put $T=0$ and let $\omega$ carry the phase. So two circular orbits of equal period always count as one signal.
 
@@ -34,7 +34,7 @@ Real planets attract each other, and then this confusion is in general only appr
 
 **In three dimensions.** If the whole motion of the star is known, and not only one component, more follows.
 
-**Theorem 2.** *Consider planets on orbits with $0<e_i<1$, no two of them with the same $P$, $e$ and $T$ up to a multiple of $P$. Let the mass of the star be known. In the model of independent planets, the motion of the star in space during any interval, up to a uniform motion, determines the mass of every planet and its place relative to the star at all times.*
+**Theorem 2.** Consider planets on orbits with $0<e_i<1$, no two of them with the same $P$, $e$ and $T$ up to a multiple of $P$. Let the mass of the star be known. In the model of independent planets, the motion of the star in space during any interval, up to a uniform motion, determines the mass of every planet and its place relative to the star at all times.
 
 If the mass $M$ of the star is not known, different planets give the same motion. The size of an orbit grows as $M^{1/3}$, and the motion of the star fixes $m/M^{2/3}$ only. Period, eccentricity, phase and orientation are determined in any case.
 
@@ -50,7 +50,7 @@ $$X(\cos E-e)+Y\sin E,\qquad X=\frac{Kb}{n}\sin\omega,\quad Y=\frac{Kb^2}{n}\cos
 
 and $K>0$ means $(X,Y)\ne(0,0)$. The signals of both sets, those of the second with a minus sign, add up to a polynomial. Group them by $(P,e,T)$. Theorem 1 follows if in such a sum every group has zero amplitude: a signal without a partner in the other set would have $(X,Y)=0$, and partners have equal amplitudes. So it is enough to prove the following.
 
-**Theorem 3.** *Let finitely many $(n_i,e_i,T_i)$ belong to different groups, all with $0<e_i<1$, and let $X_i,Y_i$ be real. If $\sum_i(X_i\cos E_i+Y_i\sin E_i)$ equals an entire function of $t$ on some interval, then all $X_i$ and $Y_i$ vanish.*
+**Theorem 3.** Let finitely many $(n_i,e_i,T_i)$ belong to different groups, all with $0<e_i<1$, and let $X_i,Y_i$ be real. If $\sum_i(X_i\cos E_i+Y_i\sin E_i)$ equals an entire function of $t$ on some interval, then all $X_i$ and $Y_i$ vanish.
 
 The entire function may contain any number of circular orbits and a polynomial. Once the eccentric orbits are gone, finitely many sines and cosines of different frequencies and a polynomial remain. Their sum is zero only if each amplitude is. To see this put $t=iy$ and let $y\to\infty$: the highest frequency wins.
 
@@ -60,28 +60,28 @@ $$t=T+kP\pm ih,\qquad h=\frac{\sigma(e)}{n},\qquad \sigma(e)=\eta-e\sinh\eta . \
 
 The function $\sigma$ is positive and strictly decreasing, because $\sigma(e)$ is the maximum of $y-e\sinh y$ over $y\ge0$. So the height $h$, the period and the phase of these marks tell the group. Single marks of different groups can coincide. What matters is on which paths they are met.
 
-**Lemma.** *Let $0<e<1$. The map $z\mapsto z-e\sin z$ is injective on the half strip $0<{\rm Re}\,z<2\pi$, ${\rm Im}\,z>0$. Its image contains every $M$ with ${\rm Im}\,M>0$, except for points with ${\rm Re}\,M=0$ or $2\pi$ and ${\rm Im}\,M\le\sigma(e)$.*
+**Lemma.** Let $0<e<1$. The map $z\mapsto z-e\sin z$ is injective on the half strip $0<\mathrm{Re}(z)<2\pi$, $\mathrm{Im}(z)>0$. Its image contains every $M$ with $\mathrm{Im}(M)>0$, except for points with $\mathrm{Re}(M)=0$ or $2\pi$ and $\mathrm{Im}(M)\le\sigma(e)$.
 
-*Proof.* Write $z=x+iy$ and let $\xi={\rm Re}\,M<\pi$. The case $\xi>\pi$ follows by reflection. For $\xi=\pi$ we have $x=\pi$, and the imaginary part $y+e\sinh y$ increases from $0$ to $\infty$. For $\xi<\pi$ we have $x<\pi$, and $x-e\sin x\cosh y=\xi$ determines $y>0$ as a function of $x$ on an interval that ends at $\pi$. Let $u+iv=1-e\cos z$, so $v=e\sin x\sinh y>0$. Along the curve the imaginary part of the map has the derivative $v+u^2/v>0$. So it is strictly increasing. It tends to $+\infty$ for $x\to\pi$, and at the left end to $0$ if $\xi>0$, to $\sigma$ if $\xi=0$ and to $-\infty$ if $\xi<0$. ∎
+*Proof.* Write $z=x+iy$ and let $\xi=\mathrm{Re}(M)<\pi$. The case $\xi>\pi$ follows by reflection. For $\xi=\pi$ we have $x=\pi$, and the imaginary part $y+e\sinh y$ increases from $0$ to $\infty$. For $\xi<\pi$ we have $x<\pi$, and $x-e\sin x\cosh y=\xi$ determines $y>0$ as a function of $x$ on an interval that ends at $\pi$. Let $u+iv=1-e\cos z$, so $v=e\sin x\sinh y>0$. Along the curve the imaginary part of the map has the derivative $v+u^2/v>0$. So it is strictly increasing. It tends to $+\infty$ for $x\to\pi$, and at the left end to $0$ if $\xi>0$, to $\sigma$ if $\xi=0$ and to $-\infty$ if $\xi<0$. ∎
 
-In terms of time: let a real time $t_*$ lie strictly between two successive pericentres. Call the interval between them the *gap*. At $t_*$ the derivative $dE/dt$ is positive, so just above the real axis $E$, reduced by a multiple of $2\pi$, lies in the half strip, and it is the inverse of the Lemma. Starting there, $E$ continues analytically to the whole upper half plane without two vertical cuts, which rise from the ends of the gap to the height $h$. Other marks (5) are not seen on this way.
+In terms of time: let a real time $t_\ast$ lie strictly between two successive pericentres. Call the interval between them the *gap*. At $t_\ast$ the derivative $dE/dt$ is positive, so just above the real axis $E$, reduced by a multiple of $2\pi$, lies in the half strip, and it is the inverse of the Lemma. Starting there, $E$ continues analytically to the whole upper half plane without two vertical cuts, which rise from the ends of the gap to the height $h$. Other marks (5) are not seen on this way.
 
 ![The path of the proof](path.svg)
 
-*The complex time plane. Each planet has two cuts, at the ends of its gap around* $t_*$. *At the point* $c$ *only planet* $j$ *is singular.*
+The complex time plane. Each planet has two cuts, at the ends of its gap around $t_\ast$. At the point $c$ only planet $j$ is singular.
 
-*Proof of Theorem 3.* The relation holds on the whole real line, as both sides are analytic there. Among all signals take those with the greatest height $h$, and among these let $j$ be the one with the longest period. Choose $t_*$ shortly after $T_j$, and not at a pericentre of any planet. Go straight up from $t_*$ until the height $h$ is passed. There all $E_i$ are analytic, and the relation holds in the half plane above. Now come down on the point
+*Proof of Theorem 3.* The relation holds on the whole real line, as both sides are analytic there. Among all signals take those with the greatest height $h$, and among these let $j$ be the one with the longest period. Choose $t_\ast$ shortly after $T_j$, and not at a pericentre of any planet. Go straight up from $t_\ast$ until the height $h$ is passed. There all $E_i$ are analytic, and the relation holds in the half plane above. Now come down on the point
 
 $$c=T_j+P_j+ih .$$
 
 - It is the top of the right cut of $j$, and there $E_j\to2\pi+i\eta_j$.
 - A planet with a lower height has its cuts below. It is regular at $c$.
-- A planet with the same height and a shorter period has a shorter gap. If $t_*$ is close enough to $T_j$, this gap ends before $T_j+P_j$. The planet is regular at $c$.
+- A planet with the same height and a shorter period has a shorter gap. If $t_\ast$ is close enough to $T_j$, this gap ends before $T_j+P_j$. The planet is regular at $c$.
 - A planet with the same height and the same period has the same $e$, so its phase differs. Its gap does not end at $T_j+P_j$. It is regular at $c$.
 
 So the derivative of the signal of $j$ stays bounded on the way to $c$. But this derivative is
 
-$$n_j\,\frac{-X_j\sin E_j+Y_j\cos E_j}{1-e_j\cos E_j},$$
+$$n_j\cdot\frac{-X_j\sin E_j+Y_j\cos E_j}{1-e_j\cos E_j},$$
 
 and the denominator tends to zero. Hence $-iX_j\sinh\eta_j+Y_j\cosh\eta_j=0$. Both amplitudes are real, so both vanish. Remove $j$ and repeat. ∎
 
