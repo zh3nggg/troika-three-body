@@ -317,3 +317,6 @@ import ThreeBody
 #print axioms ThreeBody.KS.squeeze_symplectic
 #print axioms ThreeBody.KS.energy_step_cubic
 #print axioms ThreeBody.NBody.pair_energy_stable_cubic
+#print axioms ThreeBody.StarVelocity.independent
+#print axioms ThreeBody.StarVelocity.star_fixes_planets
+#print axioms ThreeBody.StarVelocity.velocity_fixes

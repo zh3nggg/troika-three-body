@@ -272,6 +272,12 @@ export function research({source, files}) {
   use('onephase', 'pairstable', 'In regularised variables the pair is a harmonic oscillator. Averaging over its phase controls its energy at every instant.', '@pair-stability:47-60')
   use('exchange', 'pairstable', 'The pair stays the same and the third body stays far away as long as the energy of the pair stays in its range.', '@pair-stability:62')
   compare('pairstable', 'planar', 'Both concern arbitrary positive masses at fixed negative energy and large angular momentum. One bounds the drift of the pair, the other asks for the end states of the third body.', '@pair-stability:29-35')
+  // The velocity of a star
+  topic('starvelocity', "A star's velocity", 'L',
+    'For planets that do not disturb each other, to first order in their masses, the velocity of the star along the line of sight during any interval determines all Keplerian signals. Signals with equal period, eccentricity and phase merge into one.',
+    '@star-velocity:21-27', ['StarVelocity.Velocity', 'StarVelocity.Main', 'StarVelocity.Unique', 'StarVelocity.Circle'])
+  compare('starvelocity', 'hearing', 'Both ask whether an observed function of time fixes the law behind it. The methods differ.', '@star-velocity:53-87')
+
   // Residence time and dimension
   const profiles=geom+'/profiles.md'
   topic('pairs', 'Paired excursions', 'L',

@@ -22,6 +22,10 @@ Record the critical launch speed at every date. Does it determine how the primar
 
 A close pair is followed by a distant third body, with no small mass. The energy of the pair is almost conserved for a time exponential in the cube of the angular momentum. The note explains the proof and its relation to earlier work.
 
+## [What a star's velocity determines](star-velocity/README.md)
+
+Planets are found by writing the velocity of a star as a sum of Keplerian signals. The note proves that this can be done in only one way, and says how large the practical ambiguities remain.
+
 ## Finding a precise statement
 
 The [claims table](../STATUS.md) links to the current declarations under the [Lean package](../lean/). The [publication record](../HISTORY.md) links to dated source snapshots. [Corrections](../CORRECTIONS.md) apply even when reading an earlier snapshot.

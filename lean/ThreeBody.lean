@@ -55,3 +55,5 @@ import ThreeBody.SitnikovSize.SegmentFinite
 import ThreeBody.SitnikovSize.KernelInterpolation
 import ThreeBody.PairStability
 import ThreeBody.CubicStability
+import ThreeBody.StarVelocity.Unique
+import ThreeBody.StarVelocity.Velocity
