@@ -30,6 +30,10 @@ Planets are found by writing the velocity of a star as a sum of Keplerian signal
 
 One body is visible and its companions are dark. The note shows that a binary never reveals its masses in this way and a triple almost always does, and treats the case in which only the velocity along the line of sight is known.
 
+## [One velocity curve shows a tilted system of light planets](sightline/README.md)
+
+A star with light planets on mutually tilted orbits is seen only through its velocity along the line of sight. The note proves that nothing but a reflection remains hidden, and explains it by the complex times at which the planets meet.
+
 ## Finding a precise statement
 
 The [claims table](../STATUS.md) links to the current declarations under the [Lean package](../lean/). The [publication record](../HISTORY.md) links to dated source snapshots. [Corrections](../CORRECTIONS.md) apply even when reading an earlier snapshot.

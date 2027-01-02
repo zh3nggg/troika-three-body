@@ -288,6 +288,11 @@ export function research({source, files}) {
   topic('sighttilt', 'Tilted orbits', 'P',
     'For three to six bodies in general position, one line-of-sight velocity curve leaves finitely many possibilities for all masses and inclinations.',
     '@one-of-three:138-140')
+  topic('onecurve', 'Only the mirror image', 'P',
+    'For generic mutually tilted orbits of sufficiently light planets, one line-of-sight velocity curve of the star determines everything up to a reflection, among systems within given bounds.',
+    '@sightline:15-21', ['Sightline'])
+  compare('sighttilt', 'onecurve', 'Finitely many possibilities for comparable masses, exactly two for light planets.', '@sightline:15-21')
+  compare('starvelocity', 'onecurve', 'Without mutual perturbations the masses and the tilts stay hidden. The perturbations reveal them.', '@sightline:64-94')
   compare('starvelocity', 'oneofthree', 'The first treats companions that do not disturb each other, the second exact Newtonian motion.', '@one-of-three:21-29')
   compare('oneofthree', 'sighttilt', 'The path in space is replaced by its velocity along one direction.', '@one-of-three:138-140')
   compare('sightline', 'sighttilt', 'The tilt between the orbits removes the freedom of scale.', '@one-of-three:132-140')

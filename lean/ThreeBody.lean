@@ -58,3 +58,4 @@ import ThreeBody.CubicStability
 import ThreeBody.StarVelocity.Unique
 import ThreeBody.StarVelocity.Velocity
 import ThreeBody.OneOfThree
+import ThreeBody.Sightline

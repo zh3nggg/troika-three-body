@@ -323,3 +323,6 @@ import ThreeBody
 #print axioms ThreeBody.OneOfThree.binary_hidden
 #print axioms ThreeBody.OneOfThree.coplanar_hidden
 #print axioms ThreeBody.OneOfThree.masses_equal
+#print axioms ThreeBody.Sightline.orientation
+#print axioms ThreeBody.Sightline.no_single_reflection
+#print axioms ThreeBody.Sightline.masses

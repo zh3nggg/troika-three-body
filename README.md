@@ -34,6 +34,7 @@ Proof grades appear separately. Unnamed points show connections only and make no
 | **[Stability of a close pair](projects/pair-stability/README.md)** | How long does a close pair keep its energy when a third body of any mass moves far away? |
 | **[What a star's velocity determines](projects/star-velocity/README.md)** | Can two different sums of Keplerian signals give a star exactly the same velocity? |
 | **[One body of three gives away the other two](projects/one-of-three/README.md)** | What does the motion of one visible body tell about its dark companions? |
+| **[One velocity curve shows a tilted system of light planets](projects/sightline/README.md)** | How much does the line-of-sight velocity of a star tell about its planets, if their mutual perturbations are seen? |
 
 Each project leads to individual results, hypotheses and proofs. See the [project directory](projects/README.md), [claims and grades](STATUS.md), [publication record](HISTORY.md) and [corrections](CORRECTIONS.md).
 
@@ -105,6 +106,7 @@ The elliptic Sitnikov results hold for every eccentricity 0 < e < 1 with two equ
 | Velocity of a star | For planets that do not disturb each other, to first order in their masses, the velocity of the star along the line of sight during any interval determines all Keplerian signals. Signals with equal period, eccentricity and phase merge. | **L** · [Theorem](lean/ThreeBody/StarVelocity/Velocity.lean#L166) · [Note and earlier work](projects/star-velocity/README.md) |
 | One visible body of three | For almost every motion of three bodies with positive masses, the exact path of one of them during any interval determines all masses and the motion of the other two, among systems of three bodies. For two bodies this never holds. | **C** · [Note](projects/one-of-three/README.md) · **L** for two bodies · [Theorem](lean/ThreeBody/OneOfThree.lean#L36) |
 | Coplanar systems seen from the side | Line-of-sight velocities of coplanar bodies, however many are measured, show only the products m sin³i. For three to six bodies in general position one velocity curve leaves finitely many possibilities for all masses. | **L** · [Coplanar](lean/ThreeBody/OneOfThree.lean#L121) · **P** · [General position](projects/one-of-three/README.md) |
+| One velocity curve of a star with light planets | If no two orbits lie in one plane, the line-of-sight velocity of the star determines the masses of the star and the planets and the orientation of all orbits up to a reflection. This holds for generic orbits and sufficiently light planets, among systems with the same number of planets within given bounds. | **P** · [Note](projects/sightline/README.md) |
 | Regularity and period | A periodic law is Cᵏ exactly when the critical speed is Cᵏ⁺². Analyticity is equivalent too. A fixed nonconstant shape has at most finitely many periods giving constant speed. | **P** · [Regularity](projects/hearing/README.md#8-what-the-critical-speed-remembers) · [Periods](projects/hearing/README.md#1-setting-and-results) |
 
 ## Check it yourself
