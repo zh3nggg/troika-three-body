@@ -30,7 +30,7 @@ So the third body, which makes the motion impossible to solve, makes the system 
 
 ## 2. What is used
 
-Put $r_i=x_i-x_0$, $v_i=\dot r_i$, $\rho_1=|r_1|$, $\rho_2=|r_2|$, $\rho_{12}=|r_1-r_2|$. Let $\mathcal C$ be the complex variety of $(r_1,r_2,\rho_1,\rho_2,\rho_{12})$ with $\rho_1^2=r_1\cdot r_1$ and so on, all $\rho\ne0$. It is irreducible, because the three quadratic forms are distinct and no product of a nonempty subset of them is a square. Let $\mathcal P=\mathcal C\times\lbrace (v_1,v_2)\rbrace $ and let $X$ be the vector field of the relative motion. The energy $E$ and the angular momentum $L$ are taken in the frame of the centre of mass, $T$ is the kinetic energy there, a quadratic form in $v=(v_1,v_2)$, and $U$ is the force function, so $E=T-U$.
+Put $r_i=x_i-x_0$, $v_i=\dot r_i$, $\rho_1=|r_1|$, $\rho_2=|r_2|$, $\rho_{12}=|r_1-r_2|$. Let $\mathcal C$ be the complex variety of $(r_1,r_2,\rho_1,\rho_2,\rho_{12})$ with $\rho_1^2=r_1\cdot r_1$ and so on, all $\rho\ne0$. It is irreducible, because the three quadratic forms are distinct and no product of a nonempty subset of them is a square. Let $\mathcal P=\mathcal C\times\lbrace (v_1,v_2)\rbrace$ and let $X$ be the vector field of the relative motion. The energy $E$ and the angular momentum $L$ are taken in the frame of the centre of mass, $T$ is the kinetic energy there, a quadratic form in $v=(v_1,v_2)$, and $U$ is the force function, so $E=T-U$.
 
 - **(B)** Bruns 1887, Julliard-Tosel 2000: for all positive masses, every algebraic first integral of $X$ is an algebraic function of $E$ and $L$. This holds in the plane and in space. (Julliard-Tosel treats $n+1$ bodies, $n\ge2$, in $\mathbb R^p$, $1\le p\le n+1$. We apply it to relative motion: an algebraic integral of $X$ is one of the full problem that does not change under translations and uniform motions.)
 - **(Z)** Bonnet 2006, Theorems 1.3 and 1.4: for a vector field on an irreducible affine variety and a point outside a countable union of proper subvarieties, the Zariski closure of the orbit has codimension equal to the transcendence degree of the field of rational first integrals.
@@ -43,7 +43,7 @@ Put $r_i=x_i-x_0$, $v_i=\dot r_i$, $\rho_1=|r_1|$, $\rho_2=|r_2|$, $\rho_{12}=|r
 **Lemma 2.** For almost every real state $p$ the curve $t\mapsto(\varphi_tp,t)$ is Zariski dense in $\Sigma\times\mathbb C$, where $\Sigma\subset\mathcal P$ is the irreducible component through $p$ of the level set of $E$ and $L$. It projects dominantly to $\mathcal C$, and its fibre $\Sigma_r$ over a generic $r$ is the full level set of $E$ and $L$ there, an irreducible quadric of rank $3$ in an affine space of dimension $3$.
 
 *Proof.* Let $R(p,t)$ be a rational first integral of $X+\partial_t$ that depends on $t$. Write $R=c\prod(t-\tau_i)^{e_i}$ with distinct $\tau_i$ in the algebraic closure of $\mathbb C(\mathcal P)$. Then $0=Xc/c+\sum e_i(1-X\tau_i)/(t-\tau_i)$, so $X\tau_i=1$, and the mean of the conjugates of $\tau_i$ is a rational $f$ with $Xf=1$. This contradicts Lemma 1. So all rational integrals of $X+\partial_t$ are integrals of $X$, and by (B) their field has the transcendence degree of $\mathbb C(E,L)$. By (Z) the closure of a very generic orbit has the dimension of $\Sigma\times\mathbb C$ and is contained in it. The starting time may be taken to be $0$, as $X+\partial_t$ does not change under shifts of $t$. It remains to describe the fibres. Take $r\in\mathcal C$ with $r_1,r_2$ independent. The $v$ with the given $L$ form an affine space $v_0+V(r)$, where
-$$V(r)=\lbrace w=(w_1,w_2):\ L(r,w)=0\rbrace $$
+$$V(r)=\lbrace w=(w_1,w_2):\ L(r,w)=0\rbrace$$
 has dimension $3$: its elements lie in the plane of $r_1,r_2$. On it $T=E+U$ is a quadric. The form $T$ restricted to $V(r)$ is nondegenerate, since $V(r)$ is the $T$-orthogonal complement, within the plane velocities, of the rotation field $Jr$, and $T(Jr)$ is half the moment of inertia, which is not zero for generic $r$. So the fibre is an irreducible quadric. The part of the level set over such $r$ is therefore irreducible. It contains $p$ for almost every $p$, so its closure is $\Sigma$. A countable union of proper subvarieties meets the real states in a set of measure zero. ∎
 
 ## 3. The competitor is a function of the configuration
@@ -61,13 +61,13 @@ The left side is a polynomial of degree two in $v\in v_0+V(r)$ that vanishes, af
 $$D^2G(w,w)=\lambda(r,t)\thinspace T(w)\qquad\text{for all }w\in V(r),\tag{4}$$
 with a vector $\lambda$.
 
-**Lemma 3.** Near a generic point of the divisor $\mathcal H=\lbrace \rho_1=0\rbrace $ of complex configurations, expand $G$ in powers of $\varepsilon=\rho_1$, possibly fractional or negative. Then all exponents smaller than $4$ are $0$ or $2$.
+**Lemma 3.** Near a generic point of the divisor $\mathcal H=\lbrace \rho_1=0\rbrace$ of complex configurations, expand $G$ in powers of $\varepsilon=\rho_1$, possibly fractional or negative. Then all exponents smaller than $4$ are $0$ or $2$.
 
 *Proof.* Near $\mathcal H$ the function $\varepsilon^2=r_1\cdot r_1$ and five other smooth functions $y$ are coordinates for $r$. Let $G=\sum\varepsilon^kg_k(y)$. Then
 $$D^2(\varepsilon^kg)(w,w)=k(k-2)\varepsilon^{k-4}(r_1\cdot w_1)^2g+k\varepsilon^{k-2}\big[(w_1\cdot w_1)g+2(r_1\cdot w_1)Dg\thinspace w\big]+\varepsilon^kD^2g(w,w).$$
 Let $k<4$ be the smallest exponent other than $0,2$ with $g_k\neq0$. There are bounded $w,\tilde w\in V(r)$ with
 $$r_1\cdot w_1=0,\ T(w)=1,\qquad r_1\cdot\tilde w_1=1.$$
-Indeed, the linear form $w\mapsto r_1\cdot w_1$ is represented with respect to $T$ by a multiple of $\delta$, the velocity $(-r_1/m_0,\thinspace r_1/m_1,\thinspace 0)$ of the three bodies. It satisfies $L(r,\delta)=0$ and $T(\delta)=O(\varepsilon^2)$. So for $\varepsilon=0$ the space $\lbrace w\in V:r_1\cdot w_1=0\rbrace $ has dimension $2$ and is the orthogonal complement of the span of $Jr$ and $\delta$ in the four-dimensional space of plane velocities. Its radical is spanned by $\delta$, so $T$ is not zero on it. And $\delta$ is not a multiple of $Jr$, so the form is not zero on $V$. Now (4) with $w$ gives $\lambda=O(1)+O(\varepsilon^{k-2})$. With $\tilde w$ it gives $k(k-2)g_k\varepsilon^{k-4}+o(\varepsilon^{k-4})=O(1)+O(\varepsilon^{k-2})$. So $g_k=0$. ∎
+Indeed, the linear form $w\mapsto r_1\cdot w_1$ is represented with respect to $T$ by a multiple of $\delta$, the velocity $(-r_1/m_0,\thinspace r_1/m_1,\thinspace 0)$ of the three bodies. It satisfies $L(r,\delta)=0$ and $T(\delta)=O(\varepsilon^2)$. So for $\varepsilon=0$ the space $\lbrace w\in V:r_1\cdot w_1=0\rbrace$ has dimension $2$ and is the orthogonal complement of the span of $Jr$ and $\delta$ in the four-dimensional space of plane velocities. Its radical is spanned by $\delta$, so $T$ is not zero on it. And $\delta$ is not a multiple of $Jr$, so the form is not zero on $V$. Now (4) with $w$ gives $\lambda=O(1)+O(\varepsilon^{k-2})$. With $\tilde w$ it gives $k(k-2)g_k\varepsilon^{k-4}+o(\varepsilon^{k-4})=O(1)+O(\varepsilon^{k-2})$. So $g_k=0$. ∎
 
 ## 4. Near a null separation
 
@@ -95,7 +95,7 @@ $$\big[\kappa^2m_2^2\thinspace r_2\cdot r_2+2\kappa m_2(\kappa m_1-m_1'\alpha)\t
 for all $r_2$. This forces
 $$m_1'\alpha=\kappa m_1,\qquad m_2'=\kappa^{2/3}m_2.\tag{8}$$
 
-**Plane.** A component of $a+bt$ orthogonal to the plane vanishes as before. In the plane use coordinates $x_\pm$ with $x\cdot x=x_+x_-$ and let $n_+=0$. Let $u=\kappa m_2r_{2+}+(a+bt)_+$ and $s=\kappa m_2r_{2-}+(a+bt)_-+(\kappa m_1-m_1'\alpha)n_-$ be the coordinates of $m_2'r_2'$. Then (7) says $m_2r_{2+}Q_0=Qu$. Squaring, $m_2'^6\thinspace r_{2+}r_{2-}^3=m_2^2\thinspace u\thinspace s^3$ for all $r_2$ and $n_-$. So $u$ is a multiple of $r_{2+}$ and $s$ of $r_{2-}$. This gives $a+bt=0$ and again (8).
+**Plane.** Put $d=a+bt$. A component of $d$ orthogonal to the plane vanishes as before. In the plane use coordinates $x_\pm$ with $x\cdot x=x_+x_-$ and let $n_+=0$. Let $u=\kappa m_2r_{2+}+d_+$ and $s=\kappa m_2r_{2-}+d_-+(\kappa m_1-m_1'\alpha)n_-$ be the coordinates of $m_2'r_2'$. Then (7) says $m_2r_{2+}Q_0=Qu$. Squaring, $m_2'^6\thinspace r_{2+}r_{2-}^3=m_2^2\thinspace u\thinspace s^3$ for all $r_2$ and $n_-$. So $u$ is a multiple of $r_{2+}$ and $s$ of $r_{2-}$. This gives $a+bt=0$ and again (8).
 
 ## 5. End of the proof
 
