@@ -200,6 +200,14 @@ GitHub push `58117289277` on 2027-01-02 16:27:38 UTC. Release [v0.18.0](https://
 
 [Original text](https://github.com/zh3nggg/troika-three-body/blob/b894876f9b28d124e47f2a303f1afe7655e3437c/projects/star-velocity/README.md) · [Formal statement](https://github.com/zh3nggg/troika-three-body/blob/b894876f9b28d124e47f2a303f1afe7655e3437c/lean/ThreeBody/StarVelocity/Velocity.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/b894876f9b28d124e47f2a303f1afe7655e3437c/STATUS.md) · [Commit `b894876`](https://github.com/zh3nggg/troika-three-body/commit/b894876f9b28d124e47f2a303f1afe7655e3437c) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/32551a1a18110fa6ce20ee497e4d06d8cb651de6...b894876f9b28d124e47f2a303f1afe7655e3437c)
 
+## One body of three
+
+The motion of one body never fixes the masses of a binary and almost always fixes those of a triple. Coplanar systems show only the products m sin³i in velocities along the line of sight.
+
+GitHub push `58138719649` on 2027-01-02 19:05:55 UTC. Release [v0.19.0](https://github.com/zh3nggg/troika-three-body/releases/tag/v0.19.0) followed on 2027-01-02 19:06:25 UTC.
+
+[Original text](https://github.com/zh3nggg/troika-three-body/blob/cbb073360e87360d2e3505effaf5ba159b2ac8c3/projects/one-of-three/README.md) · [Formal statements](https://github.com/zh3nggg/troika-three-body/blob/cbb073360e87360d2e3505effaf5ba159b2ac8c3/lean/ThreeBody/OneOfThree.lean) · [Claims at this revision](https://github.com/zh3nggg/troika-three-body/blob/cbb073360e87360d2e3505effaf5ba159b2ac8c3/STATUS.md) · [Commit `cbb0733`](https://github.com/zh3nggg/troika-three-body/commit/cbb073360e87360d2e3505effaf5ba159b2ac8c3) · [Changes](https://github.com/zh3nggg/troika-three-body/compare/3ce3f9d5c3facb4e58b040e7f4973772d9ae9c91...cbb073360e87360d2e3505effaf5ba159b2ac8c3)
+
 ## How to verify a revision
 
 Open the commit, copy its full identifier and inspect the files in that tree. For a local comparison, run `git show <commit>:STATUS.md` and `git diff <earlier> <later> -- projects lean`. The Lean toolchain and dependency manifest belong to the selected revision. Use the build commands from that version of the README.
